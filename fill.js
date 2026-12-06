@@ -3,7 +3,7 @@
 // 사용: window.__pubFill(profile, { overwrite:false })  /  window.__pubScan()
 (function () {
   // 버전이 같을 때만 다시 불러오지 않음 (확장을 고친 뒤에는 페이지 새로고침 없이도 새 엔진 사용)
-  const ENGINE = '0.5.103';
+  const ENGINE = '0.5.112';
   if (window.__pubFillLoaded === ENGINE) return;
   window.__pubFillLoaded = ENGINE;
   const { SCALAR, LISTS } = window.PUBFILL_SCHEMA;
@@ -264,6 +264,23 @@
     for (const k of f.kw) { const nk = norm(k); if (d.includes(nk)) best = Math.max(best, nk.length); }
     return best;
   }
+  function birthInputPart(el, desc = '') {
+    const text = norm([el.placeholder || '', el.title || '', el.getAttribute('aria-label') || '', desc].join(' '))
+      .replace(/생년월일|birthdate|dateofbirth/g, '');
+    if (/월|(^|[^a-z])month([^a-z]|$)/.test(text)) return 'month';
+    if (/일|(^|[^a-z])day([^a-z]|$)/.test(text)) return 'day';
+    return '';
+  }
+  function birthFieldContext(el, desc = '') {
+    if (/생년월일|birthdate|dateofbirth/.test(norm(desc + ' ' + (el.name || '') + ' ' + (el.id || '')))) return true;
+    for (let box = el, depth = 0; box && depth < 5; box = box.parentElement, depth++) {
+      const controls = box.querySelectorAll('input,select,textarea').length;
+      if (controls > 4 && !box.matches('tr,td,dd,li,fieldset')) break;
+      const text = norm(cellText(box));
+      if (text && text.length < 180 && /생년월일|birthdate|dateofbirth/.test(text)) return true;
+    }
+    return false;
+  }
   // 칸 내부 이름(영문)이 분명하면 글자 설명보다 먼저 판단 (recruiter 계열 사이트 등)
   const ATTR_LIST = {
     // Greenhouse 학력 구역(id: school--0, degree--0, discipline--0, start-month--0, start-year--0 …)
@@ -294,6 +311,44 @@
   function match(el, desc, section) {
     const d = norm(desc);
     const attr = norm((el.name || '') + ' ' + (el.id || ''));
+    // 명시적인 휴대전화 라벨은 화면 구역이 잘못 이어져도 자격번호로 분류하지 않음
+    const phone = SCALAR_FIELDS.find(f => f.key === 'phone');
+    if (!isHardSkip(d) && el.tagName === 'INPUT' && ['text', 'tel'].includes(el.type) && phone && scoreField(phone, d) > 0
+      && ['휴대폰', '휴대전화', '핸드폰', '이동전화', 'mobile', 'cellphone'].some(k => d.includes(norm(k)))) {
+      return { list: null, field: phone, score: 100 };
+    }
+    const textInput = el.tagName === 'INPUT' && ['text', 'tel'].includes(el.type);
+    const registeredAddress = /등본|주민등록|영구주소|registered|permanent/.test(d + ' ' + attr);
+    const zip = SCALAR_FIELDS.find(f => f.key === 'zip');
+    if (!isHardSkip(d) && textInput && zip && !registeredAddress && scoreField(zip, d) > 0) {
+      return { list: null, field: zip, score: 100 };
+    }
+    // 국내 지원서의 도로명 주소 입력칸은 검색 UI 문구 때문에 일반 SKIP에 걸리지 않도록 name으로 구분
+    const addressName = (el.name || el.id || '').toLowerCase();
+    if (!isHardSkip(d) && textInput && !registeredAddress && /roadnmaddr.*[12]$/.test(addressName)) {
+      const key = /2$/.test(addressName) ? 'address2' : 'address1';
+      const field = SCALAR_FIELDS.find(f => f.key === key);
+      if (field) return { list: null, field, score: 100 };
+    }
+    // Applyin 입력 이름: 인증 안내가 같은 묶음 설명에 있어도 성명·이메일 도메인 칸은 채움
+    const nameAttr = ((el.name || '') + ' ' + (el.id || '')).toLowerCase();
+    if (!isHardSkip(d) && textInput && /(^|[^a-z])person_?name\b/.test(nameAttr) && /성명|이름/.test(d)) {
+      const field = SCALAR_FIELDS.find(f => f.key === 'name');
+      if (field) return { list: null, field, score: 100 };
+    }
+    if (!isHardSkip(d) && textInput && /email_(?:confirmation_)?domain\b/i.test(nameAttr)) {
+      const field = SCALAR_FIELDS.find(f => f.key === 'email');
+      if (field) return { list: null, field, score: 100 };
+    }
+    if (!isHardSkip(d) && textInput && /emergency_?number\b/i.test(nameAttr)) {
+      const field = SCALAR_FIELDS.find(f => f.key === 'emergencyPhone');
+      if (field) return { list: null, field, score: 100 };
+    }
+    const birthPart = birthInputPart(el, d);
+    if (!isHardSkip(d) && textInput && birthPart && birthFieldContext(el, d)) {
+      const field = SCALAR_FIELDS.find(f => f.key === 'birth');
+      if (field) return { list: null, field, score: 100 };
+    }
     // Greenhouse 이름 칸: 한국어 법적 이름은 SCALAR name, Preferred First Name은 영문 nameEn.
     // 라벨 판정을 속성 힌트보다 먼저 해 Legal First Name (Korean)이 영문 이름으로 분류되지 않게 함.
     if (/legalfirstname.*korean|legallastname.*korean/.test(d)) {
@@ -608,7 +663,9 @@
       const [id, dom] = String(value).split('@');
       // 아이디 칸만 따로 잡힌 경우(도메인 칸을 건너뛰기로 알려 준 경우 등)는 @ 앞부분만
       const idOnly = e => /(^|[^a-z])e?mail_?(id|local)\b/i.test((e.name || '') + ' ' + (e.id || '')) || /이메일아이디|메일id/.test(norm(describe(e)));
+      const domainOnly = e => /email_(?:confirmation_)?domain\b/i.test((e.name || '') + ' ' + (e.id || '')) || /이메일도메인/.test(norm(describe(e)));
       if (els.length === 1 && idOnly(els[0])) put(els[0], id);
+      else if (els.length === 1 && domainOnly(els[0])) put(els[0], dom || '');
       else if (els.length === 1 || els.every(e => e.type === 'email')) els.forEach(e => put(e, value));
       else {
         const sels = els.filter(e => e.tagName === 'SELECT');
@@ -625,9 +682,15 @@
         const half = els.length / 2, a = dateParts(from || ''), b = dateParts(to || '');
         els.forEach((el, i) => { const p = i < half ? a : b, j = i % half; const v = el.tagName === 'SELECT' ? p[j] : (j === 0 ? p[j] : (p[j] || '').padStart(2, '0')); if (v) put(el, v); });
       } else if (els.length === 1 && from) put(els[0], formatDate(els[0], from) + (to ? ' ~ ' + formatDate(els[0], to) : ''));
-    } else if (t === 'date' || t === 'month') {
-      if (els.length === 1) put(els[0], formatDate(els[0], value));
-      else { const p = dateParts(value); els.forEach((el, i) => put(el, el.tagName === 'SELECT' ? p[i] : (i === 0 ? p[i] : (p[i] || '').padStart(2, '0')))); }
+      } else if (t === 'date' || t === 'month') {
+        if (els.length === 1) put(els[0], formatDate(els[0], value));
+        else {
+        const p = dateParts(value);
+        const month = els.find(e => birthInputPart(e, describe(e)) === 'month');
+        const day = els.find(e => birthInputPart(e, describe(e)) === 'day');
+        if (els.length === 2 && month && day) { put(month, p[1]); put(day, p[2]); }
+        else els.forEach((el, i) => put(el, el.tagName === 'SELECT' ? p[i] : (i === 0 ? p[i] : (p[i] || '').padStart(2, '0'))));
+      }
     } else if ((list === 'certificates' && field.key === 'name') || (list === 'languages' && field.key === 'test')) {
       for (const el of els.slice(0, 1)) {
         const done = el.tagName === 'SELECT' ? (selectCanon(el, value) || setSelect(el, value)) : setText(el, value);
@@ -1031,7 +1094,7 @@
       let v;
       if (t.list) {
         const arr = profile[t.list.key] || [];
-        let item = t.list.key === 'education' ? eduItemByAttr(t.btn, arr) : (t.list.key === 'certificates' || t.list.key === 'languages') ? rowItem(t.btn, t.list.key, arr) : undefined;
+        let item = t.list.key === 'education' ? eduItemByAttr(t.btn, arr) : (t.list.key === 'certificates' || t.list.key === 'languages') ? rowItem(t.btn, t.list.key, arr, t.list.key === 'certificates' && (opts.requireCertificateName || location.hostname === 'kordi1.applyin.co.kr')) : undefined;
         if (item === undefined) item = arr[+(((t.btn.name || '').match(/\.(\d+)\./) || [])[1] || 0)];
         v = listValue(t.list.key, item, t.field);
       } else v = profile[t.field.key];
@@ -1324,8 +1387,9 @@
     if (!rowNameEls[list]) rowNameEls[list] = [...document.querySelectorAll('input[type="text"],input[type="search"],input:not([type])')].filter(i => visible(i) && (NAME_KW[list].test(i.name || '') || NAME_KW[list].test(norm(describe(i)))));
     return rowNameEls[list];
   }
-  function rowItem(el, list, arr) {
-    const names = rowNameInputs(list); if (!names.length) return undefined;
+  function rowItem(el, list, arr, requireCertificateName = false) {
+    const names = rowNameInputs(list);
+    if (!names.length) return requireCertificateName && list === 'certificates' ? null : undefined;
     const nm = el.name || '';
     let ne = nm.includes('.') ? names.find(i => (i.name || '').includes('.') && i.name.slice(0, i.name.lastIndexOf('.')) === nm.slice(0, nm.lastIndexOf('.'))) : null;
     let rowBox = null;
@@ -1334,7 +1398,8 @@
       if (a.contains(el) && c.length === 1) { ne = c[0]; rowBox = a; break; }
       if (c.length > 1) break;
     }
-    if (!ne || ne === el) {
+    if (!ne || (ne === el && !(requireCertificateName && list === 'certificates'))) {
+      if (requireCertificateName && list === 'certificates') return null; // 자격증명 칸을 찾지 못하면 첫 자격증으로 대체하지 않음
       const hasSearchName = names.some(i => i.type === 'search' || /검색|search/i.test(describe(i) + i.placeholder));
       return hasSearchName ? null : undefined; // 검색형 이름칸을 찾지 못한 경우만 첫 항목 대체를 막음
     }
@@ -1358,6 +1423,7 @@
       });
       if (selected) return selected;
     }
+    if (requireCertificateName && list === 'certificates') return null; // 빈 자격증명 줄은 사용자가 입력할 때까지 비워 둠
     return /검색|search/i.test(describe(ne) + ne.placeholder) ? null : undefined;
   }
 
@@ -1500,7 +1566,7 @@
         let item = arr[n];
         if (g.m.list === 'education') { const byAttr = eduItemByAttr(g.els[0], arr); if (byAttr !== undefined) item = byAttr; }
         if (g.m.list === 'education') { const gh = ghEduItem(g.els[0], arr); if (gh !== undefined) item = gh; }
-        if (g.m.list === 'certificates' || g.m.list === 'languages') { const r = rowItem(g.els[0], g.m.list, arr); if (r !== undefined) item = r; }
+        if (g.m.list === 'certificates' || g.m.list === 'languages') { const r = rowItem(g.els[0], g.m.list, arr, g.m.list === 'certificates' && (opts.requireCertificateName || location.hostname === 'kordi1.applyin.co.kr')); if (r !== undefined) item = r; }
         value = listValue(g.m.list, item, g.m.field);
         if (g.m.list === 'certificates' || g.m.list === 'languages') {
           const it = item || {}, nameKey = g.m.list === 'certificates' ? 'name' : 'test';
@@ -1673,6 +1739,12 @@
       const mr = regP && modalAddrOpener(true) ? await fillModalAddress(regP, true) : null;
       if (mr) res = { ...res, filled: res.filled + (mr.ok ? 1 : 0), check: res.check + (mr.ok ? 0 : 1) };
       if (ma) { res = { ...res, filled: res.filled + (ma.ok ? 1 : 0), check: res.check + (ma.ok ? 0 : 1), addressSearchDone: ma.ok || res.addressSearchDone, addrSearch: ma.ok ? res.addrSearch : true, addressSearchReason: ma.reason || res.addressSearchReason }; }
+      const emergencyPrefixes = await fillEmergencyPhoneDropdowns(profile);
+      res = { ...res, filled: res.filled + emergencyPrefixes.n, check: res.check + emergencyPrefixes.check };
+      const birthParts = await fillBirthDateDropdowns(profile);
+      res = { ...res, filled: res.filled + birthParts.n, check: res.check + birthParts.check };
+      const emailDomains = await fillEmailDomainDropdowns(profile);
+      res = { ...res, filled: res.filled + emailDomains.n, check: res.check + emailDomains.check };
       const dd = dropdownTargets();
       if (!dd.length) return res;
       const r = await fillDropdowns(profile, opts, dd);
@@ -2017,6 +2089,130 @@
       mark(t.btn, ok); if (ok) n++; else check++;
     }
     return { n, check, missing };
+  }
+
+  async function chooseInputOption(trigger, preferredValues, fallbackValues = [], menuHint = () => false) {
+    const preferred = new Set(preferredValues.map(norm));
+    const fallback = new Set(fallbackValues.map(norm));
+    const cacheKey = preferred.values().next().value || '';
+    if (trigger.dataset.pubfillChoice === cacheKey) return { ok: true, fallback: false };
+    const short = e => { const t = textOf(e); return t && t.length <= 40; };
+    const options = () => [...document.querySelectorAll('[role="option"],li,button,a,div,span,p')]
+      .filter(e => visible(e) && short(e) && !e.closest('header,nav,[role=banner]'));
+    const b = trigger.getBoundingClientRect();
+    const near = e => {
+      const r = e.getBoundingClientRect();
+      return r.top >= b.top - 12 && r.top <= b.bottom + 500 && r.left >= b.left - 100 && r.left <= b.right + 250;
+    };
+    const textOfOption = e => norm(textOf(e));
+    const isWanted = e => preferred.has(textOfOption(e));
+    const isFallback = e => fallback.has(textOfOption(e));
+    const before = new Set(options());
+    const menuAlreadyOpen = options().some(e => near(e) && (isWanted(e) || isFallback(e) || menuHint(textOfOption(e))));
+    if (trigger.getAttribute('aria-expanded') !== 'true' && !menuAlreadyOpen) {
+      fireAt0(trigger);
+      await sleep(350);
+    }
+    const all = options().filter(e => e !== trigger && !trigger.contains(e));
+    const fresh = all.filter(e => !before.has(e));
+    const pool = fresh.length ? fresh : all.filter(near);
+    const exact = pool.find(isWanted);
+    const alt = exact ? null : pool.find(isFallback);
+    const chosen = exact || alt;
+    if (!chosen) return { ok: false, fallback: false };
+    const target = chosen.matches('[role="option"],li,button,a') ? chosen : (chosen.closest('[role="option"],li,button,a') || chosen);
+    target.click();
+    await sleep(250);
+    trigger.dataset.pubfillChoice = cacheKey;
+    return { ok: true, fallback: !!alt };
+  }
+
+  // Applyin 등의 이메일 도메인 자동완성 입력: 도메인 글자칸 옆에서 같은 이메일 행의 선택 목록을 고름
+  function emailDomainDropdownTargets() {
+    const domains = [...document.querySelectorAll('input[type="text"]')].filter(e =>
+      visible(e) && !e.disabled && /email_(?:confirmation_)?domain\b/i.test((e.name || '') + ' ' + (e.id || '')));
+    const inputs = [...document.querySelectorAll('input[type="text"]')];
+    const used = new Set(), out = [];
+    for (const domain of domains) {
+      for (let box = domain.parentElement, depth = 0; box && depth < 6; box = box.parentElement, depth++) {
+        const choices = [...box.querySelectorAll('input[type="text"]')].filter(e => {
+          if (e === domain || used.has(e) || !visible(e) || e.disabled) return false;
+          const d = norm(describe(e));
+          return /선택하세요/.test(d) && /이메일/.test(d);
+        });
+        if (choices.length) {
+          choices.sort((a, b) => Math.abs(inputs.indexOf(a) - inputs.indexOf(domain)) - Math.abs(inputs.indexOf(b) - inputs.indexOf(domain)));
+          used.add(choices[0]);
+          out.push({ domain, trigger: choices[0] });
+          break;
+        }
+      }
+    }
+    return out;
+  }
+  async function fillEmailDomainDropdowns(profile) {
+    const domain = String(profile.email || '').split('@').slice(1).join('@').trim();
+    if (!domain) return { n: 0, check: 0 };
+    let n = 0, check = 0;
+    for (const { domain: input, trigger } of emailDomainDropdownTargets()) {
+      const choice = await chooseInputOption(trigger, [domain], ['직접입력'], text => text === '직접입력' || /^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}$/.test(text));
+      if (choice.fallback || (choice.ok && norm(input.value) !== norm(domain))) {
+        if (!input.readOnly && norm(input.value) !== norm(domain)) setText(input, domain);
+      }
+      const ok = choice.ok && norm(input.value) === norm(domain);
+      mark(trigger, ok);
+      mark(input, norm(input.value) === norm(domain));
+      if (ok) n++; else check++;
+    }
+    return { n, check };
+  }
+  function emergencyPhonePrefixTargets() {
+    const items = analyze(curMappings).filter(x => x.m && x.m.field.key === 'emergencyPhone' && x.el.tagName === 'INPUT' && x.el.type === 'text');
+    const numberItems = items.filter(x => /emergency_?number\b/i.test((x.el.name || '') + ' ' + (x.el.id || '')));
+    const out = [];
+    for (const number of numberItems) {
+      for (let box = number.el.closest('td,dd,li') || number.el.parentElement, depth = 0; box && depth < 5; box = box.parentElement, depth++) {
+        const prefixes = items.filter(x => x !== number && box.contains(x.el) && /비상연락처/.test(norm(x.desc)));
+        if (prefixes.length) {
+          prefixes.sort((a, b) => [...box.querySelectorAll('input')].indexOf(a.el) - [...box.querySelectorAll('input')].indexOf(b.el));
+          out.push(prefixes[0].el);
+          break;
+        }
+      }
+    }
+    return out;
+  }
+  async function fillEmergencyPhoneDropdowns(profile) {
+    const prefix = phoneParts(profile.emergencyPhone || '')[0];
+    if (!prefix) return { n: 0, check: 0 };
+    let n = 0, check = 0;
+    for (const trigger of emergencyPhonePrefixTargets()) {
+      const choice = await chooseInputOption(trigger, [prefix], [], text => /^0\d{1,2}$/.test(text));
+      const ok = choice.ok || norm(trigger.value) === norm(prefix);
+      mark(trigger, ok);
+      if (ok) n++; else check++;
+    }
+    return { n, check };
+  }
+  async function fillBirthDateDropdowns(profile) {
+    const parts = dateParts(profile.birth || '');
+    if (!parts[1] || !parts[2]) return { n: 0, check: 0 };
+    let n = 0, check = 0;
+    const items = analyze(curMappings).filter(x => x.m && x.m.field.key === 'birth' && x.el.tagName === 'INPUT' && x.el.type === 'text');
+    for (const x of items) {
+      const part = birthInputPart(x.el, x.desc);
+      if (!part) continue;
+      const raw = part === 'month' ? parts[1] : parts[2];
+      const number = String(parseInt(raw, 10));
+      const unit = part === 'month' ? '월' : '일';
+      const values = [String(raw).padStart(2, '0'), number, number + unit, String(raw).padStart(2, '0') + unit];
+      const range = part === 'month' ? /^(?:0?[1-9]|1[0-2])(?:월)?$/ : /^(?:0?[1-9]|[12]\d|3[01])(?:일)?$/;
+      const choice = await chooseInputOption(x.el, values, [], text => range.test(text));
+      const ok = choice.ok || values.some(v => norm(v) === norm(x.el.value));
+      mark(x.el, ok);
+      if (ok) n++; else check++;
+    }
+    return { n, check };
   }
 
   // 팝업의 "칸 알려 주기" 버튼에서 시작합니다. 페이지에 값은 읽거나 전달하지 않습니다.

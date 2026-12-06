@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>KORDI 이름·이메일 칸 재현</title>
+<style>
+  body{font:14px sans-serif}
+  .email-row{display:flex;align-items:flex-start;gap:18px;position:relative;margin:24px 0}
+  .email-field{display:flex;flex-direction:column;position:relative}
+  .email-field input{width:220px;height:34px}
+  .email-field.domain-choice input{width:140px}
+  .options{position:absolute;z-index:5;top:56px;left:0;width:140px;background:#fff;border:1px solid #aaa}
+  .options [role=option]{padding:6px;cursor:pointer}
+</style></head><body>
+<h3>인적사항</h3>
+<div class="email-field"><label for="person">성명 | 인증을 진행해주세요. | 이름을 입력하세요.</label><input id="person" name="person_name" type="text"></div>
+<div class="email-row">
+<div class="email-field"><label for="email-id">이메일 | 인증을 진행해주세요. | 이메일 아이디를 입력하세요.</label><input id="email-id" name="input-email_account" type="text"></div>
+<div class="email-field"><label for="email-domain">이메일 | 인증을 진행해주세요. | 이메일 도메인을 입력하세요</label><input id="email-domain" name="input-email_domain" type="text"></div>
+<div class="email-field domain-choice"><label for="email-select">선택하세요. | 이메일 | 인증을 진행해주세요. | 선택하세요.</label><input id="email-select" name="input-206" type="text" placeholder="선택하세요.">
+<div id="email-options" class="options" hidden>
+  <div role="option">직접입력</div><div role="option">gmail.com</div><div role="option">naver.com</div><div role="option">daum.net</div>
+</div>
+</div>
+</div>
+<div class="email-row">
+<div class="email-field"><label for="confirm-id">이메일 확인 | 인증을 진행해주세요. | 이메일 아이디를 입력하세요.</label><input id="confirm-id" name="email_confirmation_account" type="text"></div>
+<div class="email-field"><label for="confirm-domain">이메일 확인 | 인증을 진행해주세요. | 이메일 도메인을 입력하세요</label><input id="confirm-domain" name="email_confirmation_domain" type="text"></div>
+<div class="email-field domain-choice"><label for="confirm-select">선택하세요. | 이메일 확인 | 인증을 진행해주세요. | 선택하세요.</label><input id="confirm-select" name="input-214" type="text" placeholder="선택하세요.">
+<div id="confirm-options" class="options" hidden>
+  <div role="option">직접입력</div><div role="option">gmail.com</div><div role="option">naver.com</div><div role="option">daum.net</div>
+</div>
+</div>
+</div>
+<div class="email-field"><label for="auth">인증번호</label><input id="auth" name="verification_code" type="text"></div>
+<script src="../schema.js"></script><script src="../alias.js"></script><script src="../qnet.js"></script><script src="../fill.js"></script><script src="sample.js"></script>
+<script>
+  window.__domainSelections = 0;
+  for (const [triggerId, optionsId, domainId] of [['email-select','email-options','email-domain'],['confirm-select','confirm-options','confirm-domain']]) {
+    const trigger=document.getElementById(triggerId), menu=document.getElementById(optionsId), domain=document.getElementById(domainId);
+    trigger.addEventListener('click',()=>{menu.hidden=!menu.hidden;trigger.setAttribute('aria-expanded',String(!menu.hidden));});
+    for (const option of menu.querySelectorAll('[role="option"]')) option.addEventListener('click',()=>{
+      const selected=option.textContent.trim();
+      trigger.value=selected;
+      if (selected !== '직접입력') {
+        domain.value=selected;
+        domain.dispatchEvent(new Event('input',{bubbles:true}));
+        domain.dispatchEvent(new Event('change',{bubbles:true}));
+      }
+      menu.hidden=true;trigger.setAttribute('aria-expanded','false');window.__domainSelections++;
+    });
+  }
+  if (new URLSearchParams(location.search).has('direct')) {
+    for (const option of document.querySelectorAll('[role="option"]')) {
+      if (option.textContent.trim() === 'gmail.com') option.remove();
+    }
+  }
+  if (new URLSearchParams(location.search).has('open')) {
+    document.getElementById('email-options').hidden=false;
+  }
+</script>
+</body></html>

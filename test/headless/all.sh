@@ -81,6 +81,34 @@ want="3/0 name=true email=true picker=0"
 got=$(NOINJECT=1 node test/headless/cdp.mjs "$ROOT" "http://127.0.0.1:8765/test/focuscheck.html" "$PORT" test/headless/focuscheck.js 2>&1 | tail -1)
 if [ "$got" = "$want" ]; then ok "focuscheck $got"; else bad "focuscheck 기대 $want / 실제 $got"; fi
 
+say "== 1c-1. KCMF 휴대전화 라벨이 자격증 구역에서 자격번호로 오인되지 않음 =="
+want="match=phone section=certificates phone=01012345678 result=1/0"
+got=$(NOINJECT=1 node test/headless/cdp.mjs "$ROOT" "http://127.0.0.1:8765/test/kcmf-phone.html" "$PORT" test/headless/kcmf-phone.js 2>&1 | tail -1)
+if [ "$got" = "$want" ]; then ok "kcmf-phone $got"; else bad "kcmf-phone 기대 $want / 실제 $got"; fi
+
+say "== 1c-2. LH 우편번호·도로명·상세주소가 검색 문구와 자격증 구역에 가려지지 않음 =="
+want="fields=zip/address1/address2 values=04524/서울특별시 중구 을지로 79/101동 1001호 result=3/0"
+got=$(NOINJECT=1 node test/headless/cdp.mjs "$ROOT" "http://127.0.0.1:8765/test/lh-address.html" "$PORT" test/headless/lh-address.js 2>&1 | tail -1)
+if [ "$got" = "$want" ]; then ok "lh-address $got"; else bad "lh-address 기대 $want / 실제 $got"; fi
+
+say "== 1c-3. KORDI 인증 안내와 이메일 도메인·성명 칸 =="
+want="fields=name/email/email/(제외)/email/email/(제외)/(제외) values=홍길동/testuser/gmail.com/testuser/gmail.com domains=gmail.com/gmail.com selected=2 auth= result=7/0"
+got=$(NOINJECT=1 node test/headless/cdp.mjs "$ROOT" "http://127.0.0.1:8765/test/kordi-email.html" "$PORT" test/headless/kordi-email.js 2>&1 | tail -1)
+if [ "$got" = "$want" ]; then ok "kordi-email $got"; else bad "kordi-email 기대 $want / 실제 $got"; fi
+got=$(NOINJECT=1 node test/headless/cdp.mjs "$ROOT" "http://127.0.0.1:8765/test/kordi-email.html?open=1" "$PORT" test/headless/kordi-email.js 2>&1 | tail -1)
+if [ "$got" = "$want" ]; then ok "kordi-email-open $got"; else bad "kordi-email-open 기대 $want / 실제 $got"; fi
+want="fields=name/email/email/(제외)/email/email/(제외)/(제외) values=홍길동/testuser/gmail.com/testuser/gmail.com domains=직접입력/직접입력 selected=2 auth= result=7/0"
+got=$(NOINJECT=1 node test/headless/cdp.mjs "$ROOT" "http://127.0.0.1:8765/test/kordi-email.html?direct=1" "$PORT" test/headless/kordi-email.js 2>&1 | tail -1)
+if [ "$got" = "$want" ]; then ok "kordi-email-direct $got"; else bad "kordi-email-direct 기대 $want / 실제 $got"; fi
+say "== 1c-4. KORDI 비상연락처 앞자리와 생년월일 월·일 선택 =="
+want="fields=emergencyPhone/emergencyPhone/birth/birth values=010/98765432/3/7 selected=3 result=7/0"
+got=$(NOINJECT=1 node test/headless/cdp.mjs "$ROOT" "http://127.0.0.1:8765/test/kordi-contact.html" "$PORT" test/headless/kordi-contact.js 2>&1 | tail -1)
+if [ "$got" = "$want" ]; then ok "kordi-contact $got"; else bad "kordi-contact 기대 $want / 실제 $got"; fi
+say "== 1c-5. 자격증명이 빈 행은 건너뛰고 직접 입력한 행만 채움 =="
+want="fields=certificates.name/certificates.number/certificates.name/certificates.number blank=/// manual=한국사능력검정시험 1급/2401-000123/국사편찬위원회/2024-02-20 result=3/0"
+got=$(NOINJECT=1 node test/headless/cdp.mjs "$ROOT" "http://127.0.0.1:8765/test/cert-name-gate.html" "$PORT" test/headless/cert-name-gate.js 2>&1 | tail -1)
+if [ "$got" = "$want" ]; then ok "cert-name-gate $got"; else bad "cert-name-gate 기대 $want / 실제 $got"; fi
+
 say "== 1d. 우편번호 찾기 창 (코스트코 recruiter 예전 화면) =="
 want="z=04524 a=서울특별시 중구 을지로 79 d=101동 1001호 open=false reason="
 got=$(NOINJECT=1 node test/headless/cdp.mjs "$ROOT" "http://127.0.0.1:8765/test/costco-address.html" "$PORT" test/headless/costco-address.js 2>&1 | tail -1)

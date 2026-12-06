@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>KORDI 비상연락처·생년월일 재현</title>
+<style>
+  body{font:14px sans-serif}
+  table{border-collapse:collapse;width:900px}
+  th,td{border-bottom:1px solid #ccc;padding:12px;text-align:left;vertical-align:top}
+  th{width:180px;background:#f4f7f8}
+  .choice{display:inline-block;position:relative;margin-right:14px}
+  .options{position:absolute;z-index:5;top:100%;left:0;max-height:180px;overflow:auto;background:#fff;border:1px solid #aaa;width:140px}
+  .options [role=option]{padding:6px;cursor:pointer}
+  input{height:34px;width:180px}
+</style></head><body>
+<table><tbody>
+<tr><th>비상연락처</th><td class="emergency-row">
+  <div class="choice"><input id="emergency-prefix" name="input-384" type="text" placeholder="비상연락처" aria-haspopup="listbox" aria-expanded="false">
+    <div id="prefix-options" class="options" hidden><div role="option">010</div><div role="option">011</div><div role="option">016</div><div role="option">017</div><div role="option">019</div><div role="option">02</div><div role="option">031</div></div>
+  </div>
+  <label for="emergency-number">전화번호</label><input id="emergency-number" name="emergency_number" type="text" placeholder="전화번호">
+</td></tr>
+<tr><th>생년월일</th><td class="birth-row">
+  <div class="choice"><label for="birth-month">월</label><input id="birth-month" name="input-394" type="text" placeholder="월" aria-haspopup="listbox" aria-expanded="false">
+    <div id="month-options" class="options" hidden>
+      <div role="option">1</div><div role="option">2</div><div role="option">3</div><div role="option">4</div><div role="option">5</div><div role="option">6</div><div role="option">7</div><div role="option">8</div><div role="option">9</div><div role="option">10</div><div role="option">11</div><div role="option">12</div>
+    </div>
+  </div>
+  <div class="choice"><label for="birth-day">일</label><input id="birth-day" name="input-397" type="text" placeholder="일" aria-haspopup="listbox" aria-expanded="false">
+    <div id="day-options" class="options" hidden>
+      <div role="option">1</div><div role="option">2</div><div role="option">3</div><div role="option">4</div><div role="option">5</div><div role="option">6</div><div role="option">7</div><div role="option">8</div><div role="option">9</div><div role="option">10</div><div role="option">11</div><div role="option">12</div><div role="option">13</div><div role="option">14</div><div role="option">15</div><div role="option">16</div><div role="option">17</div><div role="option">18</div><div role="option">19</div><div role="option">20</div><div role="option">21</div><div role="option">22</div><div role="option">23</div><div role="option">24</div><div role="option">25</div><div role="option">26</div><div role="option">27</div><div role="option">28</div><div role="option">29</div><div role="option">30</div><div role="option">31</div>
+    </div>
+  </div>
+</td></tr>
+</tbody></table>
+<script src="../schema.js"></script><script src="../alias.js"></script><script src="../qnet.js"></script><script src="../fill.js"></script><script src="sample.js"></script>
+<script>
+  window.__contactSelections=0;
+  for (const [triggerId, optionsId] of [['emergency-prefix','prefix-options'],['birth-month','month-options'],['birth-day','day-options']]) {
+    const trigger=document.getElementById(triggerId), menu=document.getElementById(optionsId);
+    trigger.addEventListener('click',()=>{menu.hidden=!menu.hidden;trigger.setAttribute('aria-expanded',String(!menu.hidden));});
+    for (const option of menu.querySelectorAll('[role="option"]')) option.addEventListener('click',()=>{
+      trigger.value=option.textContent.trim();
+      menu.hidden=true;trigger.setAttribute('aria-expanded','false');window.__contactSelections++;
+    });
+  }
+</script>
+</body></html>

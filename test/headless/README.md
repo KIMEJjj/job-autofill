@@ -12,6 +12,11 @@
 - `all.sh`는 `make_templates.py`가 다시 만드는 양식 시험 파일을 시작 시 임시 백업하고 종료 때 복원해, 시험 전 사용자의 로컬 양식 변경도 보존합니다.
 - 실제 확장 검사: `node test/headless/real-ext.mjs <확장폴더> [Greenhouse 공고 주소…]` — 시험용 크롬에 확장을 그대로 올리고(CDP `Extensions.loadUnpacked`) 실제 툴바 버튼(`Extensions.triggerAction`)으로 팝업을 열어 설정 저장(사진·Twitter/X 값 유지)·칸 알려 주기·채우기·선택 목록을 가짜 정보로 확인(제출 안 함, all.sh 7번, `GH_URLS`로 공고 주소 전달). 팝업을 일반 탭으로 열면 보안 검사 때문에 선택 목록이 동작하지 않음
 - 거주 국가·이메일 받기 질문: `test/residence.html` + `residence.js` (all.sh 1f)
+- KCMF 휴대전화 칸이 자격증 구역의 `number`로 오분류되지 않는지 확인: `test/kcmf-phone.html` + `kcmf-phone.js` (all.sh 1c-1)
+- LH 우편번호·도로명·상세주소 입력칸이 자격증 구역/검색 문구 때문에 오분류·제외되지 않는지 확인: `test/lh-address.html` + `lh-address.js` (all.sh 1c-2)
+- KORDI의 인증 안내가 성명·이메일 도메인 칸을 제외하지 않고, 닫힌/열린 목록에서 이메일 도메인을 고르며 목록에 없는 도메인은 직접입력으로 전환하고 인증번호는 건너뛰는지 확인: `test/kordi-email.html` + `kordi-email.js` (all.sh 1c-3)
+- KORDI 비상연락처를 앞자리 선택 목록+번호 칸으로 나누어 넣고 생년월일 월·일 선택지를 고르는지 확인: `test/kordi-contact.html` + `kordi-contact.js` (all.sh 1c-4)
+- KORDI에서 자격증명이 비어 있는 행을 건너뛰고, 입력된 자격증명과 일치하는 항목만 같은 행에 채우는지 확인: `test/cert-name-gate.html` + `cert-name-gate.js` (all.sh 1c-5)
 - 그리팅 주소 찾기 상자(대상웰라이프 구조): `test/greeting-address.html` + `greeting-address.js` — 현주소·주민등록지(같음/다른 주소), 같은 우편번호의 가게 등록 줄 거르기, 예전 글자만 들어간 주소 다시 고르기, 우편번호·퇴직사유·어학 등록번호·봉사 주관기관 칸 연결 (all.sh 1f)
 - 양식 파일 채우기: `python3 test/docfill/make_templates.py && node test/headless/docfill-test.mjs "$PWD" && python3 test/docfill/verify.py test/docfill/out/resume_채움.* test/docfill/out/shapes_채움.docx` (변형 구조 shapes.docx 포함, `FILES=`로 파일 지정, 수원대 실제 양식은 `test/docfill/_local/`, 배포 제외)
 - 이력서 내보내기: `resume-test.mjs <확장폴더>` → test/docfill/out/cv.docx·cv.pdf·cv_en.*
