@@ -9,7 +9,7 @@ mkdir -p dist
 # 새 버전 묶음을 다시 만들 때만 그 버전의 기존 산출물을 지우고, 다른 버전은 보존합니다.
 rm -rf "$OUT" "$PKG" "$PKG.zip"
 mkdir -p "$OUT"
-rsync -a --exclude 'test/' --exclude 'native/' --exclude 'dist/' --exclude 'guide/' --exclude 'touchid-test.*' --exclude 'build-dist.sh' --exclude '.DS_Store' --exclude '.gitignore' --exclude '.github/' --exclude 'MAINTAINING.md' --exclude 'README.md' --exclude '인수인계.md' --exclude '작업기록.md' --exclude 'AGENTS.md' --exclude 'AGENTS.local.md' --exclude 'CLAUDE.md' --exclude '발표자료/' --exclude 'demo/' ./ "$OUT/"
+rsync -a --exclude '.git' --exclude '.claude/' --exclude 'test/' --exclude 'native/' --exclude 'dist/' --exclude 'guide/' --exclude 'touchid-test.*' --exclude 'build-dist.sh' --exclude '.DS_Store' --exclude '.gitignore' --exclude '.github/' --exclude 'MAINTAINING.md' --exclude 'README.md' --exclude '인수인계.md' --exclude '작업기록.md' --exclude 'AGENTS.md' --exclude 'AGENTS.local.md' --exclude 'CLAUDE.md' --exclude '발표자료/' --exclude 'demo/' ./ "$OUT/"
 python3 - "$OUT/manifest.json" <<'PY'
 import json,sys
 p=sys.argv[1]; m=json.load(open(p))
