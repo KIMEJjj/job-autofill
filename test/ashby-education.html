@@ -1,0 +1,59 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Ashby 학력 시작일·종료일 시험</title>
+<style>
+  body { font: 15px -apple-system, "Apple SD Gothic Neo", sans-serif; margin: 30px; }
+  .education { max-width: 620px; }
+  .education-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+  .educationFlexField { display: flex; flex-direction: column; gap: 8px; }
+  .date-parts { display: flex; gap: 8px; }
+  select { padding: 8px; min-width: 130px; font: inherit; }
+</style>
+<h1>지원서</h1>
+<section class="education">
+  <h2>Education</h2>
+  <div class="education-row">
+    <div class="educationFlexField">
+      <label>Start Date</label>
+      <div class="date-parts">
+        <select id="hs-start-month"><option value="">Month...</option></select>
+        <select id="hs-start-year"><option value="">Year...</option></select>
+      </div>
+    </div>
+    <div class="educationFlexField">
+      <label>End Date</label>
+      <div class="date-parts">
+        <select id="hs-end-month"><option value="">Month...</option></select>
+        <select id="hs-end-year"><option value="">Year...</option></select>
+      </div>
+      <span>Still Student?</span>
+    </div>
+  </div>
+  <div class="education-row">
+    <div class="educationFlexField">
+      <label>Start Date</label>
+      <div class="date-parts">
+        <select id="uni-start-month"><option value="">Month...</option></select>
+        <select id="uni-start-year"><option value="">Year...</option></select>
+      </div>
+    </div>
+    <div class="educationFlexField">
+      <label>End Date</label>
+      <div class="date-parts">
+        <select id="uni-end-month"><option value="">Month...</option></select>
+        <select id="uni-end-year"><option value="">Year...</option></select>
+      </div>
+      <span>Still Student?</span>
+    </div>
+  </div>
+</section>
+<script>
+  const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  for (const select of document.querySelectorAll('select[id$="-month"]')) {
+    for (const month of months) select.add(new Option(month, month));
+  }
+  for (const select of document.querySelectorAll('select[id$="-year"]')) {
+    for (let year = 2027; year >= 1990; year--) select.add(new Option(String(year), String(year)));
+  }
+</script>
+<script src="../schema.js"></script><script src="../alias.js"></script><script src="../qnet.js"></script><script src="../fill.js"></script><script src="sample.js"></script>

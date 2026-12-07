@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>국민대학교 병역·기타 입력 재현</title>
+  <style>
+    body{font:14px sans-serif}
+    .row,.field{display:flex;align-items:center;gap:12px;margin:12px 0}
+    .title{min-width:120px}
+    .buttons{display:flex;gap:8px}
+    button[type=button]{padding:8px 12px}
+    button[aria-pressed=true]{background:#d9ecff}
+    .select-wrap{position:relative}
+    .options{position:absolute;z-index:5;top:40px;left:0;min-width:180px;background:#fff;border:1px solid #aaa}
+    .options.search{bottom:40px;top:auto;padding:8px}
+    .options.search input{width:100%;box-sizing:border-box;padding:6px;margin-bottom:6px}
+    .options [role=option]{padding:8px;cursor:pointer}
+  </style>
+</head>
+<body>
+  <h3>병역</h3>
+  <div class="row"><span>병역 | 입대일</span><input id="military-start" type="text"></div>
+  <div class="row"><span>병역 | 제대일</span><input id="military-end" type="text"></div>
+  <div class="field">
+    <span class="title">병역</span>
+    <div class="buttons" id="military-status">
+      <button type="button">비대상</button><button type="button">군필</button>
+      <button type="button">미필</button><button type="button">면제</button><button type="button">복무중</button>
+    </div>
+  </div>
+  <div class="field">
+    <span class="title">병역</span>
+    <div class="buttons" id="military-months">
+      <button type="button">18 개월</button><button type="button">21 개월</button><button type="button">24 개월</button>
+    </div>
+  </div>
+  <div class="field">
+    <span class="title">제대구분</span>
+    <div class="select-wrap">
+      <button type="button" id="discharge" aria-expanded="false"><p>제대구분을 선택해주세요.</p><svg width="12" height="12"></svg></button>
+      <div class="options" id="discharge-options" hidden>
+        <div role="option">선택안함</div><div role="option">만기제대</div><div role="option">소집해제</div>
+        <div role="option">의가사제대</div><div role="option">의병제대</div><div role="option">불명예제대</div>
+        <div role="option">상이제대</div><div role="option">직업입력</div>
+      </div>
+    </div>
+  </div>
+  <h3>기본정보</h3>
+  <div class="field">
+    <span class="title">국적*</span>
+    <div class="select-wrap">
+      <button type="button" id="nationality" aria-expanded="false"><p>국적을 선택해주세요.</p><svg width="12" height="12"></svg></button>
+    </div>
+  </div>
+  <div class="field"><label class="title" for="hobby">취미</label><input id="hobby" name="etcGroupResumeItemAnswers.hobby" type="text"></div>
+  <div class="field"><label class="title" for="talent">특기</label><input id="talent" name="etcGroupResumeItemAnswers.specialAbility" type="text"></div>
+  <h3>경력</h3>
+  <div class="field"><span class="title">입사가능일자</span><input id="available-date" type="text"></div>
+  <div class="field">
+    <span class="title">지원경로*</span>
+    <div class="select-wrap">
+      <button type="button" id="apply-source" aria-expanded="false"><p>지원경로를 선택해주세요.</p><svg width="12" height="12"></svg></button>
+      <div class="options" id="source-options" hidden>
+        <div role="option">채용사이트</div><div role="option">지인추천</div>
+      </div>
+    </div>
+  </div>
+  <script src="../schema.js"></script><script src="../alias.js"></script><script src="../qnet.js"></script>
+  <script src="../fill.js"></script><script src="sample.js"></script>
+  <div id="nationality-popup" hidden style="position:fixed;top:8px;left:40px;background:#fff;border:1px solid #888;padding:8px;z-index:50;min-width:200px">
+    <input id="nationality-search" type="text" placeholder="국적을 검색해주세요.">
+    <div id="nationality-results" role="listbox"></div>
+  </div>
+  <script>
+    const ALL_COUNTRIES=['대한민국','미국','중국','일본','베트남','필리핀','가나','가봉','그리스','나이지리아','네덜란드','노르웨이','뉴질랜드'];
+    // 실제 화면처럼 목록이 길어 처음에는 일부만 보이고, 검색해야 대한민국이 나타나는 형태
+    const INITIAL_COUNTRIES=ALL_COUNTRIES.filter(name=>name!=='대한민국').slice(0,8);
+    const nationalityButton=document.getElementById('nationality');
+    const nationalityPopup=document.getElementById('nationality-popup');
+    const nationalitySearch=document.getElementById('nationality-search');
+    const nationalityResults=document.getElementById('nationality-results');
+    // ?plain=1: 실제 국민대 화면처럼 항목에 role이 없고 글자가 '대한민국'뿐이며, 누름은 항목 줄(div)이 받음.
+    // 검색 뒤 한 줄만 남으면 목록 바깥 상자의 글자도 '대한민국'이 되어, 바깥 상자를 누르면 선택되지 않음
+    const PLAIN=new URLSearchParams(location.search).has('plain');
+    function renderNationalities(list) {
+      nationalityResults.innerHTML='';
+      if (PLAIN) nationalityResults.removeAttribute('role');
+      for (const name of list) {
+        if (PLAIN) {
+          const row=document.createElement('div');
+          row.className='country-row';
+          const label=document.createElement('span');
+          label.textContent=name;
+          row.appendChild(label);
+          row.addEventListener('click',()=>{
+            nationalityButton.querySelector('p').textContent=name;
+            nationalityButton.dataset.value=name;
+            nationalityPopup.hidden=true;
+            nationalityButton.setAttribute('aria-expanded','false');
+          });
+          nationalityResults.appendChild(row);
+          continue;
+        }
+        const option=document.createElement('div');
+        option.setAttribute('role','option');
+        option.textContent=name==='대한민국'?'🇰🇷 대한민국 (Republic of Korea)':name;
+        // 실제 화면처럼 누름(mousedown)에서 선택되는 항목
+        option.addEventListener('mousedown',()=>{
+          nationalityButton.querySelector('p').textContent=name;
+          nationalityButton.dataset.value=name;
+          nationalityPopup.hidden=true;
+          nationalityButton.setAttribute('aria-expanded','false');
+        });
+        nationalityResults.appendChild(option);
+      }
+    }
+    function toggleNationalities(open) {
+      nationalityPopup.hidden=!open;
+      nationalityButton.setAttribute('aria-expanded',String(open));
+      if (open) {
+        const r=nationalityButton.getBoundingClientRect();
+        nationalityPopup.style.top=Math.max(8,r.top-320)+'px';
+        nationalityPopup.style.left=r.left+'px';
+        nationalitySearch.value='';
+        renderNationalities(INITIAL_COUNTRIES);
+      }
+    }
+    nationalityButton.addEventListener('click',()=>toggleNationalities(nationalityPopup.hidden));
+    nationalitySearch.addEventListener('input',()=>{
+      const q=nationalitySearch.value.trim();
+      renderNationalities(ALL_COUNTRIES.filter(name=>name.includes(q)));
+    });
+    // 실제 화면처럼 검색칸 밖으로 초점이 나가면 목록이 닫히는 형태
+    nationalitySearch.addEventListener('blur',()=>{
+      setTimeout(()=>{ if (document.activeElement!==nationalitySearch) toggleNationalities(false); },80);
+    });
+    for (const [buttonId, menuId] of [['discharge','discharge-options'],['apply-source','source-options']]) {
+      const button=document.getElementById(buttonId), menu=document.getElementById(menuId);
+      button.addEventListener('click',()=>{
+        menu.hidden=!menu.hidden;
+        button.setAttribute('aria-expanded',String(!menu.hidden));
+      });
+      for (const option of menu.querySelectorAll('[role=option]')) option.addEventListener('click',()=>{
+        button.querySelector('p').textContent=option.textContent.trim();
+        menu.hidden=true;
+        button.setAttribute('aria-expanded','false');
+        button.dataset.value=option.textContent.trim();
+      });
+    }
+    for (const group of document.querySelectorAll('.buttons')) {
+      for (const button of group.querySelectorAll('button')) button.addEventListener('click',()=>{
+        for (const other of group.querySelectorAll('button')) other.setAttribute('aria-pressed',String(other===button));
+      });
+    }
+    if (new URLSearchParams(location.search).has('discharge-open')) {
+      document.getElementById('discharge').click();
+    }
+    if (new URLSearchParams(location.search).has('nationality-open')) {
+      document.getElementById('nationality').click();
+    }
+  </script>
+</body>
+</html>

@@ -1,5 +1,4 @@
 hr-suprema
-descentekorea
 mirae-n
 linkareer
 enf-recruit
@@ -19,3 +18,5 @@ hanamts
 parnas
 sase
 rsquare
+kbsec
+soomgo

@@ -3,7 +3,7 @@
 // 사용: window.__pubFill(profile, { overwrite:false })  /  window.__pubScan()
 (function () {
   // 버전이 같을 때만 다시 불러오지 않음 (확장을 고친 뒤에는 페이지 새로고침 없이도 새 엔진 사용)
-  const ENGINE = '0.5.112';
+  const ENGINE = '0.5.134';
   if (window.__pubFillLoaded === ENGINE) return;
   window.__pubFillLoaded = ENGINE;
   const { SCALAR, LISTS } = window.PUBFILL_SCHEMA;
@@ -212,7 +212,9 @@
   const isUserSkip = (fp, fieldMappings) => !!(fp && fieldMappings && fieldMappings[fp] === '__skip__');
   // 알려 주기로도 절대 채우지 않는 칸 (주민번호·비밀번호·인증번호 등)
   const HARD_SKIP = ['주민등록', '주민번호', '인증번호', '비밀번호', 'password', 'captcha', '보안문자'];
-  const isHardSkip = desc => HARD_SKIP.some(k => norm(desc).includes(norm(k)));
+  // '주민등록 상 생년월일'(선문대)처럼 주민등록번호가 아니라 생년월일을 묻는 칸은 예외. 번호·뒷자리를 묻는 칸은 계속 제외
+  const rrnBirthOnly = d => /생년월일|dateofbirth|birthdate/.test(d) && !/번호|뒷자리|뒤\s*\d|back/.test(d.replace(/주민등록(상)?/g, ''));
+  const isHardSkip = desc => { const d = norm(desc); return HARD_SKIP.some(k => d.includes(norm(k)) && !(norm(k) === '주민등록' && rrnBirthOnly(d))); };
   let curMappings = {}; // 이번 채우기에서 쓰는 이 사이트의 연결
   // 버튼형 목록·버튼 묶음 지문 (값이 아니라 칸 모양으로만 만듦)
   const fpDropdown = btn => JSON.stringify(['dropdown', norm(textOf(btn)).slice(0, 40), norm(groupTitle(btn, 30))]);
@@ -221,7 +223,7 @@
 
   // 칸 내부 이름(마지막 마디) → 내 정보 항목. 그리팅은 회사가 달라도 이름이 같아 한 번 배우면 모든 회사에 적용됨
   const NAME_HINTS = {
-    hobby: 'hobby', specialskill: 'talent', colorblindness: 'colorBlind', applicationsource: 'applySource',
+    hobby: 'hobby', specialskill: 'talent', specialability: 'talent', colorblindness: 'colorBlind', applicationsource: 'applySource',
     totalcreditsearned: 'education.credits', maincampusbranchcampus: 'education.campus',
     department: 'career.dept', annualsalary: 'career.salary', previoussalary: 'career.salary', reasonforresignation: 'career.reason', positionrank: 'career.position',
     foreignlanguage: 'languages.language', conversationalproficiency: 'languages.speak', writingproficiency: 'languages.write', readingproficiency: 'languages.read',
@@ -235,6 +237,10 @@
     skillcategory: 'skills.category', skilllevel: 'skills.level',
     // 대상(그리팅) 봉사활동 주관기관: 자격증 발급기관으로 잡히지 않게
     hostorganization: 'activities.org',
+    // 선문대(eGov) 지원서: 줄 번호가 붙은 이름(admsYm1…)은 끝 숫자를 떼고 찾음. __skip = 사람이 판단할 칸(부전공·휴학)
+    admsym: 'education.start', getym: 'education.end', schnm: 'education.school', getpoint: 'education.gpa', degreeclscd: 'education.level',
+    zipcd: 'zip', addr1: 'address1', addr2: 'address2', add2: 'address2', bohunyn: 'veteran',
+    minorkind: '__skip', minornm: '__skip', huhakreason: '__skip', bohunnum: '__skip', armydiv: 'military',
   };
   function nameHint(el) {
     const nm = (el.name || '').toLowerCase(); if (!nm) return null;
@@ -253,7 +259,9 @@
       if (prev === 'serviceperiod') return mappedField(s0 ? 'militaryStart' : 'militaryEnd');
       if (prev === 'projectperiod') return mappedField(s0 ? 'projects.start' : 'projects.end');
     }
-    return NAME_HINTS[last] ? mappedField(NAME_HINTS[last]) : null;
+    const hit = NAME_HINTS[last] || (/[a-z]\d+$/.test(last) ? NAME_HINTS[last.replace(/\d+$/, '')] : null);
+    if (hit === '__skip') return { skip: true };
+    return hit ? mappedField(hit) : null;
   }
 
   // ---------- 항목 맞추기 ----------
@@ -266,7 +274,9 @@
   }
   function birthInputPart(el, desc = '') {
     const text = norm([el.placeholder || '', el.title || '', el.getAttribute('aria-label') || '', desc].join(' '))
-      .replace(/생년월일|birthdate|dateofbirth/g, '');
+      .replace(/생년월일|birthdate|dateofbirth/g, '')
+      // '일'이 들어 있지만 날짜의 일이 아닌 말(이메일 등): 경기대 첫 화면에서 이메일 칸이 생년월일 '일' 칸으로 잡혔음
+      .replace(/이메일|e-?mail|메일|일반|일련|일정|일괄/g, '');
     if (/월|(^|[^a-z])month([^a-z]|$)/.test(text)) return 'month';
     if (/일|(^|[^a-z])day([^a-z]|$)/.test(text)) return 'day';
     return '';
@@ -311,11 +321,59 @@
   function match(el, desc, section) {
     const d = norm(desc);
     const attr = norm((el.name || '') + ' ' + (el.id || ''));
+    // 입사 가능 시점은 지원자가 직접 판단하는 항목이며, 경력 시작일로 대신 채우지 않음
+    if (/입사가능일|출근가능일|근무가능일|availabledate|availabilitydate/.test(d)) return { skip: true };
     // 명시적인 휴대전화 라벨은 화면 구역이 잘못 이어져도 자격번호로 분류하지 않음
     const phone = SCALAR_FIELDS.find(f => f.key === 'phone');
     if (!isHardSkip(d) && el.tagName === 'INPUT' && ['text', 'tel'].includes(el.type) && phone && scoreField(phone, d) > 0
       && ['휴대폰', '휴대전화', '핸드폰', '이동전화', 'mobile', 'cellphone'].some(k => d.includes(norm(k)))) {
       return { list: null, field: phone, score: 100 };
+    }
+    // 나라 목록(보기 20개 이상에 대한민국·Korea가 있음, 이름표 '국가' 등): 국적
+    if (el.tagName === 'SELECT' && el.options.length >= 20 && !/거주|residence|based|출생|birth/.test(d)) {
+      const ot = [...el.options].map(o => norm(o.text));
+      const nat = SCALAR_FIELDS.find(f => f.key === 'nationality');
+      if (nat && ot.some(t => /^(대한민국|한국|korea|southkorea|republicofkorea|korea,republicof|korea\(republicof\))$/.test(t))) return { list: null, field: nat, score: 100 };
+    }
+    // 최종학력 라디오(보기: 고졸·전졸·대졸 이상 등, 그리팅 hanamts): 졸업한 학력 중 가장 높은 것
+    if (el.type === 'radio' && el.name) {
+      const rt = [...document.querySelectorAll(`input[type=radio][name="${CSS.escape(el.name)}"]`)].map(r => norm(textOf(radioLabelEl(r) || r.closest('label') || r.parentElement)));
+      if (rt.some(t => /^고졸/.test(t)) && rt.some(t => /^(대졸|전졸|전문대졸|초대졸|학사)/.test(t))) return { list: null, field: { key: 'finalEdu', label: '최종학력', type: 'select' }, score: 100 };
+    }
+    // 학교 이름 목록(보기 200개 이상, 이름표에 university·school·대학·학교): 최근 대학 이름과 같은 보기만 (Lever Palantir)
+    if (el.tagName === 'SELECT' && el.options.length >= 200 && /university|college|school|대학|학교/.test(d)) return { list: null, field: { key: 'lastUniversity', label: '최근 대학', type: 'select' }, score: 100 };
+    // 나이 칸: 생년월일로 계산한 만 나이(저장 안 함). 사이트가 계산하는 읽기 전용 칸(경기대 myAge)은 건드리지 않음
+    if (el.tagName === 'INPUT' && ['text', 'tel', 'number'].includes(el.type) && !el.readOnly) {
+      const core = norm(desc).replace(/[()（）\[\]]/g, '');
+      if (/^(나이만?|만나이|연령|age)$/.test(core) || /^age$/i.test(el.name || el.id || '')) return { list: null, field: { key: 'age', label: '나이(만)', type: 'text' }, score: 100 };
+    }
+    // 칸 안 내용(목록 보기)으로 먼저 판단: 이름표 표현이 학교마다 달라도 보기 글자는 거의 같음 (사용자 결정 2026-12-07 '일반화')
+    if (el.tagName === 'SELECT') {
+      const ot = [...el.options].map(o => norm(o.text)).filter(t => t && !/선택|^-+$/.test(t));
+      const has = re => ot.some(t => re.test(t));
+      const eduList = LISTS.find(l => l.key === 'education');
+      const eduF = k => eduList && eduList.fields.find(f => f.key === k);
+      const F = k => SCALAR_FIELDS.find(f => f.key === k);
+      // 학력 구분(고졸·전문학사·학사·석사·박사 중 둘 이상). '최종학력'처럼 한 칸짜리는 이름표 규칙에 맡김
+      const lv = ['^(고졸|고등학교|고등학교졸업)$', '^(전문학사|전문대학?|초대졸)$', '^(학사|대학교|대졸|4년제)$', '^(석사|대학원\\(?석사\\)?)$', '^(박사|대학원\\(?박사\\)?)$'].filter(r => has(new RegExp(r))).length;
+      if (lv >= 2 && !/최종/.test(d) && eduF('level')) return { list: 'education', field: eduF('level'), score: 100 };
+      // 졸업구분(졸업 + 재학·졸업예정·휴학·수료·중퇴)
+      if (has(/^졸업$/) && has(/^(재학|재학중|졸업예정|휴학|수료|중퇴)$/) && !/최종/.test(d) && eduF('status')) return { list: 'education', field: eduF('status'), score: 100 };
+      // 군별(육군 + 해군·공군)
+      if (has(/^육군$/) && has(/^(해군|공군)$/) && F('militaryBranch')) return { list: null, field: F('militaryBranch'), score: 100 };
+      // 병역구분(군필 + 미필·면제)
+      if (has(/^(군필|병역필)$/) && has(/^(미필|면제|병역면제)$/) && F('military')) return { list: null, field: F('military'), score: 100 };
+    }
+    // 병역 역종 목록(보기: 현역/보충역/면제, 경기대): 내 정보 '복무형태'로 계산한 값(militaryClass)
+    if (el.tagName === 'SELECT') {
+      const ot = [...el.options].map(o => norm(o.text));
+      if (ot.includes('현역') && ot.includes('보충역') && !ot.includes('군필')) return { list: null, field: { key: 'militaryClass', label: '복무형태(병역 역종)', type: 'select' }, score: 100 };
+    }
+    // 보기가 남·여뿐인 목록은 이름표가 '생년월일(성별)'이어도 성별(경기대 jumin2)
+    if (el.tagName === 'SELECT') {
+      const opts = [...el.options].map(o => norm(o.text)).filter(t => t && !/선택|^-+$|^—+$/.test(t.replace(/-/g, '')) && !/^-+선택-+$/.test(t));
+      const g = SCALAR_FIELDS.find(f => f.key === 'gender');
+      if (g && opts.length >= 2 && opts.length <= 3 && opts.every(t => /^(남|여|남자|여자|남성|여성|male|female|m|f)$/.test(t))) return { list: null, field: g, score: 100 };
     }
     const textInput = el.tagName === 'INPUT' && ['text', 'tel'].includes(el.type);
     const registeredAddress = /등본|주민등록|영구주소|registered|permanent/.test(d + ' ' + attr);
@@ -377,6 +435,21 @@
       const field = SCALAR_FIELDS.find(x => x.key === 'city');
       if (field) return { list: null, field, score: 100 };
     }
+    // Ashby 학력 기간은 "Start Date"·"End Date" 아래에 월 이름·연도 선택목록이 나뉘어 있음.
+    // 의미 있는 name/id가 없으므로 교육 날짜 구역과 선택지 모양을 함께 확인해 기존 학력 날짜에 연결.
+    if (el.tagName === 'SELECT') {
+      const box = el.closest('[class*="educationFlexField"]');
+      const label = norm(box ? cellText(box) : '');
+      const dateKey = label.startsWith('startdate') ? 'start' : label.startsWith('enddate') ? 'end' : '';
+      if (dateKey) {
+        const options = [...el.options].map(o => norm(o.text || o.value));
+        const isMonth = options.some(x => /^(january|february|march|april|may|june|july|august|september|october|november|december)$/.test(x));
+        const isYear = options.some(x => /^\d{4}$/.test(x));
+        const suffix = isMonth ? 'Month' : isYear ? 'Year' : '';
+        const field = suffix && LISTS.find(l => l.key === 'education').fields.find(f => f.key === dateKey + suffix);
+        if (field) return { list: 'education', field, score: 100 };
+      }
+    }
     // 학교 검색 칸: 학교명을 넣고 Enter (결과에서 고르는 것은 사용자)
     if (el.tagName === 'INPUT' && (el.type === 'search' || /학교검색|학교명검색/.test(d)) && (section === 'education' || /학교/.test(d))) return { list: 'education', field: { key: 'schoolSearch', type: 'search', label: '학교 검색' }, score: 60 };
     const byAttr = el.tagName !== 'TEXTAREA' && attrList(el);
@@ -395,7 +468,7 @@
       const F = k => SCALAR_FIELDS.find(f => f.key === k);
       // 그리팅 컴퓨터 활용능력 프로그램명: 내 정보에 맞는 항목이 없어 교육 과정명으로 잡히지 않게 제외(칸 알려 주기로 연결 가능)
       if (/computerskills.*\.programname$/i.test(el.name || '')) return { skip: true };
-      const hint = nameHint(el); if (hint) return { ...hint, score: 96 };
+      const hint = nameHint(el); if (hint) return hint.skip ? hint : { ...hint, score: 96 };
       if (/^country$/i.test(el.id || '') && el.matches('input[role="combobox"]')) { const f = F('nationality'); if (f) return { list: null, field: f, score: 96 }; }
       // Ashby: 성명 한 칸(_systemfield_name, Name/Legal Name)은 해외 지원서라 영문 성명. 전화 칸(type=tel, Phone)은 휴대폰
       if (el.tagName === 'INPUT' && /^_systemfield_name$/.test(el.name || el.id || '')) { const f = F('nameEn'); if (f) return { list: null, field: f, score: 96 }; }
@@ -411,7 +484,7 @@
       // 이메일 아이디 칸 (CJ 등: email_id). '아이디' 금지어는 로그인 아이디용이라 여기서는 예외
       if (el.tagName === 'INPUT' && (/(^|[^a-z])e?mail_?(id|local)\b/.test(an) || /이메일아이디|메일id/.test(d))) return { list: null, field: F('email'), score: 95 };
     }
-    if (SKIP.some(s => d.includes(norm(s)))) return { skip: true };
+    if (SKIP.some(s => d.includes(norm(s)) && !(norm(s) === '주민등록' && rrnBirthOnly(d)))) return { skip: true };
     // 칸 안 안내글이 날짜 항목 이름 그대로면(입대일·제대일 등) 그 항목으로 확정. 근처 오류 문구('복무기간을 입력해주세요')에 끌려 기간으로 오인식하는 것 방지
     const ph = norm(el.placeholder || '');
     if (ph && el.tagName === 'INPUT') {
@@ -420,8 +493,10 @@
     }
     let best = null;
     const isChoice = el.tagName === 'SELECT' || el.type === 'radio';
+    const plainEmailCombo = el.tagName === 'INPUT' && el.type === 'text' && el.getAttribute('role') === 'combobox'
+      && /^(?:이메일주소|emailaddress)$/.test(d) && !(el.closest && el.closest('[class*="select__control"]'));
     const emailBoxOk = el.tagName === 'SELECT' ? [...el.options].some(o => /\.(com|net|kr|co|org)\b|직접\s*입력/i.test(o.text + ' ' + o.value))
-      : !(el.type === 'radio' || el.type === 'checkbox' || el.getAttribute('role') === 'combobox' || (el.closest && el.closest('[class*="select__control"]')));
+      : (!(el.type === 'radio' || el.type === 'checkbox' || el.getAttribute('role') === 'combobox' || (el.closest && el.closest('[class*="select__control"]')))) || plainEmailCombo;
     const consider = (cand, score) => {
       if (cand.field.type === 'period' && isChoice) return; // 기간 쌍은 날짜 칸에만
       // 이메일은 글자 칸(또는 도메인 고르는 목록: naver.com·직접입력)에만. '채용 소식을 이메일로 받기' 같은 예/아니오 목록·선택 목록(Agoda)에는 잇지 않음
@@ -546,13 +621,15 @@
     ['비대상', '미해당', '해당없음', '해당사항없음', '비해당', '아니오', '아니요', '없음', '무', 'n', 'no'],
     ['대상', '해당', '예', '있음', '유', 'y', 'yes'],
     ['군필', '병역필', '필', '군필자', '만기전역', '전역', '복무완료'],
+    ['육군', 'army', '대한민국육군'], ['해군', 'navy', '대한민국해군'], ['공군', 'airforce', '대한민국공군'], ['해병대', '해병', 'marine', 'marinecorps'],
     ['미필', '병역미필', '미필자', '미복무'],
     ['면제', '병역면제', '군면제'],
     ['복무중', '복무', '군복무중', '재복무'],
     ['남', '남자', '남성', 'm', 'male'],
     ['여', '여자', '여성', 'f', 'female'],
-    ['사회복무요원', '공익근무요원', '공익'], ['현역병', '현역'], ['대한민국', '한국', 'korea', 'southkorea', 'korea,republicof', 'republicofkorea'], ['신입', '경력없음', '경력 없음', '해당없음'], ['경력', '경력있음', '경력 있음', '경력자'], ['졸업', '졸업자'], ['졸업예정', '졸업예정자'], ['재학', '재학중'], ['수료', '수료자'], ['학사', "bachelor's degree", "bachelor's", 'bachelor', 'bachelors'], ['전문학사', "associate's degree", "associate's", 'associate'], ['석사', "master's degree", "master's", 'master', 'masters'], ['박사', 'doctor of philosophy (ph.d.)', 'ph.d.', 'phd', 'doctorate'], ['고등학교', 'high school', 'high school diploma'], ['신입학', '입학', '일반입학', '신입생'], ['편입학', '편입', '편입생'], ['재입학', '재입생'],
+    ['사회복무요원', '공익근무요원', '공익'], ['현역병', '현역'], ['대한민국', '한국', 'korea', 'southkorea', 'korea,republicof', 'republicofkorea'], ['신입', '경력없음', '경력 없음', '해당없음'], ['경력', '경력있음', '경력 있음', '경력자'], ['졸업', '졸업자'], ['졸업예정', '졸업예정자'], ['재학', '재학중'], ['수료', '수료자'], ['학사', "bachelor's degree", "bachelor's", 'bachelor', 'bachelors'], ['전문학사', "associate's degree", "associate's", 'associate'], ['석사', "master's degree", "master's", 'master', 'masters'], ['박사', 'doctor of philosophy (ph.d.)', 'ph.d.', 'phd', 'doctorate'], ['고등학교', 'high school', 'high school diploma', '고졸', '고등학교졸업'], ['신입학', '입학', '일반입학', '신입생'], ['편입학', '편입', '편입생'], ['재입학', '재입생'],
     ['채용사이트', 'external job board', 'external job site', 'job board'],
+    ['대학교', '학사', '대졸', '4년제'], ['전졸', '전문대졸', '초대졸', '전문대졸업'], ['대졸', '대졸이상', '대학졸업', '대학교졸업'], ['전문대학', '전문학사', '전문대', '초대졸'], ['대학원(석사)', '석사'], ['대학원(박사)', '박사'],
   ];
   // React 선택 목록 입력칸(react-select). 이미 고른 값이 있으면 빈 칸으로 보지 않음
   const isReactSelect = el => el.tagName === 'INPUT' && el.getAttribute('role') === 'combobox' && !!el.closest('[class*="select__control"], [class*="-control"]') && !el.closest('[data-scope]');
@@ -581,11 +658,20 @@
       const o = opts.find(x => { const t = optText(x); return t && t.includes(w) && (NEG.test(t) === NEG.test(w)); });
       if (o) return pick(el, o);
     }
+    // 4) 값 안에 선택지 글자가 들어 있는 경우(내 정보 '대한민국 육군' ↔ 보기 '육군'). 한글 2글자 이상, 딱 하나만 맞을 때
+    {
+      const w = ws[0] || '';
+      const hits = opts.filter(x => { const t = optText(x); return t && /[가-힣]{2}/.test(t) && !/선택/.test(t) && w.includes(t) && (NEG.test(t) === NEG.test(w)); });
+      const longest = hits.sort((a, b) => optText(b).length - optText(a).length);
+      if (longest.length === 1 || (longest.length > 1 && optText(longest[0]).length > optText(longest[1]).length && optText(longest[0]).includes(optText(longest[1])))) return pick(el, longest[0]);
+    }
     return false;
   }
   function isEmpty(el) {
     if (el.tagName === 'SELECT') return el.selectedIndex <= 0 || el.value === '';
     if (isReactSelect(el)) return !rsChosen(el);
+    // 입력 틀 칸(eXbuilder cl-maskeditor 등): 빈 상태에서도 '___-____-____'처럼 틀 글자가 값으로 들어 있음
+    if (el.value && /_/.test(el.value) && /^[_\s\-./:()]+$/.test(el.value)) return true;
     return !el.value;
   }
 
@@ -628,6 +714,12 @@
     // 이름이 ...Date 인 칸(입학일·졸업일 등)은 일까지 요구하는 경우가 많아, 일이 없으면 1일로 채움
     if (!d && /date|ymd/i.test((el.name || '') + (el.id || '')) && !/ym$|yearmonth|month/i.test((el.name || '') + (el.id || ''))) return [y, m, '01'].join('.');
     if (ml === 8) return parts.join('').padEnd(8, '01');
+    // 칸 설명에 예시 날짜가 있는 경우(선문대 'Date of birth(1900-01-01)'): 그 구분 기호로
+    { const ex = [ph, el.title || '', describe(el)].join(' ').match(/(?:19|20)\d{2}([.\-/])\d{2}\1\d{2}(?!\d)/); if (ex && d) return [y, m, d].join(ex[1]); }
+    // 칸 설명에 예시 숫자만 있는 경우(선문대 '년월 입력 (예:202105)'): 그 자리 수에 맞춤
+    { const ex = [ph, el.title || '', describe(el)].join(' ').match(/예\s*[:：)]?\s*(\d{6}|\d{8})(?!\d)/); if (ex) return ex[1].length === 6 ? y + m : y + m + (d || '01'); }
+    // 6자리 생년월일(경기대 '생년월일6자리'): YYMMDD. 그 밖의 6자리 날짜 칸은 YYYYMM
+    if (ml === 6 && d && /6자리|yymmdd|주민|생년월일|birth/i.test([ph, el.title || '', el.getAttribute('aria-label') || '', el.name || '', el.id || '', describe(el)].join(' '))) return y.slice(2) + m + d;
     if (ml === 6) return y + m;
     if (ml === 4) return y;
     if (ml === 7) return `${y}.${m}`;
@@ -754,7 +846,7 @@
     const sec = sectionMap(all);
     const descs = new Map(all.map(el => [el, describe(el)]));
     const fps = fingerprintIndex(all, el => descs.get(el) || '', el => sec.get(el) || '');
-    return all.map(el => {
+    const out = all.map(el => {
       const desc = descs.get(el);
       const fp = fps.get(el);
       el.__pubfillFingerprint = fp;
@@ -765,6 +857,50 @@
       else { const mp = mappingFor(fp, fieldMappings); if (mp && !isHardSkip(desc)) { m = mp; skip = false; } }
       return { el, desc, section: sec.get(el) || null, m: m && !m.skip ? m : null, skip };
     });
+    refineByLayout(out, fieldMappings);
+    return out;
+  }
+  // 이름표만으로는 알 수 없고 칸 배치를 봐야 아는 경우 (숭의여대 eXbuilder6 등)
+  function refineByLayout(out, fieldMappings) {
+    const F = k => SCALAR_FIELDS.find(f => f.key === k);
+    const mapped = x => !!mappingFor(x.el.__pubfillFingerprint, fieldMappings);
+    const textIn = el => el.tagName === 'INPUT' && ['text', 'tel', ''].includes((el.type || '').toLowerCase());
+    const core = d => norm(d).replace(/[()（）\[\]]/g, '');
+    const R = el => el.getBoundingClientRect();
+    const midY = r => (r.top + r.bottom) / 2;
+    // ① 성명 세 칸: 이름표가 '한글'(국문)·'한자'·'영문'뿐인 칸들이 가까이 모여 있으면 한글 = 성명, 영문 = 영문 성명
+    // 칸 이름: 한글·국문 / 한자·한문 / 영문 (칸 안 안내 글 '영문이름을 입력하세요'가 붙어도 앞 글자로 판단)
+    const kindOf = x => { const c = core(x.desc); if (/^(한글|국문)$/.test(c)) return 'ko'; if (/^(한자|한문)/.test(c) || (x.m && !x.m.list && x.m.field.key === 'nameHanja')) return 'hj'; if (/^영문($|이름|성명)/.test(c) || (x.m && !x.m.list && x.m.field.key === 'nameEn')) return 'en'; return ''; };
+    const trio = out.filter(x => textIn(x.el) && !mapped(x) && kindOf(x));
+    for (const x of trio) {
+      const k = kindOf(x), r = R(x.el);
+      const others = trio.filter(y => y !== x && kindOf(y) !== k && Math.abs(midY(R(y.el)) - midY(r)) < 200).map(kindOf);
+      if (!others.length) continue;
+      if (k === 'ko') x.m = { list: null, field: F('name'), score: 100 };
+      else if (k === 'en' && !x.m) x.m = { list: null, field: F('nameEn'), score: 100 };
+      else if (k === 'hj' && !x.m && F('nameHanja')) x.m = { list: null, field: F('nameHanja'), score: 100 };
+      if (x.m) x.skip = false;
+    }
+    // ② 이름표 '주소' 하나에 칸 여러 개: 같은 줄 오른쪽에 더 넓은 주소칸이 있는 좁은 칸 = 우편번호, 주소칸 바로 아랫줄 칸 = 상세주소
+    const a1 = out.filter(x => x.m && !x.m.list && x.m.field.key === 'address1' && textIn(x.el) && !mapped(x));
+    if (a1.length >= 2) {
+      for (const x of a1) {
+        const r = R(x.el);
+        // 오른쪽 짝: 주소로 인식된 칸, 또는 이름표 없이 놓인 읽기 전용 칸(검색 창이 채우는 기본주소)
+        const right = out.find(y => y !== x && textIn(y.el) && (a1.includes(y) || (y.el.readOnly && !y.m)) && Math.abs(midY(R(y.el)) - midY(r)) < 12 && R(y.el).left >= r.right - 2);
+        if (right && r.width < R(right.el).width * 0.7) {
+          x.m = { list: null, field: F('zip'), score: 100 };
+          // 기본주소가 읽기 전용이면 사이트가 검색 창으로만 주소를 받음 → 우편번호·기본주소에 글자를 넣지 않음(직접 바꾸면 경고)
+          if (right.el.readOnly && !x.el.readOnly) { x.addrPopup = true; right.addrPopup = true; }
+        }
+      }
+      for (const x of a1) {
+        if (x.m.field.key !== 'address1' || x.addrPopup) continue;
+        const r = R(x.el);
+        const above = out.find(y => y !== x && (a1.includes(y) && y.m.field.key === 'address1' || (y.el.readOnly && !y.m)) && R(y.el).width >= r.width * 0.5 && R(y.el).bottom <= r.top + 2 && r.top - R(y.el).bottom < 40 && R(y.el).left < r.right && R(y.el).right > r.left);
+        if (above) x.m = { list: null, field: F('address2'), score: 100 };
+      }
+    }
   }
 
   // <button type="button">비대상</button><button type="button">대상</button> 형태
@@ -1114,8 +1250,27 @@
     return { n, check, missing };
   }
 
+  // 값을 뺀 칸 구조(칸 목록 복사용): 칸 태그·속성(값·선택 표시·스타일 제외, 값과 같은 글자인 속성 제외), 목록 보기 글자,
+  // 위쪽 상자 모양(태그·클래스만, 글자 없음), 옆 버튼 글자. 칸 주변 본문 글자는 개인정보가 섞일 수 있어 담지 않음
+  function fieldShape(el) {
+    const val = String(el.value || '');
+    const skipAttr = n => /^(value|checked|selected|style|data-value|data-pubfill.*)$/i.test(n);
+    const attrs = el2 => [...el2.attributes].filter(a => !skipAttr(a.name) && !(val && a.value === val)).map(a => a.value === '' ? a.name : `${a.name}="${a.value.slice(0, 80)}"`).join(' ');
+    let out = `<${el.tagName.toLowerCase()} ${attrs(el)}>`;
+    if (el.tagName === 'SELECT') out += ' 보기: ' + [...el.options].slice(0, 25).map(o => o.text.trim()).join(' / ') + (el.options.length > 25 ? ` …(${el.options.length}개)` : '');
+    if (el.type === 'radio' && el.name) out += ' 보기: ' + [...document.querySelectorAll(`input[type=radio][name="${CSS.escape(el.name)}"]`)].map(r => textOf(radioLabelEl(r) || r.closest('label') || r.parentElement).slice(0, 20)).join(' / ');
+    const path = []; for (let e = el.parentElement, k = 0; e && k < 4 && e !== document.body; e = e.parentElement, k++) path.push(e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + [...e.classList].slice(0, 3).map(c => '.' + c).join(''));
+    out += ' | 위: ' + path.join(' < ');
+    const box = el.closest('td,dd,li') || el.parentElement;
+    const btns = box ? [...box.querySelectorAll('button,a,[role=button],input[type=button]')].map(b => (b.tagName === 'INPUT' ? b.value : textOf(b)).trim()).filter(t => t && t.length <= 15) : [];
+    if (btns.length) out += ' | 옆 버튼: ' + [...new Set(btns)].slice(0, 5).join(', ');
+    const hasIcon = box && [...box.querySelectorAll('svg,img')].some(visible); if (hasIcon) out += ' | 옆 아이콘 있음';
+    return out.replace(/\s+/g, ' ').slice(0, 600);
+  }
   window.__pubScan = function () {
     return analyze().map(x => ({
+      // 못 알아봤거나 제외했거나 노란 칸으로 남은 칸만 구조를 담음
+      구조: (!x.m || x.skip || x.el.dataset.pubfill === 'check') ? fieldShape(x.el) : '',
       칸설명: (x.desc || ((x.el.tagName === 'SELECT' || x.el.type === 'radio') ? '[질문] ' + groupTitle(x.el.closest('label') || x.el, 160) : '')).slice(0, 80), 구역: x.section, 인식: x.m ? (x.m.list ? x.m.list + '.' : '') + x.m.field.key : (x.skip ? '(제외)' : '-'),
       종류: x.el.tagName.toLowerCase() + (x.el.type ? ':' + x.el.type : ''), name: x.el.name || x.el.id || ''
     })).concat(buttonGroups().map(([p, bs]) => ({ 칸설명: groupTitle(p).slice(0, 60), 구역: null, 인식: '버튼묶음', 종류: 'buttons:' + bs.map(b => textOf(b)).join('/'), name: '' })))
@@ -1442,6 +1597,33 @@
   window.__pubFill = function (profile, opts = {}) {
     // 계산해서 쓰는 값(저장 안 함): 주소가 한국 주소(한글)면 거주 국가 = 대한민국. 사용자가 값을 넣었다면 그대로
     if (profile && !profile.residenceCountry && /[가-힣]/.test(profile.address1 || '')) profile = { ...profile, residenceCountry: '대한민국' };
+    // 병역 역종(현역/보충역/면제) 목록용 계산 값(저장 안 함): 복무형태로 정할 수 있을 때만
+    if (profile && !profile.militaryClass) {
+      const t = profile.militaryType || '';
+      const c = profile.military === '면제' ? '면제' : /^(현역병|장교|부사관)$/.test(t) ? '현역' : /사회복무|전문연구|산업기능/.test(t) ? '보충역' : '';
+      if (c) profile = { ...profile, militaryClass: c };
+    }
+    // 최종학력(저장 안 함): 졸업한 학력 중 가장 높은 것 → 고졸/전졸/대졸/석사/박사. 학교 목록용 최근 대학 이름
+    if (profile && Array.isArray(profile.education) && profile.education.length) {
+      const rank = { '고등학교': 1, '전문대학': 2, '대학교': 3, '대학원(석사)': 4, '대학원(박사)': 5 };
+      const name = ['', '고졸', '전졸', '대졸이상', '석사', '박사']; // 대졸이상: 보기 '대졸 이상'과 바로 맞고, 보기 '대졸'은 같은 말 묶음으로 맞음
+      const done = profile.education.filter(e => e && rank[e.level] && (!e.status || e.status === '졸업'));
+      const top = done.reduce((m, e) => Math.max(m, rank[e.level]), 0);
+      if (top && !profile.finalEdu) profile = { ...profile, finalEdu: name[top] };
+      const univ = profile.education.filter(e => e && rank[e.level] >= 2).sort((a, b) => String(b.end || b.start || '').localeCompare(String(a.end || a.start || '')))[0];
+      if (univ && !profile.lastUniversity) profile = { ...profile, lastUniversity: univ.schoolEn || univ.school || '' };
+    }
+    // 만 나이(저장 안 함): 생년월일과 오늘 날짜로 계산 (선문대 '나이(만)')
+    if (profile && !profile.age && profile.birth) {
+      const [by, bm, bd] = dateParts(profile.birth);
+      if (/^\d{4}$/.test(by) && bm) {
+        const t = new Date(); let a = t.getFullYear() - +by;
+        if (t.getMonth() + 1 < +bm || (t.getMonth() + 1 === +bm && t.getDate() < +(bd || 1))) a--;
+        if (a > 0 && a < 120) profile = { ...profile, age: String(a) };
+      }
+    }
+    // 사회복무요원(공익)은 군별을 따로 적지 않았으면 육군으로 봄(사용자 결정 2026-12-07, 저장 안 함)
+    if (profile && !profile.militaryBranch && /사회복무|공익/.test(profile.militaryType || '')) profile = { ...profile, militaryBranch: '육군' };
     if (opts.addressOnly) {
       if (!profile.address1) return { filled: 0, check: 0 };
       return fillKliPostcodify(profile).then(state => {
@@ -1529,6 +1711,24 @@
         continue;
       }
       if (!x.m || x.el.type === 'radio' || x.m.field.key === 'schoolSearch') continue;
+      // 초점만 와도 경고를 띄우고 초점을 빼는 칸(경기대 zip1·juso: '우편번호찾기버튼을 누르세요'): 값을 넣지 않고 건드리지도 않음
+      if (/alert\s*\(|this\.blur\s*\(/.test(x.el.getAttribute('onfocus') || '')) {
+        done.add(x.el);
+        // 우편번호·주소: 초점 없이 값만 넣음(초점 신호를 보내면 경고). 같은 칸의 숨은 우편번호(zip1 옆 zip)도 함께
+        const v = !x.m.list && ['zip', 'address1'].includes(x.m.field.key) ? profile[x.m.field.key] : '';
+        if (v && !x.el.value) {
+          nativeSet(x.el, String(v)); x.el.dispatchEvent(new Event('input', { bubbles: true })); x.el.dispatchEvent(new Event('change', { bubbles: true }));
+          if (x.m.field.key === 'zip') { const cell = x.el.closest('td,dd,li') || x.el.parentElement; const hz = cell && [...cell.querySelectorAll('input[type=hidden]')].find(h => h.name && x.el.name && x.el.name.startsWith(h.name) && !h.value); if (hz) hz.value = String(v); }
+          mark(x.el, true); filled++;
+        } else if (!x.el.value && ['zip', 'address1'].includes(x.m.field.key)) { addrSearch = true; mark(x.el, false); }
+        continue;
+      }
+      if (x.addrPopup) {
+        done.add(x.el);
+        // 두 번째 채우기: 이미 주소 검색 창으로 들어갔으면 그대로
+        if (/\d/.test(x.el.value)) { if (!x.el.readOnly) mark(x.el, true); continue; }
+        addrSearch = true; if (!x.el.readOnly) mark(x.el, false); continue;
+      }
       if (x.el.tagName === 'TEXTAREA' && !(x.m.field.key === 'duty')) continue;
       // 달력으로만 고르게 막아 둔(읽기 전용) 날짜 칸은 값 넣기 허용
       if (x.el.readOnly && !READONLY_OK.has(x.m.field.key) && !['date', 'month', 'period'].includes(x.m.field.type)) continue;
@@ -1568,6 +1768,13 @@
         if (g.m.list === 'education') { const gh = ghEduItem(g.els[0], arr); if (gh !== undefined) item = gh; }
         if (g.m.list === 'certificates' || g.m.list === 'languages') { const r = rowItem(g.els[0], g.m.list, arr, g.m.list === 'certificates' && (opts.requireCertificateName || location.hostname === 'kordi1.applyin.co.kr')); if (r !== undefined) item = r; }
         value = listValue(g.m.list, item, g.m.field);
+        if (g.m.list === 'education' && item && value) {
+          const dsc = norm((g.els[0].placeholder || '') + ' ' + describe(g.els[0]));
+          // 학교명 칸 안내가 '00대학(교) 00학과'처럼 학과까지 적게 하면 학교명 + 학과
+          if (g.m.field.key === 'school' && /학과/.test(dsc) && item.major && !String(value).includes(item.major)) value = value + ' ' + item.major;
+          // '학점(평점/만점)' 한 칸이면 3.85/4.5
+          if (g.m.field.key === 'gpa' && /평점\/만점|평점\/총점/.test(dsc) && item.gpaMax && !String(value).includes('/')) value = value + '/' + item.gpaMax;
+        }
         if (g.m.list === 'certificates' || g.m.list === 'languages') {
           const it = item || {}, nameKey = g.m.list === 'certificates' ? 'name' : 'test';
           const sg = splitGrade(it[nameKey] || '');
@@ -1722,6 +1929,50 @@
           mark(mb, true);
         }
       }
+      // 달력 아이콘 + YYYY.MM.DD 칸(생년월일 등 한 개짜리 날짜): 글자로 넣은 값은 칸에 보여도 사이트가 인정하지 않을 수 있음
+      // (국민대 recruiter 생년월일: 글자는 남지만 "생년월일을 입력해주세요.") → 글자를 지우고 병역 날짜와 같은 연도→월→일 달력으로 고름.
+      // 달력이 열리지 않는 사이트(글자 입력이 맞는 화면)는 원래 글자를 되돌려 놓음
+      { const calSet = new Set(calendarInputs().map(c => c.inp));
+        for (const x of analyze(curMappings)) {
+          const el = x.el;
+          if (!x.m || x.m.list || x.m.field.type !== 'date' || el.readOnly || el.dataset.scope || calSet.has(el) || !visible(el)) continue;
+          if (!/Y{4}/i.test(el.placeholder || '') || !calIcon(el)) continue;
+          const v = profile[x.m.field.key]; if (!v) continue;
+          if (el.value && el.dataset.pubfillCalPicked === el.value) continue; // 두 번째 채우기: 이미 달력으로 고름
+          const wasDone = done.has(el), before = el.value;
+          if (before) { nativeSet(el, ''); el.dispatchEvent(new Event('input', { bubbles: true })); await sleep(80); }
+          const ok = await pickCalendar(el, v);
+          if (ok) { el.dataset.pubfillCalPicked = el.value; mark(el, true); if (!wasDone) res = { ...res, filled: res.filled + 1 }; continue; }
+          // 달력으로 못 골랐으면: 열린 달력을 닫고 원래 글자를 되돌림. 원래 글자도 없었으면 확인 필요로 셈
+          for (const t of [document.activeElement, document]) t && t.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', keyCode: 27, bubbles: true }));
+          if (before && !el.value) { nativeSet(el, before); el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); }
+          if (!el.value) { mark(el, false); res = { ...res, filled: res.filled - (wasDone ? 1 : 0), check: res.check + 1 }; }
+        } }
+      // 입력 틀 날짜 칸: 통째로 넣은 값이 지워졌으면 한 글자씩 다시 넣음
+      { const ord = {}; let waited = false;
+        for (const x of analyze(curMappings)) {
+          if (!x.m || !['date', 'month'].includes(x.m.field.type) || x.el.tagName !== 'INPUT' || x.el.readOnly || !visible(x.el) || !maskBox(x.el)) continue;
+          // 앞 단계 값 넣기가 보낸 늦은 초점 신호(focusPulse: 약 0.5초 뒤 blur)가 끝난 뒤에 시작(중간에 오면 틀이 지워짐)
+          if (!waited) { await sleep(600); waited = true; }
+          let v;
+          if (x.m.list) { const k = x.m.list + '.' + x.m.field.key; const n = ord[k] = (ord[k] ?? -1) + 1; const it = (profile[x.m.list] || [])[n]; v = it && it[x.m.field.key]; }
+          else v = profile[x.m.field.key];
+          if (!v) continue;
+          const [y, mo, d] = dateParts(v); if (!/^\d{4}$/.test(y) || !mo) continue;
+          const el = x.el;
+          const want = y + String(mo).padStart(2, '0') + (x.m.field.type === 'date' && d ? String(d).padStart(2, '0') : '');
+          // 칸에 글자가 보여도 사이트 내부 값에 들어갔는지 알 수 없음(숭의여대: 보이는데 미입력) → 한 글자씩 다시 침. 두 번째 채우기는 건너뜀
+          if (el.value && el.dataset.pubfillMaskTyped === el.value) continue;
+          const wasDone = done.has(el);
+          // 틀의 칸 수(년도-월-일 = 3, 년도-월 = 2)에 맞춰 글자 수를 정함
+          await refocus(el); const parts = (el.value || '').split(/[-./]/).length; sendBlur(el); await sleep(50);
+          const ok = await typeIntoMask(el, parts >= 3 ? want : want.slice(0, 6));
+          if (ok === null) continue;
+          if (ok) el.dataset.pubfillMaskTyped = el.value;
+          mark(el, ok);
+          if (ok && !wasDone) res = { ...res, filled: res.filled + 1 };
+          if (!ok) res = { ...res, filled: res.filled - (wasDone ? 1 : 0), check: res.check + 1 };
+        } }
       // 읽기 전용 달력칸: 아직 비어 있으면 달력에서 고름
       { const ord = {};
         for (const x of analyze(curMappings)) {
@@ -1732,6 +1983,12 @@
           if (!v) continue;
           const ok = await pickTitleCalendar(x.el, v); mark(x.el, ok);
           if (ok) res = { ...res, filled: res.filled + 1 };
+        } }
+      // 우편번호 칸 옆 돋보기로 여는 주소 검색 창(검색 창 전용 주소 묶음, refineByLayout의 addrPopup)
+      { const pz = analyze(curMappings).find(x => x.addrPopup && x.m && x.m.field.key === 'zip' && !/\d{5}/.test(x.el.value));
+        if (pz && profile.address1) {
+          const pr = await fillPopupAddress(pz.el, profile);
+          if (pr) { mark(pz.el, pr.ok); res = pr.ok ? { ...res, filled: res.filled + 1, addressSearchDone: true, addrSearch: false } : { ...res, addrSearch: true, addressSearchReason: pr.reason || res.addressSearchReason }; }
         } }
       const ma = await fillModalAddress(profile);
       // 주민등록지 묶음: 내 정보 '현주소와 같음'(기본)이면 현주소, '다른 주소'면 따로 적은 주소로 같은 방법(주소 찾기 상자)으로 넣음
@@ -1755,12 +2012,55 @@
 
 
 
+  // ---------- 입력 틀 날짜 칸 (eXbuilder cl-dateinput 등: 초점이 오면 '년도-월-일' 틀이 보이고, 한 글자씩 눌러야 받음) ----------
+  // 값을 통째로 넣으면 초점이 나갈 때 사이트가 지움(숭의여대 생년월일). 사이트가 글자를 비동기로 처리해 글자 사이에 잠깐 쉼
+  const maskBox = el => el.closest('[class*="dateinput"],[class*="maskeditor"],[class*="masked"],[class*="mask-"]');
+  // 이미 초점이 있는 칸은 focus()를 다시 불러도 초점 신호가 없어 틀이 안 나타남 → 뺐다가 다시 넣음
+  // 팝업이 열려 있으면 페이지 창에 초점이 없어 focus()·blur()만으로는 초점 신호가 안 갈 수 있음 → 신호도 직접 보냄
+  const sendFocus = el => { el.focus(); try { el.dispatchEvent(new FocusEvent('focus')); el.dispatchEvent(new FocusEvent('focusin', { bubbles: true })); } catch (e) {} };
+  const sendBlur = el => { el.blur(); try { el.dispatchEvent(new FocusEvent('blur')); el.dispatchEvent(new FocusEvent('focusout', { bubbles: true })); } catch (e) {} };
+  async function refocus(el) { if (document.activeElement === el) { sendBlur(el); await sleep(50); } sendFocus(el); await sleep(50); }
+  async function typeIntoMask(el, digits) {
+    await refocus(el);
+    const tpl = el.value || '';
+    if (!tpl || !/[-./]/.test(tpl)) return null; // 틀이 아님
+    const hadDigits = /\d/.test(tpl); // 이미 글자가 있음(통째로 넣은 값): 사이트가 키를 직접 처리할 때만 덮어씀
+    try { el.setSelectionRange(0, 0); } catch (e) {}
+    let first = true;
+    for (const ch of digits) {
+      const o = { key: ch, code: 'Digit' + ch, keyCode: 48 + +ch, which: 48 + +ch, bubbles: true, cancelable: true };
+      const kd = new KeyboardEvent('keydown', o); el.dispatchEvent(kd);
+      if (first && hadDigits && !kd.defaultPrevented) return null; // 입력 틀이 아닌 보통 칸: 건드리지 않음
+      first = false;
+      const go = el.dispatchEvent(new KeyboardEvent('keypress', { ...o, charCode: 48 + +ch }));
+      if (!kd.defaultPrevented && go) {
+        const st = el.selectionStart ?? el.value.length;
+        try { el.setRangeText(ch, st, st + 1, 'end'); } catch (e) { el.value += ch; }
+        el.dispatchEvent(new InputEvent('input', { bubbles: true, data: ch, inputType: 'insertText' }));
+      }
+      el.dispatchEvent(new KeyboardEvent('keyup', o));
+      await sleep(30);
+    }
+    el.dispatchEvent(new Event('change', { bubbles: true })); sendBlur(el); await sleep(300);
+    return el.value.replace(/\D/g, '').startsWith(digits);
+  }
+
   // ---------- 연도 → 월 → 일을 차례로 누르는 달력 (트리니티항공 입대일·제대일 등) ----------
   const CAL_FIELDS = { '입대일': 'militaryStart', '제대일': 'militaryEnd', '전역일': 'militaryEnd' };
   // 병역 기간 칸: 안내글이 '입대일/제대일'이거나, 이름표에 입대·제대·전역·복무기간이 있는 달력 칸.
   // 한 줄에 두 칸이면 앞 = 입대일, 뒤 = 제대일 (안내글이 비어 있거나 '시작 ~ 끝'이 잘못 들어간 경우 대비)
+  // 달력 아이콘(svg): 입력칸과 같은 부모뿐 아니라, 아이콘이 따로 div에 있고 입력칸도 다른 div에 감싸인 화면(국민대 ats-*)까지
+  // 위로 3단계 안에서 이 입력칸 하나만 품은 상자에서 찾음
+  function calIcon(inp) {
+    for (let box = inp.parentElement, k = 0; box && k < 3; box = box.parentElement, k++) {
+      if ([...box.querySelectorAll('input')].filter(i => i.type !== 'hidden').length > 1) return null;
+      const svg = [...box.querySelectorAll('svg')].find(visible);
+      if (svg) return svg;
+    }
+    return null;
+  }
   function calendarInputs() {
-    const all = [...document.querySelectorAll('input')].filter(i => visible(i) && !i.disabled && i.type !== 'hidden' && i.parentElement && i.parentElement.querySelector('svg')
+    const all = [...document.querySelectorAll('input')].filter(i => visible(i) && !i.disabled && i.type !== 'hidden' && calIcon(i)
       && (CAL_FIELDS[norm(i.placeholder || '')] || /입대|제대|전역|복무기간/.test(norm(describe(i)))));
     const out = [];
     for (const i of all) {
@@ -1794,18 +2094,32 @@
     const step = t => { inp.dataset.pubfillCal = t; }; // 어디까지 했는지 칸에 기록 (문제 제보용, 값 아님)
     // 달력 열기: 칸 클릭 → 안 열리면 달력 아이콘 클릭
     fireAt(inp); await sleep(450);
-    if (!fresh().length) { const icon = inp.parentElement.querySelector('svg'); if (icon) { fireAt(icon); await sleep(450); } }
+    if (!fresh().length) { const icon = calIcon(inp); if (icon) { fireAt(icon); await sleep(450); } }
     if (!fresh().length) { step('달력안열림'); return false; }
     // 연도·월·일 칸은 click()만으로 반응하지 않는 경우가 있어(트리니티항공 월 화면) 마우스 누름·뗌까지 보냄
-    const clickEl = e => fireAt(e.closest('button,td,li') || e);
+    // 같은 글자의 바깥 상자(div._day > button._circle '7')를 고른 경우 안쪽 버튼을 누름. 누름 신호는 위로만 전달되어 바깥 div에 보내면 버튼에 닿지 않음(국민대 날짜)
+    const clickEl = e => { const inner = e.querySelector && e.querySelector('button,[role="button"],a,td,li'); fireAt((inner && norm(textOf(inner)) === norm(textOf(e))) ? inner : (e.closest('button,td,li') || e)); };
     // 머리글(2026.11)의 '2026' 글자도 4자리 숫자라 연도 칸으로 오인하지 않도록 머리글 안은 제외
-    const inHead = e => !!e.closest('[class*="header"],[class*="head"]');
+    // 클래스 이름에 header·picker 단서가 없는 달력(국민대 ats-*): 새로 뜬 숫자 칸(연도·월·일)을 모두 품은 가장 작은 상자를 달력으로,
+    // 그 안에서 화살표(svg)가 있고 숫자 칸이 3개 미만인 첫 줄을 머리글로 봄
+    const digitCells = () => cells().filter(e => !before.has(e) && /^\d{1,4}\s*(월|년)?$/.test(textOf(e)));
+    const genericBox = () => {
+      const c = digitCells(); if (c.length < 3) return null;
+      let b = c[0].parentElement; while (b && !c.every(x => b.contains(x))) b = b.parentElement;
+      return b && b !== document.body && b !== document.documentElement ? b : null;
+    };
+    const genericHead = () => {
+      const b = genericBox(); if (!b) return null;
+      const ds = digitCells();
+      return [...b.children].find(ch => [...ch.querySelectorAll('svg')].some(visible) && ds.filter(x => ch.contains(x)).length < 3) || null;
+    };
+    const inHead = e => { if (e.closest('[class*="header"],[class*="head"]')) return true; const h = genericHead(); return !!(h && h.contains(e)); };
     const yearCell = () => findText(new RegExp('^' + y + '(년)?$')).filter(e => !inHead(e))[0];
     const headYear = () => { const h = fresh().find(e => inHead(e) && /^\d{4}$/.test(textOf(e))) || findText(/^\d{4}\s*[.년]\s*\d{1,2}(월)?$/)[0]; return h; };
     const monthCells = () => findText(/^\d{1,2}월$/).filter(e => !inHead(e));
     // 1) 이미 월 화면이고 머리글 연도가 내 연도면 바로 월로. 아니면 머리글을 눌러 연도 화면으로
     let atMonth = false, atDay = false;
-    const headText = () => { const h = fresh().find(e => inHead(e) && /\d{4}/.test(textOf(e))); const box = h && (h.closest('[class*="header"],[class*="head"]') || h.parentElement); return box ? textOf(box).replace(/\s/g, '') : ''; };
+    const headText = () => { const h = fresh().find(e => inHead(e) && /\d{4}/.test(textOf(e))); const box = h && (h.closest('[class*="header"],[class*="head"]') || genericHead() || h.parentElement); return box ? textOf(box).replace(/\s/g, '') : ''; };
     const dayCells = () => fresh().filter(e => !inHead(e) && /^\d{1,2}$/.test(textOf(e)));
     if (!yearCell() && !monthCells().length && dayCells().length >= 28) {
       const ht = headText(); // 예: 2014.04
@@ -1818,10 +2132,10 @@
     }
     // 2) 연도가 보일 때까지 이전/다음 페이지. 화살표는 버튼이 아니라 머리글 안 svg 아이콘일 수 있음
     //    (트리니티항공: div._picker-wrap > div._header [‹ svg] 2026.11 [› svg] / div._body > div._year-wrap > button._year)
-    const picker = () => { const yb = fresh().find(e => /^\d{4}$/.test(textOf(e))); return yb && (yb.closest('[class*="picker"],[class*="calendar"],[role="dialog"]') || yb.parentElement.parentElement.parentElement); };
+    const picker = () => { const yb = fresh().find(e => /^\d{4}$/.test(textOf(e))); return yb && (yb.closest('[class*="picker"],[class*="calendar"],[role="dialog"]') || genericBox() || yb.parentElement.parentElement.parentElement); };
     const arrowsOf = pk => {
       if (!pk) return [];
-      const head = pk.querySelector('[class*="header"],[class*="head"]') || pk;
+      const head = pk.querySelector('[class*="header"],[class*="head"]') || genericHead() || pk;
       return [...head.querySelectorAll('svg')].filter(visible).map(v => v.closest('button,a,[role="button"]') || v);
     };
     const fire = el => { const r = el.getBoundingClientRect(); for (const tp of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click']) el.dispatchEvent(new (tp.startsWith('pointer') ? PointerEvent : MouseEvent)(tp, { bubbles: true, cancelable: true, view: window, button: 0, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2, pointerType: 'mouse', isPrimary: true })); };
@@ -1917,11 +2231,78 @@
     if (reg) return btns.filter(okBtn).find(b => REG.test(gt(b))) || null;
     return btns.filter(okBtn).find(b => CUR.test(gt(b)) && !REG.test(gt(b))) || null;
   }
+  // ---------- 우편번호 칸 옆 돋보기 버튼으로 여는 화면 안 주소 검색 창 (숭의여대 eXbuilder6 '주소검색팝업') ----------
+  // 창: 검색어 칸 + '조회' → 결과 표(줄마다 우편번호·도로명주소) → 줄을 누르면 창 안 상세주소 칸 → '주소입력'이 본문 우편번호·주소·상세주소를 채움.
+  // 사이트 자체 검색 창에 주소 검색어만 넣음(KLI Postcodify와 같은 범위). 우편번호·도로명이 정확히 한 줄과 맞을 때만 고름
+  async function fillPopupAddress(zipEl, profile) {
+    if (!profile.address1) return null;
+    const R = e => e.getBoundingClientRect();
+    const btnLike = e => e.matches('button,[role="button"],a,[class*="btn"],[class*="button"]') && visible(e) && !e.querySelector('input');
+    // 여는 버튼: 우편번호 칸 오른쪽 가까이(같은 줄, 60px 안)의 버튼
+    const zr = R(zipEl);
+    let opener = null;
+    for (let box = zipEl.parentElement, k = 0; box && k < 4 && !opener; box = box.parentElement, k++) {
+      opener = [...box.querySelectorAll('*')].filter(btnLike).find(b => { const r = R(b); return Math.abs((r.top + r.bottom) / 2 - (zr.top + zr.bottom) / 2) < 14 && r.left >= zr.left + zr.width * 0.5 && r.left - zr.right < 60 && !/제출|저장|삭제|취소/.test(textOf(b)); }) || null;
+    }
+    if (!opener) return { ok: false, reason: '우편번호 검색 버튼을 찾지 못했습니다.' };
+    const dlgSel = '[role="dialog"],[class*="dialog"],[class*="modal"],[class*="popup"],[class*="layer"]';
+    const before = new Set([...document.querySelectorAll(dlgSel)].filter(visible));
+    const fire = el => { const r = R(el); for (const tp of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click']) el.dispatchEvent(new (tp.startsWith('pointer') ? PointerEvent : MouseEvent)(tp, { bubbles: true, cancelable: true, view: window, button: 0, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2, pointerType: 'mouse', isPrimary: true })); };
+    const editable = i => visible(i) && !i.disabled && !i.readOnly && /^(text|search|)$/.test((i.getAttribute('type') || '').toLowerCase());
+    fire(opener);
+    let dialog = null;
+    for (let t = 0; t < 20 && !dialog; t++) {
+      await sleep(150);
+      const cands = [...document.querySelectorAll(dlgSel)].filter(d => visible(d) && !before.has(d) && [...d.querySelectorAll('input')].some(editable) && !d.contains(zipEl));
+      dialog = cands.filter(d => !cands.some(o => o !== d && d.contains(o) && [...o.querySelectorAll('input')].some(editable)))[0] || cands[0] || null;
+    }
+    if (!dialog) return { ok: false, reason: '주소 검색 창이 열리지 않았습니다.' };
+    const closeDialog = () => { const c = [...dialog.querySelectorAll('*')].filter(btnLike).find(b => /^(화면닫기|닫기|취소)$/.test(textOf(b).replace(/\s/g, ''))) || dialog.querySelector('[class*="close"],[aria-label="닫기"]'); if (c) fire(c); };
+    const ins = [...dialog.querySelectorAll('input')].filter(editable);
+    const search = ins.find(i => /검색어|도로명|건물명|지번|주소|keyword|search/i.test([i.getAttribute('aria-label'), i.placeholder, i.name, i.id].join(' '))) || ins[0];
+    // 검색어: '도로명 + 건물번호'(을지로 79). 없으면 주소 전체
+    const m = String(profile.address1).replace(/\([^)]*\)/g, '').match(/([가-힣0-9]+(?:로|길))\s*(\d+(?:-\d+)?)/);
+    const query = m ? m[1] + ' ' + m[2] : String(profile.address1);
+    sendFocus(search); nativeSet(search, query); search.dispatchEvent(new Event('input', { bubbles: true })); search.dispatchEvent(new Event('change', { bubbles: true })); sendBlur(search); await sleep(150);
+    const go = [...dialog.querySelectorAll('*')].filter(btnLike).find(b => /^(조회|검색|찾기)$/.test(textOf(b).replace(/\s/g, '')));
+    if (go) fire(go); else pressEnter(search);
+    // 결과 줄: 표의 줄(role=row, tr, li) 가운데 주소처럼 보이는 줄
+    const zip = String(profile.zip || '').replace(/\D/g, '');
+    const roadKey = x => { const k = String(x || '').replace(/\([^)]*\)/g, '').match(/([가-힣0-9]+(?:로|길))\s*(\d+(?:-\d+)?)(?![\d-])/); return k ? k[1] + k[2] : ''; };
+    const wantKey = roadKey(profile.address1);
+    let hit = null, seen = 0, reason = '';
+    for (let t = 0; t < 25 && !hit; t++) {
+      await sleep(200);
+      const rows = [...dialog.querySelectorAll('[role="row"],tr,li')].filter(r => visible(r) && /\d{5}/.test(textOf(r)) && /(로|길)\s*\d/.test(textOf(r)));
+      seen = rows.length; if (!rows.length) continue;
+      // 줄마다 첫 우편번호(5자리)와 첫 도로명(지번 앞부분)으로 비교
+      const rz = r => (textOf(r).match(/\b\d{5}\b/) || [''])[0];
+      const rk = r => roadKey(textOf(r).split(/\[지번\]|지번/)[0]);
+      let pick = zip ? rows.filter(r => rz(r) === zip) : [];
+      if (pick.length !== 1 && wantKey) pick = rows.filter(r => rk(r) === wantKey);
+      if (pick.length === 1) hit = pick[0];
+      else if (pick.length > 1) { reason = '같은 주소 후보가 ' + pick.length + '개라 직접 골라 주세요.'; if (t > 8) break; }
+    }
+    if (!hit) { closeDialog(); return { ok: false, reason: reason || (seen ? '검색 결과 ' + seen + '줄 중 내 주소와 같은 줄을 찾지 못했습니다.' : '주소 검색 결과가 없습니다.') }; }
+    const cell = [...hit.querySelectorAll('[role="gridcell"],td')].find(c => /(로|길)\s*\d/.test(textOf(c))) || hit;
+    fire(cell); await sleep(700);
+    // 창 안 상세주소 칸: 검색칸이 아닌 빈 글자 칸
+    const detail = [...dialog.querySelectorAll('input')].filter(editable).find(i => i !== search && !i.value);
+    if (detail && profile.address2) { sendFocus(detail); nativeSet(detail, profile.address2); detail.dispatchEvent(new Event('input', { bubbles: true })); detail.dispatchEvent(new Event('change', { bubbles: true })); sendBlur(detail); await sleep(150); }
+    const okBtn = [...dialog.querySelectorAll('*')].filter(btnLike).find(b => /^(주소입력|확인|적용|선택)$/.test(textOf(b).replace(/\s/g, '')));
+    if (!okBtn) { closeDialog(); return { ok: false, reason: '주소 검색 창의 확인 버튼을 찾지 못했습니다.' }; }
+    fire(okBtn);
+    for (let t = 0; t < 10 && !/\d{5}/.test(zipEl.value); t++) await sleep(150);
+    const ok = /\d{5}/.test(zipEl.value);
+    if (!ok && visible(dialog)) closeDialog();
+    return { ok, reason: ok ? '' : '주소가 지원서 칸에 반영되지 않았습니다.' };
+  }
+
   async function fillModalAddress(profile, reg) {
     if (!profile.address1 || hasPostcodifyWidget()) return null;
     const opener = modalAddrOpener(reg); if (!opener) return null;
     // 여는 버튼에서 위로 올라가며 주소칸이 들어 있는 줄을 찾음(코스트코: 버튼 줄과 주소칸 줄이 따로 있음)
-    const isAddrBox = i => i.type !== 'hidden' && (/주소/.test(i.placeholder || '') || /address/i.test(i.name || '')) && !/상세|detail|zip|post/i.test((i.placeholder || '') + ' ' + (i.name || ''));
+    const isAddrBox = i => i.type !== 'hidden' && (/주소/.test(i.placeholder || '') || /address|addr1$|^addr$/i.test(i.name || '')) && !/상세|detail|zip|post/i.test((i.placeholder || '') + ' ' + (i.name || ''));
     let row = opener.parentElement && opener.parentElement.parentElement;
     for (let e = opener.parentElement, k = 0; e && k < 4; e = e.parentElement, k++) if ([...e.querySelectorAll('input')].some(isAddrBox)) { row = e; break; }
     const addrBox = row && [...row.querySelectorAll('input')].find(isAddrBox);
@@ -1931,6 +2312,8 @@
     const search = [...document.querySelectorAll('input')].find(i => visible(i) && /반포대|도로명|건물명|지번|삼성동/.test(i.placeholder || ''));
     if (!search) {
       // 새 창(다음 우편번호 등)을 여는 사이트: 예전처럼 읽기 전용 주소칸에 글자만 넣고 확인 요청
+      // 같은 묶음의 빈 우편번호 칸(선문대 zipCd)도 함께
+      if (!reg && addrBox && !addrBox.value && profile.zip && row) { const z = [...row.querySelectorAll('input')].find(i => i.type !== 'hidden' && /zip|post|우편/i.test((i.name || '') + ' ' + (i.id || '') + ' ' + (i.placeholder || '')) && !i.value); if (z) { nativeSet(z, String(profile.zip)); z.dispatchEvent(new Event('input', { bubbles: true })); z.dispatchEvent(new Event('change', { bubbles: true })); mark(z, true); } }
       if (!reg && addrBox && !addrBox.value) { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(addrBox, profile.address1); addrBox.dispatchEvent(new Event('input', { bubbles: true })); addrBox.dispatchEvent(new Event('change', { bubbles: true })); }
       return { ok: false, reason: '주소입력 창의 검색칸을 찾지 못했습니다.' };
     }
@@ -2074,18 +2457,84 @@
       const v = profile[t.field.key];
       if (!v) { missing.push(t.field.label); continue; }
       const ws = variants(v);
-      const before = new Set([...document.querySelectorAll('li,button,[role="option"],div,span,p')].filter(e => visible(e) && shortText(e)));
-      fireAt0(t.btn); await sleep(400);
-      // 누른 뒤 새로 보이는 짧은 글자 중 내 정보와 같은 것
-      const fresh = [...document.querySelectorAll('[role="option"],li,button,div,span,p')].filter(e => visible(e) && !before.has(e) && !t.btn.contains(e) && shortText(e));
-      let o = null;
-      for (const w of ws) { o = fresh.find(e => norm(textOf(e)) === w); if (o) break; }
-      if (!o) for (const w of ws) { const c = fresh.filter(e => { const x = norm(textOf(e)); return x.startsWith(w) && NEG.test(x) === NEG.test(w); }); if (c.length === 1) { o = c[0]; break; } }
+      const rect = t.btn.getBoundingClientRect();
+      // 목록은 트리거 아래뿐 아니라 위·멀리(portal)에도 열릴 수 있음
+      const near = e => {
+        const r = e.getBoundingClientRect();
+        return r.bottom >= rect.top - 600 && r.top <= rect.bottom + 600 && r.right >= rect.left - 400 && r.left <= rect.right + 400;
+      };
+      const ctrlBox = () => { const id = t.btn.getAttribute('aria-controls'); const c = id ? document.getElementById(id) : null; return c && visible(c) ? c : null; };
+      const inCtrl = e => { const c = ctrlBox(); return !!(c && c.contains(e)); };
+      const allOptions = () => [...document.querySelectorAll('[role="option"],li,button,a,div,span,p')]
+        .filter(e => e !== t.btn && !t.btn.contains(e) && visible(e) && shortText(e) && !e.closest('header,nav,[role=banner]'));
+      const ctrlOptions = () => { const c = ctrlBox(); return c ? [...c.querySelectorAll('[role="option"],li,button,a')].filter(e => visible(e) && shortText(e) && e !== t.btn) : []; };
+      const allInputs = () => [...document.querySelectorAll('input[type="text"],input[type="search"],input:not([type])')]
+        .filter(e => e !== t.btn && !t.btn.contains(e) && visible(e) && !e.disabled && !e.readOnly);
+      // 국적처럼 목록 안에 검색칸이 있는 경우: 내 정보 값으로 걸러야 항목이 나타남
+      const looksSearch = e => /검색|search|country|nationality|국적|국가|combobox|searchbox|keyword/i.test([e.name, e.id, e.placeholder, e.getAttribute('aria-label'), e.getAttribute('role')].join(' '));
+      // 검색 뒤 한 줄만 남으면 목록 바깥 상자도 같은 글자가 됨 → 같은 글자끼리는 가장 안쪽 요소만 남김
+      // (바깥 상자에 보낸 누름은 안쪽 항목으로 내려가지 않음)
+      const innermost = list => list.filter(e => !list.some(x => x !== e && e.contains(x) && norm(textOf(x)) === norm(textOf(e))));
+      const findOption = candidates => {
+        for (const w of ws) {
+          const exact = innermost(candidates.filter(e => norm(textOf(e)) === w));
+          if (exact.length) return exact[0];
+        }
+        for (const w of ws) {
+          const prefix = innermost(candidates.filter(e => { const x = norm(textOf(e)); return x.startsWith(w) && NEG.test(x) === NEG.test(w); }));
+          if (prefix.length === 1) return prefix[0];
+        }
+        // 국기·영문명 등이 같은 줄에 붙어 정확히 같지 않은 경우
+        for (const w of ws) {
+          const contains = innermost(candidates.filter(e => norm(textOf(e)).includes(w)));
+          if (contains.length) return contains.sort((a, b) => norm(textOf(a)).length - norm(textOf(b)).length)[0];
+        }
+        return null;
+      };
+      // 검색칸에 넣을 때 blur를 보내면 목록이 닫히는 화면이 있어, 입력 이벤트만 보냄
+      const typeSearch = (box, text) => {
+        if (box.focus) box.focus();
+        nativeSet(box, String(text));
+        box.dispatchEvent(new Event('input', { bubbles: true }));
+        box.dispatchEvent(new Event('change', { bubbles: true }));
+        const last = String(text).slice(-1);
+        box.dispatchEvent(new KeyboardEvent('keydown', { key: last, bubbles: true }));
+        box.dispatchEvent(new KeyboardEvent('keyup', { key: last, bubbles: true }));
+      };
+      const beforeAll = new Set(allOptions());
+      const beforeInputs = new Set(allInputs());
+      const beforeNear = [...beforeAll].filter(near);
+      const alreadyOpenOption = findOption(beforeNear);
+      const alreadyOpen = t.btn.getAttribute('aria-expanded') === 'true' || !!ctrlBox() || !!alreadyOpenOption;
+      if (!alreadyOpen) fireAt0(t.btn);
+      let typed = false, innerClicked = false, o = null;
+      // 목록이 늦게 뜨거나 검색 결과가 늦게 그려지는 화면을 위해 잠깐 기다리며 다시 찾음
+      for (let i = 0; i < 14 && !o; i++) {
+        await sleep(i ? 150 : 350);
+        if (!alreadyOpen && !innerClicked && i === 1 && !allOptions().some(e => !beforeAll.has(e)) && !ctrlBox()) {
+          const inner = t.btn.querySelector('p,svg');
+          if (inner) { fireAt0(inner); innerClicked = true; }
+        }
+        if (!typed) {
+          const freshInputs = allInputs().filter(e => !beforeInputs.has(e) && (near(e) || inCtrl(e)));
+          const box = freshInputs.find(looksSearch) || freshInputs.find(e => norm(e.value) === '')
+            || (alreadyOpen ? allInputs().find(e => near(e) && looksSearch(e)) : null)
+            || allInputs().find(e => inCtrl(e));
+          if (box && norm(box.value) !== norm(v)) { typeSearch(box, v); typed = true; await sleep(350); }
+        }
+        const fresh = allOptions().filter(e => !beforeAll.has(e));
+        const pools = [ctrlOptions(), fresh.filter(near), fresh, alreadyOpen ? beforeNear : []];
+        for (const pool of pools) { o = findOption(pool); if (o) break; }
+      }
       // 같은 글자가 겹겹이(li > button) 있으면 실제로 누르는 요소를 고름
-      if (o) { const inner = o.querySelector && o.querySelector('button,[role="option"],a'); const tgt = (inner && norm(textOf(inner)) === norm(textOf(o))) ? inner : (o.closest('button,[role="option"],a') || o.closest('li') || o); tgt.click(); await sleep(300); }
+      if (o) { const inner = o.querySelector && o.querySelector('button,[role="option"],a'); const tgt = (inner && norm(textOf(inner)) === norm(textOf(o))) ? inner : (o.closest('button,[role="option"],a') || o.closest('li') || o); fireAt0(tgt); await sleep(300); }
       const ok = !!o && !/선택해\s*주세요|선택하세요/.test(textOf(t.btn));
       // 못 고르면 연 목록을 닫음
-      if (!o) { document.activeElement && document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); t.btn.click(); await sleep(150); }
+      if (!o) {
+        document.activeElement && document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        if (t.btn.getAttribute('aria-expanded') === 'true') t.btn.click();
+        await sleep(150);
+      }
       mark(t.btn, ok); if (ok) n++; else check++;
     }
     return { n, check, missing };

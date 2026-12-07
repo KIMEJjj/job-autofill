@@ -6,17 +6,21 @@
   `for t in form recruiter choices toggles questions mui mui2 period kei edu emailcheck trinity kli-address cj ninehire; do printf "%s " $t; NOINJECT=1 timeout 150 node test/headless/cdp.mjs "$PWD" "http://127.0.0.1:8765/test/$t.html" 9337 test/headless/reg.js | tail -1; done`
 - 증명사진 첨부: `node test/headless/cdp.mjs "$PWD" http://127.0.0.1:8765/test/photo.html 9369 test/headless/photo.js` → photo 2, 서류 칸 0
 - 검색형 목록 칸(Ashby Location): `NOINJECT=1 node test/headless/cdp.mjs "$PWD" http://127.0.0.1:8765/test/ashby-location.html 9374 test/headless/ashby-location.js` → `"1/0"`, 값 `Seoul, South Korea`
+- Ashby 학력 월·연도 선택목록: `NOINJECT=1 node test/headless/cdp.mjs "$PWD" http://127.0.0.1:8765/test/ashby-education.html 9374 test/headless/ashby-education.js` → 가짜 학력 2건의 입학·졸업 월/연도 8칸, `8/0`
 - Twitter/X URL: `NOINJECT=1 node test/headless/cdp.mjs "$PWD" http://127.0.0.1:8765/test/twitter.html 9384 test/headless/twitter.js` → 개인 Twitter/X·LinkedIn·GitHub·포트폴리오 연결, 회사 URL·Twitter username은 비움 (`all.sh` 1g)
 - Lever Twitter/X 실제 공개 지원서(가짜 프로필, 제출 안 함): `node test/headless/cdp.mjs "$PWD" "https://jobs.lever.co/xsolla/1d90094e-377f-448f-89ef-de5ae413c0e2/apply" 9384 test/headless/lever-twitter.js` → `urls[Twitter]` 인식이 `twitter`, 값은 가짜 `https://x.com/test-user`로 확인(공고가 닫히면 로컬 fixture 사용)
-- 전체 자동 시험: `test/headless/all.sh` — 원칙 guard·제출 금지, 회귀 15종, 입학구분·focus·주소 찾기·날짜·해외/그리팅 주소 재현, 사진 판별, Ashby 검색형 Location, 기본·변형 양식 4종, 이력서, 팝업·설정 UI, 실제 확장 툴바 팝업까지 검사합니다. `FORCE_FAIL=1`은 실패 감지 자체를 확인합니다.
-- `all.sh`는 `make_templates.py`가 다시 만드는 양식 시험 파일을 시작 시 임시 백업하고 종료 때 복원해, 시험 전 사용자의 로컬 양식 변경도 보존합니다.
+- 전체 자동 시험: `test/headless/all.sh` — 원칙 guard·제출 금지, 회귀 15종, 입학구분·focus·주소 찾기·날짜·해외/그리팅 주소 재현, 사진 판별, Ashby 검색형 Location·학력 월/연도, Greeting 이메일 자동완성, 기본·변형 양식 4종, 이력서, 팝업·설정 UI, 실제 확장 툴바 팝업까지 검사합니다. `FORCE_FAIL=1`은 실패 감지 자체를 확인합니다.
+- `all.sh`는 `make_templates.py`가 다시 만드는 양식 시험 파일을 시작 시 임시 백업하고 종료 때 복원해, 시험 전 사용자의 로컬 양식 변경도 보존합니다. Ashby 학력 기간(월 이름·연도 선택목록) 재현도 포함합니다.
 - 실제 확장 검사: `node test/headless/real-ext.mjs <확장폴더> [Greenhouse 공고 주소…]` — 시험용 크롬에 확장을 그대로 올리고(CDP `Extensions.loadUnpacked`) 실제 툴바 버튼(`Extensions.triggerAction`)으로 팝업을 열어 설정 저장(사진·Twitter/X 값 유지)·칸 알려 주기·채우기·선택 목록을 가짜 정보로 확인(제출 안 함, all.sh 7번, `GH_URLS`로 공고 주소 전달). 팝업을 일반 탭으로 열면 보안 검사 때문에 선택 목록이 동작하지 않음
-- 거주 국가·이메일 받기 질문: `test/residence.html` + `residence.js` (all.sh 1f)
+- 거주 국가·이메일 받기 질문·Greeting형 이메일 주소 자동완성 칸: `test/residence.html` + `residence.js` (all.sh 1f)
 - KCMF 휴대전화 칸이 자격증 구역의 `number`로 오분류되지 않는지 확인: `test/kcmf-phone.html` + `kcmf-phone.js` (all.sh 1c-1)
 - LH 우편번호·도로명·상세주소 입력칸이 자격증 구역/검색 문구 때문에 오분류·제외되지 않는지 확인: `test/lh-address.html` + `lh-address.js` (all.sh 1c-2)
 - KORDI의 인증 안내가 성명·이메일 도메인 칸을 제외하지 않고, 닫힌/열린 목록에서 이메일 도메인을 고르며 목록에 없는 도메인은 직접입력으로 전환하고 인증번호는 건너뛰는지 확인: `test/kordi-email.html` + `kordi-email.js` (all.sh 1c-3)
 - KORDI 비상연락처를 앞자리 선택 목록+번호 칸으로 나누어 넣고 생년월일 월·일 선택지를 고르는지 확인: `test/kordi-contact.html` + `kordi-contact.js` (all.sh 1c-4)
-- KORDI에서 자격증명이 비어 있는 행을 건너뛰고, 입력된 자격증명과 일치하는 항목만 같은 행에 채우는지 확인: `test/cert-name-gate.html` + `cert-name-gate.js` (all.sh 1c-5)
+- KORDI에서 자격증명이 비어 있는 행을 건너뛰고, 입력된 자격증명과 일치하는 행에만 번호·발급기관·취득일을 채우는지 확인: `test/cert-name-gate.html` + `cert-name-gate.js` (all.sh 1c-5)
+- 자격증명이 비어 있는 행을 건너뛰고, 입력된 자격증명과 일치하는 행에만 번호·발급기관·취득일을 채우는지 확인: `test/cert-name-gate.html` + `cert-name-gate.js` (all.sh 1c-5)
+- 국민대 지원서의 병역 날짜·상태·개월 버튼, 열린 제대구분 목록, 국적·취미·특기와 입사 가능일자 수동 입력 제외를 확인: `test/kmu-recruiter.html` + `kmu-recruiter.js` (all.sh 1c-6, `?plain=1`은 role 없는 국적 항목)
+- recruiter 연도→월→일 달력의 생년월일(글자 입력을 사이트가 지우는 경우): `test/recruiter-birth.html` + `recruiter-birth.js` (all.sh 1c-6, `?keep=1` 글자는 남지만 인정 안 됨, `?nocal=1` 달력 없음 → 글자 복원, `?ats=1` 아이콘·입력칸이 다른 div이고 클래스 단서 없는 실제 국민대 구조)
 - 그리팅 주소 찾기 상자(대상웰라이프 구조): `test/greeting-address.html` + `greeting-address.js` — 현주소·주민등록지(같음/다른 주소), 같은 우편번호의 가게 등록 줄 거르기, 예전 글자만 들어간 주소 다시 고르기, 우편번호·퇴직사유·어학 등록번호·봉사 주관기관 칸 연결 (all.sh 1f)
 - 양식 파일 채우기: `python3 test/docfill/make_templates.py && node test/headless/docfill-test.mjs "$PWD" && python3 test/docfill/verify.py test/docfill/out/resume_채움.* test/docfill/out/shapes_채움.docx` (변형 구조 shapes.docx 포함, `FILES=`로 파일 지정, 수원대 실제 양식은 `test/docfill/_local/`, 배포 제외)
 - 이력서 내보내기: `resume-test.mjs <확장폴더>` → test/docfill/out/cv.docx·cv.pdf·cv_en.*
@@ -24,7 +28,7 @@
 - 시연 GIF 8개(07 지원 기록은 기능을 빼며 지움): `demo-gifs.mjs <확장폴더> [번호]` → `demo/` (외부 프로그램 없이 `gifenc.html`로 인코딩), 검사 `gifcheck.mjs "/demo/<파일>.gif" <출력폴더> [장면]`. 시연용 페이지 `test/teach-demo.html`, `test/photo.html`
 - 안내서 그림(새 기능): `guide-shots.mjs <확장폴더>` → guide/images/09~12
 - 실제 사이트 시험 (가짜 프로필, 제출 안 함): `check.js`(그리팅 슈프리마 https://hr-suprema.career.greetinghr.com/ko/o/244288/apply), `gf4.js`(구글 설문)
-- 공개 ATS 일괄 진단(가짜 프로필, 제출 버튼 미작동): `PORT=9351 node test/headless/diagnose.mjs <확장폴더> <사이트목록.txt> <보고서폴더> 1`. 목록은 `sites/`(Greeting 하위 주소, Ninehire/Greenhouse/Lever/Ashby 게시판 URL), Korea/Seoul 공고 우선. **동시에 돌릴 때는 PORT를 다르게.** 보고서에 파일 칸·사진 첨부 결과도 나옵니다. 2026-11-25 재진단: `report-greenhouse-102` 9개 공고 93/186(50%), `report-ashby-102` 19개 공고 105/278(38%, Location 모르는 칸 0). 지난 비교 자료: `report-ashby-086`, `report-greenhouse-new-086`, `report-greeting-guess-086b`.
+- 공개 ATS 일괄 진단(가짜 프로필, 제출 버튼 미작동): `PORT=9351 node test/headless/diagnose.mjs <확장폴더> <사이트목록.txt> <보고서폴더> 1`. 목록은 `sites/`(Greeting 하위 주소, Ninehire/Greenhouse/Lever/Ashby 게시판 URL), Korea/Seoul 공고 우선. **동시에 돌릴 때는 PORT를 다르게.** 보고서에 파일 칸·사진 첨부 결과도 나옵니다. 2026-11-26 재진단은 `report-active-104`(22/23, 814/966), `report-ninehire-104`(7/11, 58/82), `report-greenhouse-104`(14/20, 139/271), `report-lever-104`(15/16, 128/264), `report-ashby-full-104`(22/22, 128/318)입니다. 비교 자료: `report-ashby-102`, `report-greenhouse-102`, `report-greeting-guess-086b`.
 - 일회성 실제 사이트 시험 스크립트(가짜 프로필, 제출 안 함): `check.js`(슈프리마), `gf4.js`(구글 설문), `molo-name.js`·`greenhouse-name.js`·`greenhouse-source*.js`(Greenhouse 이름·지원경로), `scan.js`·`form-detail.js`(칸 구조 출력)
 - 한국노동연구원 한문이름 재현 시험: `NOINJECT=1 node test/headless/cdp.mjs "$PWD" "http://127.0.0.1:8765/test/kli-name.html" 9336 test/headless/kli-name.js`
 - 한국노동연구원 우편번호 검색 재현 시험: `NOINJECT=1 node test/headless/cdp.mjs "$PWD" "http://127.0.0.1:8765/test/kli-address.html" 9337 test/headless/kli-address.js`
@@ -44,3 +48,11 @@
   - `test/kli-address-demo.html`은 KLI 주소 화면을 닮게 만든 시연용 페이지로, 검색 1.2초·기본주소 0.7초·확인 창 0.7초 지연을 넣어 자동 입력 과정이 보이게 했습니다.
 - 실제 Postcodify 공개 위젯/API 1회 확인(검색어는 test/sample.js의 가짜 주소): `NOINJECT=1 node test/headless/cdp.mjs "$PWD" "http://127.0.0.1:8765/test/kli-postcodify-public.html" 9339 test/headless/kli-postcodify-public.js`
 - OCR 회귀 시험: `test/ocr.html`은 코드로 만든 가짜 자격증 이미지, `test/ocr-number.html`은 DataQ 7종목 번호 형식의 가짜 OCR 텍스트를 사용합니다. `test/cert-search-row.html`은 선택된 자격증 chip과 발급기관·번호·취득일 연결을 가짜 프로필로 확인합니다.
+- 숭의여대형(eXbuilder6) 성명 세 칸·입력 틀 생년월일(cl-dateinput)·휴대폰·주소검색팝업: `test/sewc.html` + `sewc.js` (all.sh 1c-7, `?a1label=1` 기본주소도 주소로 인식, `?zipdiff=1` 결과 우편번호가 달라 도로명으로 맞춤)
+- 경기대 지원자 확인 화면(이메일을 생년월일 일로 오인 방지, 생년월일 6자리 YYMMDD): `test/kyonggi-login.html` + `kyonggi-login.js` (all.sh 1c-8)
+- 경기대 기본정보(남·여 목록 = 성별, 주민등록번호앞6자리 YYMMDD, 초점 없이 우편번호·주소 넣기, 병역 역종·군별·계급·복무기간): `test/kyonggi-basic.html` + `kyonggi-basic.js` (all.sh 1c-8, `?type=1` 복무형태 있는 프로필)
+- 목록 보기 맞추기(값 안에 보기 글자: 대한민국 육군 → 육군, Army → 육군): `test/kyonggi-basic.html` + `kyonggi-branch.js` (all.sh 1c-8)
+- 선문대(eGov) 지원서(줄 번호 붙은 칸 이름, 학교명+학과, 평점/만점, 예:202105, 주소 대체 입력, 보훈·병역): `test/sunmoon.html` + `sunmoon.js` (all.sh 1c-9, 로그인 뒤 화면이라 사용자 칸 목록으로 구성)
+- 선문대 회원가입(주민등록 상 생년월일 = 생년월일, 예시 날짜 형식, 나라 목록 = 국적, 주민등록번호 뒷자리 제외 유지): `test/sunmoon-join.html` + `sunmoon-join.js` (all.sh 1c-9)
+- 목록 보기로 먼저 판단·칸 목록 복사의 값 뺀 칸 구조(값이 새지 않는지): `test/content-rules.html` + `content-rules.js` (all.sh 1c-10)
+- 진단 도구 `NEXT=1`: 저장 요청(POST 등, 가짜 값이 실린 GET)을 막은 채 글자가 정확히 다음/Next인 버튼만 눌러 경고창·화면 안내·빈 필수 칸을 보고서에 적음(제출·지원·완료·인증·결제·로그인 버튼은 누르지 않음): `test/next-step.html` (all.sh 1c-11)

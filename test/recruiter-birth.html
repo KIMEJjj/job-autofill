@@ -1,0 +1,49 @@
+<!doctype html><meta charset=utf-8><title>recruiter 생년월일 달력</title><body>
+<!-- 실제 구조 참고(국민대 kmu.recruiter.co.kr, 2026-12-07 화면 캡처):
+     달력 아이콘 + YYYY.MM.DD 칸, 누르면 어두운 머리글(2026.12, ‹ ›) 아래 연도 15개(2015~2029) → 월 → 일.
+     글자로 넣은 값은 사이트가 받지 않고 지운 뒤 "생년월일을 입력해주세요."를 띄움. 달력으로 고른 값만 남음 -->
+<style>.cal{display:inline-flex;gap:4px;border:1px solid #333;padding:4px}.err{color:#e33}</style>
+<div class="field"><span class="title">생년월일*</span>
+ <div><span class="cal"><svg width="16" height="16"></svg><input id="birth" type="text" placeholder="YYYY.MM.DD"></span><p class="err" id="birth-err" hidden>생년월일을 입력해주세요.</p></div>
+</div>
+<!-- ?ats=1: 실제 국민대(2026-12-07 사용자 HTML)처럼 아이콘은 자기 div에, 입력칸은 다른 div에 있고 클래스가 ats-* (picker·header 같은 이름 없음) -->
+<div class="field" id="ats-field" hidden><span class="title">생년월일*</span>
+ <div class="ats-flex ats-items-center"><div><svg fill="#868E96" height="20" width="20"></svg></div><div class="ats-grow"><input class="ats-outline-none ats-w-[100%]" placeholder="YYYY.MM.DD" type="text" style="width:100%;cursor:pointer"></div></div><p class="err" hidden>생년월일을 입력해주세요.</p>
+</div>
+<div class="field"><span class="title">이름</span><input id="name" type="text" placeholder="이름을 입력해주세요."></div>
+<script>
+const ATS=new URLSearchParams(location.search).has('ats');
+if (ATS) { const old=document.getElementById('birth').closest('.field'); old.remove(); const f=document.getElementById('ats-field'); f.hidden=false; f.querySelector('input').id='birth'; f.querySelector('.err').id='birth-err'; }
+// 달력 상자·머리글·연도 묶음 클래스: 기본은 트리니티형(_picker-wrap/_header), ats는 이름에 단서 없는 유틸리티 클래스
+const CL=ATS?{pw:'ats-absolute ats-z-10 ats-rounded-8',hd:'ats-flex ats-justify-between ats-bg-gray-900 ats-text-white',yw:'ats-grid ats-grid-cols-3'}:{pw:'_picker-wrap',hd:'_header',yw:'_year-wrap'};
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.querySelectorAll('[data-pop]').forEach(p=>p.remove()); });
+function cal(inp, err){ let pop=null, base=2015, Y=0, Mo=0;
+ const close=()=>{pop&&pop.remove();pop=null};
+ const head=(y,m)=>'<div class="'+CL.hd+'"><div class="pv"><svg width="24" height="24"></svg></div><span class="hy">'+y+'</span><span>.'+m+'</span><div class="nx"><svg width="24" height="24"></svg></div></div>';
+ const yearView=()=>{pop.className=CL.pw; pop.innerHTML=head(2026,'12'); const g=document.createElement('div'); g.className=CL.yw; for(let y=base;y<base+15;y++){const b=document.createElement('button');b.type='button';b.textContent=y;b.onclick=()=>{Y=y;monthView()};g.appendChild(b);} pop.appendChild(g); pop.querySelector('.pv').onclick=()=>{base-=15;yearView()}; pop.querySelector('.nx').onclick=()=>{base+=15;yearView()}; };
+ const monthView=()=>{pop.innerHTML=head(Y,'12'); pop.querySelector('.hy').onclick=()=>{ base=Y-((Y-2015)%15+15)%15; yearView(); }; for(let m=1;m<=12;m++){const b=document.createElement('button');b.type='button';b.textContent=String(m).padStart(2,'0')+'월';b.onclick=()=>{Mo=m;dayView()};pop.appendChild(b);} };
+ const dayViewAts=()=>{pop.innerHTML=head(Y,String(Mo).padStart(2,'0')); pop.querySelector('.hy').onclick=()=>{ base=Y-((Y-2015)%15+15)%15; yearView(); };
+  // 실제 국민대 날짜 화면 HTML(2026-12-07 사용자 제공): div._body > div._week-header > div._week-day(일~토) / div._week-row > div._day(앞뒤 달은 _other-day) > button._circle(숫자).
+  // 누름은 안쪽 button이 받음 → 바깥 div._day를 누르면 선택되지 않음
+  const body=document.createElement('div'); body.className='_body_1ps6e_32';
+  const wk=document.createElement('div'); wk.className='_week-header_1ps6e_38'; for(const w of '일월화수목금토'){const c=document.createElement('div'); c.className='_week-day_1ps6e_41'; c.textContent=w; wk.appendChild(c);} body.appendChild(wk); pop.appendChild(body);
+  const first=new Date(Y,Mo-1,1).getDay(), last=new Date(Y,Mo,0).getDate(), prevLast=new Date(Y,Mo-1,0).getDate();
+  const cellsArr=[]; for(let i=first-1;i>=0;i--) cellsArr.push([prevLast-i,'prev']); for(let d=1;d<=last;d++) cellsArr.push([d,'cur']); let n=1; while(cellsArr.length<42) cellsArr.push([n++,'next']);
+  let row=null; cellsArr.forEach(([d,k],i)=>{ if(i%7===0){ row=document.createElement('div'); row.className='_week-row_1ps6e_53'; body.appendChild(row); }
+    const c=document.createElement('div'); c.className='_day_1ps6e_59'+(k==='cur'?'':' _other-day_1ps6e_85'); const bt=document.createElement('button'); bt.className='_circle_1ps6e_67'; bt.textContent=d; c.appendChild(bt);
+    if(k==='cur') bt.addEventListener('click',()=>{inp.value=Y+'.'+String(Mo).padStart(2,'0')+'.'+String(d).padStart(2,'0'); inp.dataset.ok='1'; err.hidden=true; close();});
+    row.appendChild(c); }); };
+ const dayView=()=>{ if(ATS) return dayViewAts(); pop.innerHTML=head(Y,String(Mo).padStart(2,'0')); pop.querySelector('.hy').onclick=()=>{ base=Y-((Y-2015)%15+15)%15; yearView(); }; for(const d of [29,30,31]){const b=document.createElement('button');b.type='button';b.textContent=d;b.className='prev';pop.appendChild(b);} for(let d=1;d<=31;d++){const b=document.createElement('button');b.type='button';b.textContent=d;b.onclick=()=>{inp.value=Y+'.'+String(Mo).padStart(2,'0')+'.'+String(d).padStart(2,'0'); inp.dataset.ok='1'; err.hidden=true; close();};pop.appendChild(b);} };
+ inp.addEventListener('click',()=>{ if(pop && document.body.contains(pop)) return; pop=document.createElement('div'); pop.dataset.pop='1'; pop.className=CL.pw; pop.style='position:absolute;background:#fff;border:1px solid #333;z-index:9'; document.body.appendChild(pop); yearView(); });
+ // 글자로 넣은 값은 받지 않음: 기본은 지우고 오류 문구.
+ // ?keep=1: 실제 국민대처럼 글자는 칸에 남지만 사이트 값으로 인정되지 않음(ok 비어 있음, 오류 문구)
+ const KEEP=new URLSearchParams(location.search).has('keep');
+ inp.addEventListener('input',()=>{ inp.dataset.ok=''; setTimeout(()=>{ if(!inp.dataset.ok){ if(!KEEP) inp.value=''; err.hidden=false; } },30); });
+}
+// ?nocal=1: 아이콘·YYYY 안내글은 같지만 달력이 없고 글자 입력을 그대로 받는 화면 → 확장이 글자를 되돌려 놓아야 함
+if (new URLSearchParams(location.search).has('nocal')) {
+  const b=document.getElementById('birth'); b.addEventListener('input',()=>{ b.dataset.ok=b.value?'text':''; });
+} else cal(document.getElementById('birth'), document.getElementById('birth-err'));
+</script>
+<script src="../schema.js"></script><script src="../alias.js"></script><script src="../qnet.js"></script><script src="../fill.js"></script><script src="sample.js"></script>
+</body>

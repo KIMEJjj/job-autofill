@@ -1,0 +1,75 @@
+<!doctype html><meta charset=utf-8><title>숭의여대형(eXbuilder6) 인적사항</title><body>
+<!-- 실제 구조 참고(숭의여자대학교 sims.sewc.ac.kr, 2026-12-07 빈 지원서에서 확인, 값 없음):
+     eXbuilder6 화면. 칸에 name·id 없음. 이름표(cl-output)와 칸(cl-inputbox)이 한 grid 안의 형제이고 grid-area로 위치를 정함(문서 순서 ≠ 화면 위치).
+     - 성명은 '한글 (필수)'·'한자'·'영문' 세 칸(제목 '성명' 없음). 한글 칸만 aria-label, 한자·영문은 칸 안 안내 글(div)만 있음
+     - 휴대폰은 입력 틀 칸(cl-maskeditor): 빈 상태에서도 value가 '___-____-____'
+     - 주소: 이름표 '주소' 하나에 우편번호(좁음, 입력 가능하지만 바꾸면 "우편번호 검색 팝업으로…" 경고) · 기본주소(읽기 전용) · 상세주소(아래 줄, 이름표 없음).
+       문서 순서는 우편번호 → 상세주소 → (다른 칸) → 기본주소 -->
+<style>
+.grid{display:grid;grid-template-columns:160px 200px 300px;grid-auto-rows:36px;gap:4px;width:680px}
+.cl-control{position:relative;overflow:hidden}.cl-text{width:100%;box-sizing:border-box}
+.ph{position:absolute;left:4px;top:8px;color:#aaa;pointer-events:none;font-size:12px}
+</style>
+<div class="grid" id="g">
+ <div class="cl-control cl-output" style="grid-area:1/1/span 1/span 1"><div><div class="cl-text">한글 (필수)</div></div></div>
+ <div class="cl-control cl-inputbox" style="grid-area:1/2/span 1/span 2"><div><input class="cl-text" type="text" aria-label="한글 (필수)" id="ko"></div></div>
+ <div class="cl-control cl-output" style="grid-area:2/1/span 1/span 1"><div><div class="cl-text">한자</div></div></div>
+ <div class="cl-control cl-inputbox" style="grid-area:2/2/span 1/span 2"><div><div class="ph">한문이름을 입력하세요</div><input class="cl-text" type="text" id="hj"></div></div>
+ <div class="cl-control cl-output" style="grid-area:3/1/span 1/span 1"><div><div class="cl-text">영문</div></div></div>
+ <div class="cl-control cl-inputbox" style="grid-area:3/2/span 1/span 2"><div><div class="ph">영문이름을 입력하세요</div><input class="cl-text" type="text" id="en"></div></div>
+ <div class="cl-control cl-output" style="grid-area:9/1/span 1/span 1"><div><div class="cl-text">생년월일 (필수)</div></div></div>
+ <div class="cl-control cl-dateinput" style="grid-area:9/2/span 1/span 1"><div style="display:grid;grid-template-columns:1fr auto"><div><input class="cl-text" type="text" aria-label="생년월일 (필수)" id="bd"></div><div class="cl-dateinput-button cl-right" role="button" aria-label="달력으로 날짜 선택"></div></div></div>
+ <div class="cl-control cl-output" style="grid-area:4/1/span 1/span 1"><div><div class="cl-text">휴대폰번호 (필수)</div></div></div>
+ <div class="cl-control cl-maskeditor" style="grid-area:4/2/span 1/span 2"><div><input class="cl-text" type="text" aria-label="휴대폰번호 (필수)" id="ph" value="___-____-____"></div></div>
+ <div class="cl-control cl-output" style="grid-area:5/1/span 1/span 1"><div><div class="cl-text">이메일 (필수)</div></div></div>
+ <div class="cl-control cl-inputbox" style="grid-area:5/2/span 1/span 2"><div><input class="cl-text" type="text" aria-label="이메일 (필수)" id="em"></div></div>
+ <div class="cl-control cl-output" style="grid-area:6/1/span 2/span 1"><div><div class="cl-text">주소</div></div></div>
+ <div class="cl-control cl-embeddedapp" style="grid-area:6/2/span 1/span 1"><div class="cl-control cl-container" style="display:flex"><div class="cl-control cl-inputbox"><div><input class="cl-text" type="text" id="zip" style="width:120px"></div></div><div class="btn-pop-search cl-control cl-button" style="width:25px;height:25px;background:#ccc"></div></div></div>
+ <div class="cl-control cl-inputbox" style="grid-area:7/2/span 1/span 2"><div><input class="cl-text" type="text" id="a2"></div></div>
+ <div class="cl-control cl-output" style="grid-area:8/1/span 1/span 1"><div><div class="cl-text">비고</div></div></div>
+ <div class="cl-control cl-inputbox cl-readonly" style="grid-area:6/3/span 1/span 1"><div><input class="cl-text" type="text" id="a1" readonly></div></div>
+</div>
+<!-- 주소검색팝업(실제 구조: cl-dialog 안 검색어 칸·조회 버튼·결과 표(role=row/gridcell)·창 안 도로명주소(읽기 전용)·상세주소입력·화면닫기·주소입력) -->
+<div class="cl-control cl-dialog" id="dlg" style="display:none;position:fixed;top:20px;left:300px;width:620px;background:#fff;border:1px solid #333;padding:8px;z-index:50">
+ <div>주소검색팝업</div><div class="cl-dialog-close" aria-label="닫기" style="width:20px;height:20px;position:absolute;right:4px;top:4px;background:#eee"></div>
+ <div><input class="cl-text" type="text" aria-label="검색어" id="q" style="width:340px"><div class="btn-search cl-control cl-button" style="display:inline-block;width:60px;background:#ddd"><a class="cl-text-wrapper">조회</a></div></div>
+ <div class="cl-control cl-grid"><div role="row"><div role="columnheader">No</div><div role="columnheader">우편번호</div><div role="columnheader">도로명주소</div></div><div id="rows"></div></div>
+ <div>도로명주소 <input class="cl-text" type="text" id="dRoad" readonly style="width:300px"></div>
+ <div>상세주소입력 <input class="cl-text" type="text" id="dDet" style="width:300px"></div>
+ <div><input class="cl-text" type="text" id="dRef" readonly style="width:300px"></div>
+ <div class="cl-control cl-button" id="dClose" style="display:inline-block;width:60px;background:#ddd"><a class="cl-text-wrapper">화면닫기</a></div>
+ <div class="cl-control cl-button" id="dOk" style="display:inline-block;width:60px;background:#ddd"><a class="cl-text-wrapper">주소입력</a></div>
+</div>
+<script>
+// ?zipdiff=1: 결과의 우편번호가 내 정보와 달라(가짜 프로필) 도로명으로 맞춰야 하는 경우
+{ const ZIPDIFF=new URLSearchParams(location.search).has('zipdiff'); const dlg=document.getElementById('dlg'); let pick=null;
+  const DATA=[[ZIPDIFF?'04541':'04524','서울특별시 중구 을지로 79 (을지로2가)','서울특별시 중구 을지로2가 50 기업은행'],['04549','서울특별시 중구 을지로 154-3 (을지로4가)','서울특별시 중구 을지로4가 314-5 가로판매대79'],['04561','서울특별시 중구 을지로38길 14 (을지로5가)','서울특별시 중구 을지로5가 79-1']];
+  document.querySelector('.btn-pop-search').addEventListener('click',()=>{ dlg.style.display='block'; document.getElementById('rows').innerHTML=''; });
+  document.querySelector('.btn-search').addEventListener('click',()=>{ const q=document.getElementById('q').value.trim(); const box=document.getElementById('rows'); box.innerHTML=''; if(!q) return;
+    setTimeout(()=>{ DATA.filter(r=>r[1].replace(/\s/g,'').includes(q.split(' ')[0])).forEach(([z,road,jb],i)=>{ const row=document.createElement('div'); row.setAttribute('role','row'); row.className='cl-grid-row';
+      row.innerHTML='<div role="gridcell">'+(i+1)+'</div><div role="gridcell">'+z+'</div><div role="gridcell">'+road+' [지번] '+jb+'</div>';
+      row.addEventListener('click',()=>{ pick=[z,road]; const m=road.match(/^(.*?)\s*(\([^)]*\))$/); document.getElementById('dRoad').value=m?m[1]:road; document.getElementById('dRef').value=m?' '+m[2]:''; });
+      box.appendChild(row); }); },200); });
+  document.getElementById('dClose').addEventListener('click',()=>{ dlg.style.display='none'; });
+  document.getElementById('dOk').addEventListener('click',()=>{ if(!pick) return; document.getElementById('zip').value=pick[0]; document.getElementById('a1').value=document.getElementById('dRoad').value; document.getElementById('a2').value=document.getElementById('dDet').value+' '+document.getElementById('dRef').value; dlg.style.display='none'; });
+}
+</script>
+<script>
+// ?a1label=1: 실제 칸 목록처럼 기본주소(읽기 전용)도 '주소'로 인식되는 경우 — 사이에 있는 '비고' 이름표를 뺌
+if (new URLSearchParams(location.search).has('a1label')) [...document.querySelectorAll('.cl-output')].find(e=>e.textContent.trim()==='비고').remove();
+// 생년월일 입력 틀(cl-dateinput): 초점이 오면 '년도-월-일' 틀. 키를 누르면 사이트가 잠시 뒤(비동기) 다음 자리를 채움.
+// 값을 통째로 넣어도 내부 값은 비어 있어, 초점이 나갈 때 지워짐(실제 숭의여대와 같음)
+{ const bd=document.getElementById('bd'); let buf=''; const TPL='년도-월-일';
+  const render=()=>{ const d=buf.padEnd(8,' '); const y=buf.length?d.slice(0,4).trim():''; bd.value=(buf.length? (d.slice(0,4).trim()||'년도') : '년도')+'-'+(buf.length>4? d.slice(4,6).trim():'월')+'-'+(buf.length>6? d.slice(6,8).trim():'일'); };
+  bd.addEventListener('focus',()=>{ if(!buf) bd.value=TPL; else render(); });
+  bd.addEventListener('keydown',e=>{ if(/^\d$/.test(e.key)){ e.preventDefault(); const k=e.key; setTimeout(()=>{ if(buf.length<8){ buf+=k; render(); } },10); } });
+  bd.addEventListener('blur',()=>{ bd.value = buf.length===8 ? buf.slice(0,4)+'-'+buf.slice(4,6)+'-'+buf.slice(6,8) : ''; if(buf.length!==8) buf=''; });
+}
+// 휴대폰 입력 틀: 비우고 초점이 나가면 틀 글자로 되돌림
+const ph=document.getElementById('ph'); ph.addEventListener('blur',()=>{ if(!/\d/.test(ph.value)) ph.value='___-____-____'; });
+// 우편번호를 직접 바꾸면 경고(실제 사이트 문구)
+window.__alerts=[]; window.alert=m=>window.__alerts.push(String(m));
+const zip=document.getElementById('zip'); for (const ev of ['change','input']) zip.addEventListener(ev,()=>{ alert('우편번호 검색 팝업으로 검색하여 변경하시기 바랍니다.'); zip.value=''; });
+</script>
+<script src="../schema.js"></script><script src="../alias.js"></script><script src="../qnet.js"></script><script src="../fill.js"></script><script src="sample.js"></script>
+</body>

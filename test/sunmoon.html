@@ -1,0 +1,37 @@
+<!doctype html><meta charset=utf-8><title>선문대 신규직원 임용시스템 지원서</title><body>
+<!-- 구조 참고: 선문대 emp.sunmoon.ac.kr EgovUserSelectUpdtView.do (2026-12-07 사용자가 보낸 칸 목록: name·이름표만, 값 없음).
+     로그인 뒤 화면이라 HTML은 받지 못해 칸 목록의 name·이름표로 표를 구성. 학력 5줄(1줄째는 부전공 칸 없음) -->
+<h3>인적사항</h3>
+<table>
+<tr><th>이름 (영문)</th><td><input type="text" name="nameEng"></td><th>* 나이(만)</th><td><input type="text" name="age"></td></tr>
+<tr><th>* 성별</th><td><select name="sex"><option value="">선택</option><option value="M">남</option><option value="F">여</option></select></td></tr>
+<tr><th>* 휴대폰번호<br>Mobile Phone</th><td><input type="text" name="mobile"></td><th>전화번호<br>Telephone Number</th><td><input type="text" name="tel"></td></tr>
+<tr><th>주소<br>Postal Code</th><td><input type="text" name="zipCd" readonly> <button type="button">주소검색</button></td></tr>
+<tr><th>주소검색<br>Mailing Address</th><td colspan="3"><input type="text" name="addr1" readonly></td></tr>
+<tr><th>주소검색<br>Street Address</th><td colspan="3"><input type="text" name="add2"></td></tr>
+<tr><th>* 보훈대상여부 및 병역사항</th><td colspan="3"><label><input type="radio" name="bohunYn" value="Y">대상</label> <label><input type="radio" name="bohunYn" value="N">비대상</label>
+ 보훈번호 <input type="text" name="bohunNum"> 병역구분 <select name="armyDiv"><option value="">선택</option><option>군필</option><option>미필</option><option>면제</option><option>비대상</option></select></td></tr>
+<tr><th>취미</th><td><input type="text" name="hobby"></td><th>특기</th><td><input type="text" name="specialty"></td></tr>
+</table>
+<h3>학력</h3>
+<table>
+<tr><th>학력</th><td><select name="degreeClsCd1"><option value="">선택</option><option value="1">고졸</option><option value="2">전문학사</option><option value="3">학사</option><option value="4">석사</option><option value="5">박사</option></select></td>
+<th>기간</th><td><input type="text" name="admsYm1" maxlength="6" title="년월 입력 (예:202105)"> ~ <input type="text" name="getYm1" maxlength="6" title="년월 입력 (예:202105)"> <span>년월 입력 (예:202105)</span></td></tr>
+<tr><th>학교명</th><td><input type="text" name="schNm1" placeholder="00대학(교) 00대학(원) 00학과"></td><th>학점(평점/만점)</th><td><input type="text" name="getPoint1"></td></tr>
+<tr><th>학력</th><td><select name="degreeClsCd2"><option value="">선택</option><option value="1">고졸</option><option value="2">전문학사</option><option value="3">학사</option><option value="4">석사</option><option value="5">박사</option></select></td>
+<th>기간</th><td><input type="text" name="admsYm2" maxlength="6" title="년월 입력 (예:202105)"> ~ <input type="text" name="getYm2" maxlength="6" title="년월 입력 (예:202105)"> <span>년월 입력 (예:202105)</span></td></tr>
+<tr><th>학교명</th><td><input type="text" name="schNm2" placeholder="00대학(교) 00대학(원) 00학과"></td><th>학점(평점/만점)</th><td><input type="text" name="getPoint2"></td></tr>
+<tr><th>부전공/복수</th><td><select name="minorKind2"><option value="">선택</option><option>부전공</option><option>복수전공</option></select></td><th>부전공/복수 전공 학과명</th><td><input type="text" name="minorNm2"></td></tr><tr><th>학력</th><td><select name="degreeClsCd3"><option value="">선택</option><option value="1">고졸</option><option value="2">전문학사</option><option value="3">학사</option><option value="4">석사</option><option value="5">박사</option></select></td>
+<th>기간</th><td><input type="text" name="admsYm3" maxlength="6" title="년월 입력 (예:202105)"> ~ <input type="text" name="getYm3" maxlength="6" title="년월 입력 (예:202105)"> <span>년월 입력 (예:202105)</span></td></tr>
+<tr><th>학교명</th><td><input type="text" name="schNm3" placeholder="00대학(교) 00대학(원) 00학과"></td><th>학점(평점/만점)</th><td><input type="text" name="getPoint3"></td></tr>
+<tr><th>부전공/복수</th><td><select name="minorKind3"><option value="">선택</option><option>부전공</option><option>복수전공</option></select></td><th>부전공/복수 전공 학과명</th><td><input type="text" name="minorNm3"></td></tr><tr><th>학력</th><td><select name="degreeClsCd4"><option value="">선택</option><option value="1">고졸</option><option value="2">전문학사</option><option value="3">학사</option><option value="4">석사</option><option value="5">박사</option></select></td>
+<th>기간</th><td><input type="text" name="admsYm4" maxlength="6" title="년월 입력 (예:202105)"> ~ <input type="text" name="getYm4" maxlength="6" title="년월 입력 (예:202105)"> <span>년월 입력 (예:202105)</span></td></tr>
+<tr><th>학교명</th><td><input type="text" name="schNm4" placeholder="00대학(교) 00대학(원) 00학과"></td><th>학점(평점/만점)</th><td><input type="text" name="getPoint4"></td></tr>
+<tr><th>부전공/복수</th><td><select name="minorKind4"><option value="">선택</option><option>부전공</option><option>복수전공</option></select></td><th>부전공/복수 전공 학과명</th><td><input type="text" name="minorNm4"></td></tr><tr><th>학력</th><td><select name="degreeClsCd5"><option value="">선택</option><option value="1">고졸</option><option value="2">전문학사</option><option value="3">학사</option><option value="4">석사</option><option value="5">박사</option></select></td>
+<th>기간</th><td><input type="text" name="admsYm5" maxlength="6" title="년월 입력 (예:202105)"> ~ <input type="text" name="getYm5" maxlength="6" title="년월 입력 (예:202105)"> <span>년월 입력 (예:202105)</span></td></tr>
+<tr><th>학교명</th><td><input type="text" name="schNm5" placeholder="00대학(교) 00대학(원) 00학과"></td><th>학점(평점/만점)</th><td><input type="text" name="getPoint5"></td></tr>
+<tr><th>부전공/복수</th><td><select name="minorKind5"><option value="">선택</option><option>부전공</option><option>복수전공</option></select></td><th>부전공/복수 전공 학과명</th><td><input type="text" name="minorNm5"></td></tr>
+<tr><th>휴학기간/사유</th><td colspan="3">기간 <input type="text" name="huhakReason"></td></tr>
+</table>
+<script src="../schema.js"></script><script src="../alias.js"></script><script src="../qnet.js"></script><script src="../fill.js"></script><script src="sample.js"></script>
+</body>

@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf-8><title>경기대 직원채용 지원자 확인 화면</title><body>
+<!-- 실제 구조(경기대 kutis.kyonggi.ac.kr/webkutis/view/recruitK/doc/login_rec.jsp, 2026-12-07, 값 없음).
+     이름·이메일·생년월일6자리(maxlength 6, title에 주민등록번호)·비밀번호. 칸마다 onchange/onkeyup으로 다음 칸에 초점을 옮김.
+     사용자 보고: 생년월일 칸에 '06'만, 이메일 칸에 연도가 들어감 -->
+<form name="myform" action="#" method="post" onsubmit="return false;">
+<input type="hidden" name="jumin_no" value=""> <input type="hidden" name="hyear" value="2026"> <input type="hidden" name="chasu" value="12">
+<table><tbody>
+<tr><td><b>이름</b></td><td><input type="text" id="loginId" value="" name="kname" class="userId" onchange="movefocus(this.form)" style="width:90%;"></td>
+ <td rowspan="4"><a href="javascript:void(0)"><img alt="" title="로그인"></a> <a href="javascript:void(0)"><img alt="" title="신규접수"></a></td></tr>
+<tr><td><b>이메일</b></td><td><input type="text" id="loginEmail" value="" name="email" class="userEmail" maxlength="60" onchange="document.myform.jumin2.focus();" style="width:90%;"></td></tr>
+<tr><td><b>생년월일6자리</b></td><td><input type="text" id="loginNum" value="" name="jumin2" class="loginNum" maxlength="6" onchange="document.myform.pw.focus();" onkeyup="movefocus(this.form)" style="width:90%;" title="생년월일6자리(주민증록번호)"></td></tr>
+<tr><td><b>비밀번호</b></td><td><input type="password" id="loginPw" value="" name="pw" class="userPw" maxlength="10" style="width:90%;"></td></tr>
+</tbody></table></form>
+<script>function movefocus(f){ if(f.jumin2.value.length===6) f.pw.focus(); }</script>
+<script src="../schema.js"></script><script src="../alias.js"></script><script src="../qnet.js"></script><script src="../fill.js"></script><script src="sample.js"></script>
+</body>

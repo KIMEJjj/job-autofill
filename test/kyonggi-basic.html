@@ -1,0 +1,48 @@
+<!doctype html><meta charset=utf-8><title>경기대 직원채용 기본정보</title><body>
+<!-- 실제 구조(경기대 kutis.kyonggi.ac.kr recK_basic, 2026-12-07 사용자 제공 빈 화면 HTML. 이름은 가짜로 바꿈).
+     - 생년월일(성별): 남·여 목록(jumin2) + 주민등록번호앞6자리 글자 칸(jumin1, 누르면 성별부터 골랐는지 검사해 경고)
+     - 현주소: 우편번호찾기(새 창) + zip1·juso는 초점만 와도 경고를 띄우고 초점을 뺌 + bunji(상세)
+     - 자택전화·휴대전화·e-mail 글자 칸, 병역(역종) 현역/보충역/면제 -->
+<form name="myform" action="#" method="post" onsubmit="return false;">
+<table class="list06"><thead>
+<tr><th class="tc"><b>지원분야</b><font color="red">(*)</font></th><td colspan="3" class="tl">
+ <select name="mojip_unit" class="qlink_req"><option value="0">----선택----</option><option value="31">[계약직]일반행정(서울 평생교육원)</option><option value="36">[계약직]간호사(건강증진센터)</option></select></td></tr>
+<tr><th class="tc"><b>성명(한글)</b><font color="red">(*)</font></th><td class="tl">홍길동</td>
+ <th class="tc"><b>성명(영문)</b></th><td class="tl"><input type="text" name="ename" maxlength="40" class="text_type_full"></td></tr>
+<tr><th class="tc"><b>생년월일(성별)</b><font color="red">(*)</font></th><td class="tl">
+ <select id="jumin2" name="jumin2" class="qlink_req"><option value="0">--선택--</option><option value="1">남</option><option value="2">여</option></select> &nbsp; &nbsp;남·녀 성별 선택<br>
+ <input type="text" name="jumin1" value="" size="9" maxlength="6" class="text_type" onclick="f_check3()" onblur="getAge()"> &nbsp; &nbsp;주민등록번호앞6자리
+ <input type="hidden" name="jumin_no" value=""></td>
+ <th class="tc"><b>나이</b></th><td class="tl">만 <input type="text" name="myAge" value="0" size="2" readonly="readonly">세</td></tr>
+<tr><th class="tc"><b>비밀번호</b><font color="red">(*)</font></th><td colspan="3"><input type="password" name="pw1" value="" size="10" maxlength="10" class="text_type"></td></tr>
+<tr><th class="tc"><b>현주소</b><font color="red">(*)</font></th><td colspan="3" class="tl"><span class="btn-common"><span><a href="javascript:void(0)">우편번호찾기</a></span></span> :
+ <input type="hidden" name="zip" value="">
+ <input type="text" name="zip1" value="" size="5" maxlength="5" onfocus="this.blur();alert('우편번호찾기버튼을 누르세요');" class="text_type_req"><br>
+ <input type="text" name="juso" value="" size="50" maxlength="100" onfocus="this.blur();alert('우편번호찾기버튼을 누르세요');" class="text_type_full_req"><br>
+ <input type="text" name="bunji" value="" size="50" maxlength="100" class="text_type_full_req"></td></tr>
+<tr><th class="tc"><b>자택전화</b><font color="red">(*)</font></th><td class="tl"><input type="text" name="hyun_tel" size="14" maxlength="20" class="text_type_req"> (예:02-1234-5678)</td>
+ <th class="tc"><b>휴대전화</b><font color="red">(*)</font></th><td class="tl"><input type="text" name="tel_hp" size="14" maxlength="20" class="text_type_req"> (예:010-1234-5678)</td></tr>
+<tr><th class="tc"><b>e-mail</b><font color="red">(*)</font></th><td colspan="3" class="tl"><input type="text" name="email" size="30" maxlength="60" class="text_type_req"></td></tr>
+</thead></table>
+<table class="list06"><thead>
+<tr><th width="18%" class="tc"><b>병역(역종)</b><font color="red">(*)</font></th><td width="32%" class="tl">
+ <select name="byungyuk_gb1" class="qlink_req" onchange="f_check()"><option value="0">--- 선택 ---</option><option value="01">현역</option><option value="02">보충역</option><option value="03">면제</option></select></td>
+ <th width="18%" class="tc"><b>병역(군별)</b></th><td width="32%" class="tl">
+ <select name="byungyuk_gb2" class="qlink" disabled="true"><option value="0">--- 선택 ---</option><option value="01">육군</option><option value="02">해군</option><option value="03">공군</option></select></td></tr>
+<tr><th class="tc"><b>병역(계급)</b></th><td class="tl"><input type="text" name="byungyuk_grade" size="20" maxlength="20" class="text_type" disabled="true"></td>
+ <th class="tc"><b>병역면제사유</b></th><td class="tl"><input type="text" name="byungyuk_sayu" size="20" maxlength="20" class="text_type" disabled="true"></td></tr>
+<tr><th class="tc"><b>복무기간</b></th><td colspan="3" class="tl">
+ <input type="text" name="byungyuk_from" size="10" maxlength="10" class="text_type" disabled="true"> ~
+ <input type="text" name="byungyuk_to" size="10" maxlength="10" class="text_type" disabled="true">
+ (날짜는 2001.01.01 와 같이 YYYY.MM.DD 형식으로 입력하세요)</td></tr>
+</thead></table>
+</form>
+<script>
+window.__alerts=[]; window.alert=m=>window.__alerts.push(String(m));
+function f_check3(){ if(document.myform.jumin2.value==='0') alert('생년월일을 확인하세요!!'); }
+function getAge(){}
+// 역종을 고르면 아래 칸이 열림(현역·보충역: 군별·계급·복무기간, 면제: 면제사유)
+function f_check(){ const f=document.myform, v=f.byungyuk_gb1.value; const on=v==='01'||v==='02'; f.byungyuk_gb2.disabled=!on; f.byungyuk_grade.disabled=!on; f.byungyuk_from.disabled=!on; f.byungyuk_to.disabled=!on; f.byungyuk_sayu.disabled=v!=='03'; }
+</script>
+<script src="../schema.js"></script><script src="../alias.js"></script><script src="../qnet.js"></script><script src="../fill.js"></script><script src="sample.js"></script>
+</body>

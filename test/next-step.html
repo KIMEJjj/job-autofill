@@ -1,0 +1,25 @@
+<!doctype html><meta charset=utf-8><title>단계형 지원서(다음 버튼) 시험</title><body>
+<!-- 1단계 인적사항 → 다음 → 2단계 자격증. '다음'을 누르면 빈 필수 칸을 경고하고, 다 차 있으면 저장 요청(POST) 후 2단계로.
+     진단 도구 NEXT=1이 저장 요청을 막고 다음만 누르는지, 제출은 누르지 않는지 확인 -->
+<form id="f" onsubmit="return false;">
+<div id="s1"><h3>1. 인적사항</h3>
+ <label>성명 <input name="name"></label><br>
+ <label>이메일 <input name="email" required></label><br>
+ <label>추천인 <input name="referrerX" required></label><br>
+ <button type="button" id="next">다음</button> <button type="button" id="submit">제출</button>
+</div>
+<div id="s2" hidden><h3>2. 자격증</h3><label>자격증명 <input name="cert"></label></div>
+</form>
+<script>
+window.__submitted=false; window.__saved=0;
+// ?ref=1: 추천인을 미리 채워 두어 '다음'이 저장 요청(POST)까지 가는 경우
+if(new URLSearchParams(location.search).has('ref')) document.getElementById('f').referrerX.value='가짜추천인';
+document.getElementById('submit').onclick=()=>{ window.__submitted=true; };
+document.getElementById('next').onclick=async()=>{
+  const f=document.getElementById('f');
+  if(!f.referrerX.value){ alert('추천인을 입력하세요'); const m=document.createElement('p'); m.textContent='추천인을 입력해 주세요.'; document.getElementById('s1').appendChild(m); return; }
+  try { await fetch('/save', {method:'POST', body:new FormData(f)}); window.__saved++; } catch(e) {}
+  document.getElementById('s1').hidden=true; document.getElementById('s2').hidden=false;
+};
+</script>
+</body>

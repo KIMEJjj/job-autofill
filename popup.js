@@ -139,7 +139,10 @@ document.getElementById('scan').onclick = async () => {
     await inject(tab.id);
     const res = await chrome.scripting.executeScript({ target: { tabId: tab.id, allFrames: true }, func: () => (window.__pubScan ? window.__pubScan() : []) });
     const rows = res.flatMap(r => r.result || []);
-    const text = `페이지: ${new URL(tab.url).host} · 확장 ${chrome.runtime.getManifest().version}\n` + rows.map(r => [r.인식, r.구역 || '', r.종류, r.name, r.칸설명].join('\t')).join('\n');
+    // 못 알아본·제외·노란 칸은 값을 뺀 칸 구조를 함께 붙임(제보 한 번으로 재현할 수 있게)
+    const shapes = rows.filter(r => r.구조).map(r => `[${r.인식}] ${r.name || ''} ${r.칸설명 || ''}\n  ${r.구조}`);
+    const text = `페이지: ${new URL(tab.url).host} · 확장 ${chrome.runtime.getManifest().version}\n` + rows.map(r => [r.인식, r.구역 || '', r.종류, r.name, r.칸설명].join('\t')).join('\n')
+      + (shapes.length ? `\n\n--- 못 알아봤거나 확인이 필요한 칸의 구조 (값 제외) ---\n` + shapes.join('\n') : '');
     await navigator.clipboard.writeText(text);
     out.textContent = `칸 ${rows.length}개의 구조를 복사했습니다.\n입력값은 포함하지 않습니다.`;
   } catch (e) {

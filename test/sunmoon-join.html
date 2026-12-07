@@ -1,0 +1,17 @@
+<!doctype html><meta charset=utf-8><title>선문대 임용시스템 회원가입 가입정보</title><body>
+<!-- 구조 참고: 선문대 emp.sunmoon.ac.kr/faculty EgovUserInsertView.do 가입정보 입력(2026-12-07 사용자 칸 목록, 값 없음).
+     개인정보 동의 뒤에 나타나는 화면이라 칸 목록의 name·이름표로 구성.
+     - 생년월일: 이름표 '주민등록 상 생년월일 / Date of birth(1900-01-01)' (주민등록번호 칸 아님)
+     - 국가: 나라 목록 select(name=nation), 이름표 '국가' -->
+<table>
+<tr><th>* 이메일<br>E-mail</th><td><input type="text" name="email"></td></tr>
+<tr><th>* 성명 (국문)<br>Name</th><td><input type="text" name="nameKor"></td></tr>
+<tr><th>*성명 (영문)<br>Name (English)</th><td><input type="text" name="nameEng"></td></tr>
+<tr><th>* 성별</th><td><label><input type="radio" name="sex" value="M">남(Male)</label> <label><input type="radio" name="sex" value="F">여(Female)</label></td></tr>
+<tr><th>* 주민등록 상 생년월일<br>Date of birth(1900-01-01)</th><td><input type="text" name="birthDay"></td></tr>
+<tr><th>* 휴대폰번호<br>Mobile Phone</th><td><input type="text" name="mobile"></td></tr>
+<tr><th>* 국가</th><td><select name="nation"><option value="">선택</option><option value="1">가나</option><option value="2">가봉</option><option value="3">그리스</option><option value="4">나이지리아</option><option value="5">네덜란드</option><option value="6">노르웨이</option><option value="7">뉴질랜드</option><option value="8">대한민국</option><option value="9">덴마크</option><option value="10">독일</option><option value="11">러시아</option><option value="12">말레이시아</option><option value="13">멕시코</option><option value="14">몽골</option><option value="15">미국</option><option value="16">베트남</option><option value="17">벨기에</option><option value="18">브라질</option><option value="19">스웨덴</option><option value="20">스페인</option><option value="21">싱가포르</option><option value="22">영국</option><option value="23">인도</option><option value="24">일본</option><option value="25">중국</option><option value="26">캐나다</option><option value="27">태국</option><option value="28">프랑스</option><option value="29">필리핀</option><option value="30">호주</option></select></td></tr>
+<tr><th>주민등록번호 뒷자리</th><td><input type="text" name="juminBack"></td></tr>
+</table>
+<script src="../schema.js"></script><script src="../alias.js"></script><script src="../qnet.js"></script><script src="../fill.js"></script><script src="sample.js"></script>
+</body>

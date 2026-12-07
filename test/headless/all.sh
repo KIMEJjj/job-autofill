@@ -109,6 +109,79 @@ want="fields=certificates.name/certificates.number/certificates.name/certificate
 got=$(NOINJECT=1 node test/headless/cdp.mjs "$ROOT" "http://127.0.0.1:8765/test/cert-name-gate.html" "$PORT" test/headless/cert-name-gate.js 2>&1 | tail -1)
 if [ "$got" = "$want" ]; then ok "cert-name-gate $got"; else bad "cert-name-gate 기대 $want / 실제 $got"; fi
 
+say "== 1c-6. 국민대 병역·국적·기타 입력 및 열린 제대구분 목록 =="
+want="fields=militaryStart/militaryEnd/(제외)/hobby/talent values=2019.05.01/2020.10.31//독서/문서정리 groups=군필/18 개월 dropdowns=만기제대/대한민국/채용사이트 result=9/0"
+got=$(NOINJECT=1 node test/headless/cdp.mjs "$ROOT" "http://127.0.0.1:8765/test/kmu-recruiter.html" "$PORT" test/headless/kmu-recruiter.js 2>&1 | tail -1)
+if [ "$got" = "$want" ]; then ok "kmu-recruiter $got"; else bad "kmu-recruiter 기대 $want / 실제 $got"; fi
+got=$(NOINJECT=1 node test/headless/cdp.mjs "$ROOT" "http://127.0.0.1:8765/test/kmu-recruiter.html?discharge-open=1" "$PORT" test/headless/kmu-recruiter.js 2>&1 | tail -1)
+if [ "$got" = "$want" ]; then ok "kmu-recruiter-open $got"; else bad "kmu-recruiter-open 기대 $want / 실제 $got"; fi
+# 실제 국민대처럼 항목에 role 없이 '대한민국' 글자뿐인 경우(검색 뒤 바깥 상자와 글자가 같아짐)
+got=$(NOINJECT=1 node test/headless/cdp.mjs "$ROOT" "http://127.0.0.1:8765/test/kmu-recruiter.html?plain=1" "$PORT" test/headless/kmu-recruiter.js 2>&1 | tail -1)
+if [ "$got" = "$want" ]; then ok "kmu-recruiter-plain $got"; else bad "kmu-recruiter-plain 기대 $want / 실제 $got"; fi
+# 생년월일 달력(연도→월→일): 글자 입력을 사이트가 지우는 경우 달력으로 고름
+want="birth=1999.03.07 ok=1 name=홍길동 result=2/0"
+got=$(NOINJECT=1 node test/headless/cdp.mjs "$ROOT" "http://127.0.0.1:8765/test/recruiter-birth.html" "$PORT" test/headless/recruiter-birth.js 2>&1 | tail -1)
+if [ "$got" = "$want" ]; then ok "recruiter-birth $got"; else bad "recruiter-birth 기대 $want / 실제 $got"; fi
+# 실제 국민대처럼 글자는 칸에 남지만 사이트가 인정하지 않는 경우(ok 비어 있음) → 달력으로 다시 고름
+got=$(NOINJECT=1 node test/headless/cdp.mjs "$ROOT" "http://127.0.0.1:8765/test/recruiter-birth.html?keep=1" "$PORT" test/headless/recruiter-birth.js 2>&1 | tail -1)
+if [ "$got" = "$want" ]; then ok "recruiter-birth-keep $got"; else bad "recruiter-birth-keep 기대 $want / 실제 $got"; fi
+# 실제 국민대 HTML 구조: 아이콘은 따로 div, 입력칸도 다른 div, 클래스는 ats-*(picker·header 단서 없음)
+got=$(NOINJECT=1 node test/headless/cdp.mjs "$ROOT" "http://127.0.0.1:8765/test/recruiter-birth.html?ats=1&keep=1" "$PORT" test/headless/recruiter-birth.js 2>&1 | tail -1)
+if [ "$got" = "$want" ]; then ok "recruiter-birth-ats $got"; else bad "recruiter-birth-ats 기대 $want / 실제 $got"; fi
+# 아이콘·YYYY는 같지만 달력이 없는 화면: 지운 글자를 되돌려 놓음
+want="birth=1999.03.07 ok=text name=홍길동 result=2/0"
+got=$(NOINJECT=1 node test/headless/cdp.mjs "$ROOT" "http://127.0.0.1:8765/test/recruiter-birth.html?nocal=1" "$PORT" test/headless/recruiter-birth.js 2>&1 | tail -1)
+if [ "$got" = "$want" ]; then ok "recruiter-birth-nocal $got"; else bad "recruiter-birth-nocal 기대 $want / 실제 $got"; fi
+say "== 1c-7. 숭의여대형(eXbuilder6): 한글·한자·영문 성명, 입력 틀 생년월일·휴대폰, 주소 검색 창 =="
+want="fields=name/nameHanja/nameEn/birth/phone/email/zip/address2/- values=홍길동/HONG GILDONG/1999-03-07/010-1234-5678/testuser@gmail.com/04524/서울특별시 중구 을지로 79/101동 1001호  (을지로2가) alerts=0 addrSearch=false result=7/2"
+got=$(NOINJECT=1 node test/headless/cdp.mjs "$ROOT" "http://127.0.0.1:8765/test/sewc.html" "$PORT" test/headless/sewc.js 2>&1 | tail -1)
+if [ "$got" = "$want" ]; then ok "sewc $got"; else bad "sewc 기대 $want / 실제 $got"; fi
+want="fields=name/nameHanja/nameEn/birth/phone/email/zip/address2/address1 values=홍길동/HONG GILDONG/1999-03-07/010-1234-5678/testuser@gmail.com/04524/서울특별시 중구 을지로 79/101동 1001호  (을지로2가) alerts=0 addrSearch=false result=7/1"
+got=$(NOINJECT=1 node test/headless/cdp.mjs "$ROOT" "http://127.0.0.1:8765/test/sewc.html?a1label=1" "$PORT" test/headless/sewc.js 2>&1 | tail -1)
+if [ "$got" = "$want" ]; then ok "sewc-a1label $got"; else bad "sewc-a1label 기대 $want / 실제 $got"; fi
+# 결과 우편번호가 내 정보와 다르면 도로명+건물번호로 맞춤
+want="fields=name/nameHanja/nameEn/birth/phone/email/zip/address2/- values=홍길동/HONG GILDONG/1999-03-07/010-1234-5678/testuser@gmail.com/04541/서울특별시 중구 을지로 79/101동 1001호  (을지로2가) alerts=0 addrSearch=false result=7/2"
+got=$(NOINJECT=1 node test/headless/cdp.mjs "$ROOT" "http://127.0.0.1:8765/test/sewc.html?zipdiff=1" "$PORT" test/headless/sewc.js 2>&1 | tail -1)
+if [ "$got" = "$want" ]; then ok "sewc-zipdiff $got"; else bad "sewc-zipdiff 기대 $want / 실제 $got"; fi
+say "== 1c-8. 경기대 지원자 확인 화면: 이메일을 생년월일 '일'로 오인하지 않음, 생년월일 6자리 YYMMDD =="
+want="fields=name/email/birth values=홍길동/testuser@gmail.com/990307/ result=3/0"
+got=$(NOINJECT=1 node test/headless/cdp.mjs "$ROOT" "http://127.0.0.1:8765/test/kyonggi-login.html" "$PORT" test/headless/kyonggi-login.js 2>&1 | tail -1)
+if [ "$got" = "$want" ]; then ok "kyonggi-login $got"; else bad "kyonggi-login 기대 $want / 실제 $got"; fi
+# 경기대 기본정보: 남·여 목록 = 성별, 주민등록번호앞6자리 = YYMMDD, 초점만 와도 경고하는 우편번호·주소 칸은 건드리지 않음
+want="fields=nameEn/gender/birth/zip/address1/address2/tel/phone/email/militaryClass values=HONG GILDONG/남/990307/04524/04524/서울특별시 중구 을지로 79/101동 1001호/02-123-4567/010-1234-5678/testuser@gmail.com mil=--- 선택 ---/--- 선택 ---/// alerts=0 addrSearch=false"
+got=$(NOINJECT=1 node test/headless/cdp.mjs "$ROOT" "http://127.0.0.1:8765/test/kyonggi-basic.html" "$PORT" test/headless/kyonggi-basic.js 2>&1 | tail -1)
+if [ "$got" = "$want" ]; then ok "kyonggi-basic $got"; else bad "kyonggi-basic 기대 $want / 실제 $got"; fi
+# 복무형태(현역병)가 있으면 역종=현역 → 열린 군별·계급·복무기간을 두 번째 채우기에서 채움
+want="fields=nameEn/gender/birth/zip/address1/address2/tel/phone/email/militaryClass values=HONG GILDONG/남/990307/04524/04524/서울특별시 중구 을지로 79/101동 1001호/02-123-4567/010-1234-5678/testuser@gmail.com mil=현역/육군/병장/2019.05.01/2020.11.30 alerts=0 addrSearch=false"
+got=$(NOINJECT=1 node test/headless/cdp.mjs "$ROOT" "http://127.0.0.1:8765/test/kyonggi-basic.html?type=1" "$PORT" test/headless/kyonggi-basic.js 2>&1 | tail -1)
+if [ "$got" = "$want" ]; then ok "kyonggi-basic-military $got"; else bad "kyonggi-basic-military 기대 $want / 실제 $got"; fi
+# 군별 표기가 달라도(대한민국 육군·육군(현역)·Army) 보기 '육군'을 고르고, 보기에 없으면(해병대) 비워 둠
+want="육군→육군 | 대한민국 육군→육군 | 육군(현역)→육군 | Army→육군 | 해병대→--- 선택 --- | 공익→보충역/육군"
+got=$(NOINJECT=1 node test/headless/cdp.mjs "$ROOT" "http://127.0.0.1:8765/test/kyonggi-basic.html" "$PORT" test/headless/kyonggi-branch.js 2>&1 | tail -1)
+if [ "$got" = "$want" ]; then ok "kyonggi-branch $got"; else bad "kyonggi-branch 기대 $want / 실제 $got"; fi
+say "== 1c-9. 선문대(eGov) 지원서: 줄 번호 붙은 칸 이름(admsYm1…), 학교명+학과, 평점/만점, 예:202105 형식, 주소 대체 입력, 보훈·병역, 만 나이 =="
+want="age=ok basic=HONG GILDONG/남/010-1234-5678/02-123-4567/04524/서울특별시 중구 을지로 79/101동 1001호/bohun:N/군필/ edu1=고졸,201503,201802,테스트고등학교, edu2=학사,201803,202502,테스트대학교 경영학과,3.85/4.5 edu3=,,,, minor= result=17/3"
+got=$(NOINJECT=1 node test/headless/cdp.mjs "$ROOT" "http://127.0.0.1:8765/test/sunmoon.html" "$PORT" test/headless/sunmoon.js 2>&1 | tail -1)
+if [ "$got" = "$want" ]; then ok "sunmoon $got"; else bad "sunmoon 기대 $want / 실제 $got"; fi
+# 선문대 회원가입: '주민등록 상 생년월일'은 생년월일(1900-01-01 형식), 나라 목록 '국가' = 국적, 주민등록번호 뒷자리는 계속 제외
+want="values=testuser@gmail.com/홍길동/HONG GILDONG/M/1999-03-07/010-1234-5678/대한민국 juminBack=[] result=7/0"
+got=$(NOINJECT=1 node test/headless/cdp.mjs "$ROOT" "http://127.0.0.1:8765/test/sunmoon-join.html" "$PORT" test/headless/sunmoon-join.js 2>&1 | tail -1)
+if [ "$got" = "$want" ]; then ok "sunmoon-join $got"; else bad "sunmoon-join 기대 $want / 실제 $got"; fi
+say "== 1c-10. 목록 보기로 먼저 판단(이름표가 엉뚱해도), 최종학력 라디오·학교 이름 목록, 칸 목록 복사의 칸 구조에 값이 새지 않음 =="
+want="final=finalEdu:3 uni=lastUniversity:Test University kinds=militaryBranch/education.level/education.status/military/-/- values=육군/고졸/군필 leak=false shape=true"
+got=$(NOINJECT=1 node test/headless/cdp.mjs "$ROOT" "http://127.0.0.1:8765/test/content-rules.html" "$PORT" test/headless/content-rules.js 2>&1 | tail -1)
+if [ "$got" = "$want" ]; then ok "content-rules $got"; else bad "content-rules 기대 $want / 실제 $got"; fi
+say "== 1c-11. 진단 도구 NEXT=1: 저장 요청을 막고 '다음'만 누름(제출 안 함), 빈 칸 안내 모으기 =="
+NX=/private/tmp/claude-501/nexttest$$; mkdir -p "$NX"
+for q in "" "?ref=1"; do
+  echo "http://127.0.0.1:8765/test/next-step.html$q" > "$NX/list.txt"
+  NEXT=1 PORT=9361 timeout 300 node test/headless/diagnose.mjs "$ROOT" "$NX/list.txt" "$NX/out" 1 >/dev/null 2>&1
+  line=$(grep "next-step.html" "$NX/out/diagnose.md" | grep "누름" | head -1)
+  if [ -z "$q" ]; then want="'다음' 누름 · 막은 요청 0 · 페이지 이동 없음 · 경고창 추천인을 입력하세요 · 화면 안내 추천인을 입력해 주세요. · 빈 필수 칸 referrerX"; else want="'다음' 누름 · 막은 요청 1 · 페이지 이동 없음 · 경고창 없음 · 화면 안내 없음 · 빈 필수 칸 없음"; fi
+  case "$line" in *"$want"*) ok "next-step$q ${line#*: }";; *) bad "next-step$q 기대 $want / 실제 $line";; esac
+done
+rm -rf "$NX"
+
 say "== 1d. 우편번호 찾기 창 (코스트코 recruiter 예전 화면) =="
 want="z=04524 a=서울특별시 중구 을지로 79 d=101동 1001호 open=false reason="
 got=$(NOINJECT=1 node test/headless/cdp.mjs "$ROOT" "http://127.0.0.1:8765/test/costco-address.html" "$PORT" test/headless/costco-address.js 2>&1 | tail -1)
@@ -124,7 +197,7 @@ want="s=2019.05 e=2020.11 hs=2015.03 he=2018.02"
 got=$(NOINJECT=1 node test/headless/cdp.mjs "$ROOT" "http://127.0.0.1:8765/test/ym-date.html" "$PORT" test/headless/ym-date.js 2>&1 | tail -1)
 if [ "$got" = "$want" ]; then ok "ym-date $got"; else bad "ym-date 기대 $want / 실제 $got"; fi
 
-say "== 1f. 해외 지원서 (Greenhouse 학력 구역, Recruitee 이름, 거주 국가) =="
+say "== 1f. 해외·Greeting 지원서 (학력, 이름, 거주 국가, 이메일 자동완성) =="
 want="sy=2018 ey=2025 rs=degree=학사,endMonth=February,majorEn=Business Administration,schoolEn=Test University,startMonth=March"
 got=$(NOINJECT=1 node test/headless/cdp.mjs "$ROOT" "http://127.0.0.1:8765/test/gh-education.html" "$PORT" test/headless/gh-education.js 2>&1 | tail -1)
 if [ "$got" = "$want" ]; then ok "gh-education $got"; else bad "gh-education 기대 $want / 실제 $got"; fi
@@ -132,7 +205,7 @@ want="3/0 name=HONG GILDONG email=testuser@gmail.com phone=010-1234-5678"
 got=$(NOINJECT=1 node test/headless/cdp.mjs "$ROOT" "http://127.0.0.1:8765/test/recruitee.html" "$PORT" test/headless/recruitee.js 2>&1 | tail -1)
 if [ "$got" = "$want" ]; then ok "recruitee $got"; else bad "recruitee 기대 $want / 실제 $got"; fi
 
-want="a=South Korea l=Korea, Republic of t=대한민국 c=Seoul q=none miss= e5= e6= rs= mail=testuser@gmail.com | foreign a= l= t= miss="
+want="a=South Korea l=Korea, Republic of t=대한민국 c=Seoul q=none miss= e5= e6= rs= mail=testuser@gmail.com emailCombo=testuser@gmail.com | foreign a= l= t= miss="
 got=$(NOINJECT=1 node test/headless/cdp.mjs "$ROOT" "http://127.0.0.1:8765/test/residence.html" "$PORT" test/headless/residence.js 2>&1 | tail -1)
 if [ "$got" = "$want" ]; then ok "residence $got"; else bad "residence 기대 $want / 실제 $got"; fi
 # 그리팅 '주소 찾기' 상자(대상웰라이프 구조, 현주소·주민등록지·같은 우편번호 가게 줄) + 우편번호·퇴직사유·어학 등록번호·컴퓨터 프로그램명·봉사 주관기관 칸
@@ -179,6 +252,12 @@ AL=$(NOINJECT=1 node test/headless/cdp.mjs "$ROOT" "http://127.0.0.1:8765/test/a
 case "$AL" in
   *'"result":"1/0"'*'"value":"Seoul, South Korea"'*) ok "목록에서 'Seoul, South Korea' 선택" ;;
   *) bad "ashby-location: $AL" ;;
+esac
+AE=$(NOINJECT=1 node test/headless/cdp.mjs "$ROOT" "http://127.0.0.1:8765/test/ashby-education.html" "$PORT" test/headless/ashby-education.js 2>&1 | tail -1)
+case "$AE" in
+  *'"result":"8/0"'*'"hs-start-month":"March"'*'"hs-start-year":"2015"'*'"hs-end-month":"February"'*'"hs-end-year":"2018"'*'"uni-start-month":"March"'*'"uni-start-year":"2018"'*'"uni-end-month":"February"'*'"uni-end-year":"2025"'*)
+    ok "Ashby 학력 월·연도 선택 2개 학력 항목" ;;
+  *) bad "ashby-education: $AE" ;;
 esac
 
 say "== 4. 양식 채우기 (기본 3종 + 변형 구조) =="

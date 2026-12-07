@@ -15,7 +15,7 @@
       // 거주 국가(해외 지원서 'currently based' 질문): 저장하지 않고 채울 때 주소가 한국 주소면 '대한민국'으로 계산(fill.js derive)
       { key: 'residenceCountry', label: '거주 국가', hidden: true, derived: true, kw: ['거주국가', '거주국', '거주지국가', 'countryofresidence', 'residencecountry', 'currentlybased', 'currentlylocated', 'whatisyourlocation', 'countryyouliveinnow', 'countrywhereyoulive'] },
       { key: 'phone', label: '휴대폰', type: 'phone', placeholder: '010-1234-5678', kw: ['휴대폰', '휴대전화', '핸드폰', '이동전화', '연락처', 'mobile', 'cellphone'], ex: ['비상', '긴급', '보호자', '자택', '집', '인증', '회사', '추천', '유선'] },
-      { key: 'tel', label: '자택전화', type: 'phone', kw: ['자택전화', '집전화', '전화번호(자택)', '유선전화', '일반전화'] },
+      { key: 'tel', label: '자택전화', type: 'phone', kw: ['자택전화', '집전화', '전화번호(자택)', '유선전화', '일반전화', 'telephonenumber'] },
       { key: 'emergencyPhone', label: '비상연락처', type: 'phone', kw: ['비상연락', '긴급연락'] },
       { key: 'email', label: '이메일', type: 'email', kw: ['이메일', 'e-mail', 'email', '전자우편', '메일'], ex: ['확인', '재입력', '수신'] },
       // 주소 이름은 사이트마다 다름: 현주소·실거주지·현거주지·현재 주소 / 주민등록지·주민등록상 주소·등본상 주소·영구주소. 주민등록 쪽 칸은 현주소로 채우지 않음(주민등록 칸은 fill.js가 '주소 찾기'로만 넣음)
@@ -33,8 +33,8 @@
     { group: '병역', fields: [
       { key: 'military', label: '병역구분', type: 'select', choices: ['', '군필', '미필', '면제', '비대상', '복무중'], kw: ['병역구분', '병역사항', '병역여부', '병역', '군필여부'] },
       { key: 'militaryType', label: '복무형태', type: 'select', choices: ['', '현역병', '상근예비역', '사회복무요원', '전문연구요원', '산업기능요원', '장교', '부사관'], kw: ['복무형태', '복무구분', '역종', '병역구분'] },
-      { key: 'militaryBranch', label: '군별', kw: ['군별', '복무군', '군구분', '군종'] },
-      { key: 'militaryRank', label: '최종계급', kw: ['계급', '최종계급'] },
+      { key: 'militaryBranch', label: '군별', kw: ['군별', '복무군', '군구분', '군종', '병역(군별)'] },
+      { key: 'militaryRank', label: '최종계급', kw: ['계급', '최종계급', '병역(계급)'] },
       { key: 'militaryStart', label: '입대일', type: 'date', kw: ['입대일', '입영일', '복무시작', '복무기간시작'] },
       { key: 'militaryEnd', label: '전역일', type: 'date', kw: ['전역일', '제대일', '소집해제일', '복무종료', '복무기간종료'] },
       { key: 'militarySpecialty', label: '병과(특기)', kw: ['병과', '군사특기', '병과(특기)'] },
