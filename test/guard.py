@@ -15,12 +15,21 @@ def bad(msg): fails.append(msg)
 def read(p): return open(p, encoding='utf-8', errors='replace').read()
 
 # ── 1. 외부로 보내는 코드 금지 ──
-EXT_JS = sorted(f for f in os.listdir('.') if f.endswith('.js'))
+# 맨 위 폴더와 엔진 폴더(하위 폴더 포함). 새 코드 폴더를 만들면 CODE_DIRS에 넣어야 검사됨
+CODE_DIRS = ['engine']
+ENGINE_JS = sorted(os.path.join(d, n) for c in CODE_DIRS for d, _, ns in os.walk(c) for n in ns if n.endswith('.js'))
+EXT_JS = sorted(f for f in os.listdir('.') if f.endswith('.js')) + ENGINE_JS
+# 검사하지 않는 폴더에 확장 코드가 생기면 실패(폴더를 옮겨 검사를 비켜 가는 일을 막음)
+for d in sorted(x for x in os.listdir('.') if os.path.isdir(x) and not x.startswith('.')):
+    if d not in CODE_DIRS + ['test', 'lib', 'native', 'dist', 'docs', 'tools', 'guide', 'demo', '기록', '발표자료'] and any(n.endswith('.js') for _, _, ns in os.walk(d) for n in ns):
+        bad(f'{d}/: 원칙 검사가 보지 않는 폴더에 코드가 있음(test/guard.py의 CODE_DIRS에 넣기)')
 EXT_HTML = sorted(f for f in os.listdir('.') if f.endswith('.html'))
-NET = re.compile(r'\bfetch\s*\(|XMLHttpRequest|new\s+WebSocket|sendBeacon|new\s+EventSource|chrome\.(identity|cookies|history)\b|navigator\.sendBeacon')
+NET = re.compile(r'\bfetch\s*\(|\bfetch\s*\.\s*(call|apply|bind)\b|=\s*(window\.|globalThis\.|self\.)?fetch\s*[;,)]|\[\s*[\'"]fet|XMLHttpRequest|new\s+WebSocket|sendBeacon|new\s+EventSource|RTCPeerConnection|WebTransport|chrome\.(identity|cookies|history)\b|navigator\.sendBeacon|\beval\s*\(|new\s+Function\s*\(')
+# 줄 끝 주석만 지움: '//' 앞이 ':'(https://)나 따옴표·글자면 주석이 아님. 예전에는 '//'에서 무조건 잘라 주소 뒤 코드를 못 봤음
+strip_comment = lambda line: re.sub(r'(^|[\s;{}(),])//.*$', r'\1', line)
 for f in EXT_JS + EXT_HTML:
     for i, line in enumerate(read(f).split('\n'), 1):
-        code = line.split('//')[0] if f.endswith('.js') else line
+        code = strip_comment(line) if f.endswith('.js') else line
         if NET.search(code):
             bad(f'{f}:{i} 외부로 보낼 수 있는 코드: {line.strip()[:100]}')
         for m in re.finditer(r'importScripts\s*\(([^)]*)\)', code):
@@ -39,7 +48,8 @@ for f in EXT_JS:
 
 # ── 2. 권한·보안 설정을 넓히지 않음 ──
 m = json.load(open('manifest.json', encoding='utf-8'))
-KEYS = {'manifest_version', 'name', 'version', 'description', 'permissions', 'action', 'options_page', 'content_security_policy', 'background'}
+# commands: 단축키. 권한을 늘리지 않음(누를 때 그 탭에만 activeTab, 아이콘을 누른 것과 같음)
+KEYS = {'manifest_version', 'name', 'version', 'description', 'permissions', 'action', 'options_page', 'content_security_policy', 'background', 'commands'}
 for k in set(m) - KEYS:
     bad(f'manifest.json: 새 설정 "{k}" (host_permissions·content_scripts·externally_connectable 등은 원칙 검토 필요)')
 PERMS = {'activeTab', 'scripting', 'storage', 'clipboardWrite', 'debugger', 'nativeMessaging'}
@@ -59,14 +69,27 @@ if re.search(r"storage\.local\.set\(\{[^}]*\b(pass|password|vaultKey)\b", v): ba
 if "chrome.storage.session.set({ vaultKey" not in v: bad('vault.js: 열쇠를 메모리(chrome.storage.session)에 두는 방식이 바뀜')
 
 # ── 4. 제출하지 않음 ──
-for f in ['fill.js', 'popup.js', 'background.js']:
+for f in EXT_JS:
     for i, line in enumerate(read(f).split('\n'), 1):
         code = line.split('//')[0]
         if re.search(r'\.submit\s*\(|requestSubmit\s*\(|new\s+(Submit)?Event\(\s*[\'"]submit', code):
             bad(f'{f}:{i} 양식을 제출하는 코드: {line.strip()[:100]}')
-f = read('fill.js')
-for word in ['주민등록', '인증번호', '비밀번호']:
-    if not re.search(r'HARD_SKIP\s*=\s*\[[^\]]*' + word, f): bad(f'fill.js: HARD_SKIP에서 "{word}"가 빠짐(민감 칸 보호)')
+f = '\n'.join(read(x) for x in ENGINE_JS)
+# 페이지에 쓰고 누르는 일은 engine/io.js 한 곳에서만(제출 버튼·비밀번호 칸 거부를 비켜 갈 수 없게)
+GATE = re.compile(r'\.click\s*\(|dispatchEvent|requestSubmit|execCommand|setRangeText|\.(value|checked|files|selectedIndex|innerText|innerHTML)\s*[+]?=(?!=)|\[\s*[\'"](click|submit|dispatchEvent|value|checked)[\'"]\s*\]')
+for p in ENGINE_JS:
+    if p == os.path.join('engine', 'io.js'): continue
+    for i, line in enumerate(read(p).split('\n'), 1):
+        if GATE.search(strip_comment(line)): bad(f'{p}:{i} engine/io.js를 거치지 않고 쓰거나 누름: {line.strip()[:100]}')
+io = read('engine/io.js')
+for need in ['제출', '접수', '결제', 'isSensitiveEl', 'CONFIRM_DANGER', "'password'"]:
+    if need not in io: bad(f'engine/io.js: 거부 조건 "{need}"가 빠짐')
+# 내 정보에 값이 없는 칸(문자 인증번호·사이트 비밀번호)은 다른 값이 들어가지 않게 빼 둠
+for word in ['인증번호', '비밀번호']:
+    if not re.search(r'HARD_SKIP\s*=\s*\[[^\]]*' + word, f): bad(f'engine/read.js: HARD_SKIP에서 "{word}"가 빠짐(값이 없는 칸에 다른 값이 들어갈 수 있음)')
+# 원칙: 내 정보에 있는 값은 민감해도 채움. 주민등록번호를 제외 목록에 다시 넣거나 내 정보 항목에서 빼면 실패
+if re.search(r'(HARD_SKIP|const SKIP)\s*=\s*\[[^\]]*주민', f): bad('engine/: 주민등록번호를 제외 목록에 넣음(원칙: 내 정보에 있는 민감 정보도 채움)')
+if not re.search(r"key:\s*'rrn'", read('schema.js')): bad('schema.js: 주민등록번호(rrn) 항목이 없음(원칙: 내 정보에 있는 민감 정보도 채움)')
 
 # ── 5. 함께 들어 있는 외부 프로그램이 바뀌지 않음 ──
 LIB = {

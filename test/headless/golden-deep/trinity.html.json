@@ -1,0 +1,321 @@
+{
+ "first": {
+  "filled": 10,
+  "check": 1,
+  "missing": [
+   "특기",
+   "국적"
+  ],
+  "nochoice": [],
+  "addrSearch": false,
+  "done": true,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 3,
+  "check": 1,
+  "missing": [
+   "특기",
+   "국적"
+  ],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:button: ¦ 비대상 ¦  ¦ ",
+  "1:button: ¦ 군필 ¦ ok ¦ ",
+  "2:button: ¦ 미필 ¦  ¦ ",
+  "3:button: ¦ 면제 ¦  ¦ ",
+  "4:button: ¦ 복무중 ¦  ¦ ",
+  "6:button: ¦ 비대상 ¦ ok ¦ ",
+  "7:button: ¦ 대상 ¦  ¦ ",
+  "8:button: ¦ 비대상 ¦ ok ¦ ",
+  "9:button: ¦ 대상 ¦  ¦ ",
+  "10:button:nat ¦ 국적을 선택해주세요. ¦  ¦ [\"dropdown\",\"국적을선택해주세요.\",\"국적\"]",
+  "11:button:br ¦ 육군 ¦ ok ¦ [\"dropdown\",\"군별을선택해주세요.\",\"군별\"]",
+  "12:input:etcGroupResumeItemAnswers.specialAbility ¦  ¦ check ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"etcGroupResumeItemAnswers.specialAbility\\\",\\\"\\\",\\\"특기|특기를입력해주세요.\\\",\\\"\\\"]\",0]",
+  "13:button:rk ¦ 병장 ¦ ok ¦ [\"dropdown\",\"계급을선택해주세요.\",\"병역\"]",
+  "14:input:ms ¦ 2019.05.01 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"\\\",\\\"ms\\\",\\\"-복무기간을입력해주세요.|입대일\\\",\\\"\\\"]\",0]",
+  "15:input:me ¦ 2020.11.30 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"\\\",\\\"me\\\",\\\"-복무기간을입력해주세요.\\\",\\\"\\\"]\",0]",
+  "16:button: ¦ 18 개월 ¦  ¦ ",
+  "17:button: ¦ 21 개월 ¦  ¦ ",
+  "18:button: ¦ 24 개월 ¦  ¦ ",
+  "19:button:openAddr ¦ 주소입력 ¦  ¦ ",
+  "20:input:z ¦ 04524 ¦  ¦ ",
+  "21:input:a ¦ 서울특별시 중구 을지로 79 ¦ ok ¦ ",
+  "22:input:d ¦ 101동 1001호 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"\\\",\\\"d\\\",\\\"현주소|상세주소를입력해주세요.\\\",\\\"\\\"]\",0]",
+  "23:button:openReg ¦ 주소입력 ¦  ¦ ",
+  "24:input:rz ¦ 04524 ¦  ¦ ",
+  "25:input:ra ¦ 서울특별시 중구 을지로 79 ¦ ok ¦ ",
+  "26:input:q ¦ 서울특별시 중구 을지로 79 ¦  ¦ ",
+  "27:button:go ¦ 검색 ¦  ¦ ",
+  "28:input:md ¦ 101동 1001호 ¦  ¦ ",
+  "29:button:cancel ¦ 취소 ¦  ¦ ",
+  "30:button:ok ¦ 확인 ¦  ¦ "
+ ],
+ "값2": [
+  "0:button: ¦ 비대상 ¦  ¦ ",
+  "1:button: ¦ 군필 ¦ ok ¦ ",
+  "2:button: ¦ 미필 ¦  ¦ ",
+  "3:button: ¦ 면제 ¦  ¦ ",
+  "4:button: ¦ 복무중 ¦  ¦ ",
+  "6:button: ¦ 비대상 ¦ ok ¦ ",
+  "7:button: ¦ 대상 ¦  ¦ ",
+  "8:button: ¦ 비대상 ¦ ok ¦ ",
+  "9:button: ¦ 대상 ¦  ¦ ",
+  "10:button:nat ¦ 국적을 선택해주세요. ¦  ¦ [\"dropdown\",\"국적을선택해주세요.\",\"국적\"]",
+  "11:button:br ¦ 육군 ¦ ok ¦ [\"dropdown\",\"군별을선택해주세요.\",\"군별\"]",
+  "12:input:etcGroupResumeItemAnswers.specialAbility ¦  ¦ check ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"etcGroupResumeItemAnswers.specialAbility\\\",\\\"\\\",\\\"특기|특기를입력해주세요.\\\",\\\"\\\"]\",0]",
+  "13:button:rk ¦ 병장 ¦ ok ¦ [\"dropdown\",\"계급을선택해주세요.\",\"병역\"]",
+  "14:input:ms ¦ 2019.05.01 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"\\\",\\\"ms\\\",\\\"-복무기간을입력해주세요.|입대일\\\",\\\"\\\"]\",0]",
+  "15:input:me ¦ 2020.11.30 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"\\\",\\\"me\\\",\\\"-복무기간을입력해주세요.\\\",\\\"\\\"]\",0]",
+  "16:button: ¦ 18 개월 ¦  ¦ ",
+  "17:button: ¦ 21 개월 ¦  ¦ ",
+  "18:button: ¦ 24 개월 ¦  ¦ ",
+  "19:button:openAddr ¦ 주소입력 ¦  ¦ ",
+  "20:input:z ¦ 04524 ¦  ¦ ",
+  "21:input:a ¦ 서울특별시 중구 을지로 79 ¦ ok ¦ ",
+  "22:input:d ¦ 101동 1001호 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"\\\",\\\"d\\\",\\\"현주소|상세주소를입력해주세요.\\\",\\\"\\\"]\",0]",
+  "23:button:openReg ¦ 주소입력 ¦  ¦ ",
+  "24:input:rz ¦ 04524 ¦  ¦ ",
+  "25:input:ra ¦ 서울특별시 중구 을지로 79 ¦ ok ¦ ",
+  "26:input:q ¦ 서울특별시 중구 을지로 79 ¦  ¦ ",
+  "27:button:go ¦ 검색 ¦  ¦ ",
+  "28:input:md ¦ 101동 1001호 ¦  ¦ ",
+  "29:button:cancel ¦ 취소 ¦  ¦ ",
+  "30:button:ok ¦ 확인 ¦  ¦ "
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "etcGroupResumeItemAnswers.specialAbility",
+   "인식": "talent",
+   "근거": "name-hints",
+   "결과": "확인 필요",
+   "칸설명": "특기 | 특기를 입력해주세요."
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "ms",
+   "인식": "militaryStart",
+   "근거": "placeholder-date",
+   "결과": "채움",
+   "칸설명": "- 복무기간을 입력해주세요. | 입대일"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "me",
+   "인식": "militaryPeriod",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "- 복무기간을 입력해주세요."
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "d",
+   "인식": "address2",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "현주소 | 상세 주소를 입력해주세요."
+  },
+  {
+   "모양": "buttons",
+   "종류": "buttons:비대상/대상",
+   "name": "",
+   "인식": "버튼묶음",
+   "근거": "",
+   "결과": "채움",
+   "칸설명": "장애여부"
+  },
+  {
+   "모양": "buttons",
+   "종류": "buttons:비대상/군필/미필/면제/복무중",
+   "name": "",
+   "인식": "버튼묶음",
+   "근거": "",
+   "결과": "채움",
+   "칸설명": "병역"
+  },
+  {
+   "모양": "buttons",
+   "종류": "buttons:비대상/대상",
+   "name": "",
+   "인식": "버튼묶음",
+   "근거": "",
+   "결과": "채움",
+   "칸설명": "보훈여부"
+  },
+  {
+   "모양": "buttons",
+   "종류": "buttons:18 개월/21 개월/24 개월",
+   "name": "",
+   "인식": "버튼묶음",
+   "근거": "",
+   "결과": "건드리지 않음",
+   "칸설명": "병역"
+  },
+  {
+   "모양": "dropdown",
+   "종류": "dropdown",
+   "name": "",
+   "인식": "nationality",
+   "근거": "",
+   "결과": "건드리지 않음",
+   "칸설명": "국적을 선택해주세요. | 국적"
+  },
+  {
+   "모양": "search-button",
+   "종류": "btn:search",
+   "name": "openAddr",
+   "인식": "검색버튼",
+   "근거": "",
+   "결과": "대상 아님",
+   "칸설명": "현주소"
+  },
+  {
+   "모양": "search-button",
+   "종류": "btn:search",
+   "name": "openReg",
+   "인식": "검색버튼",
+   "근거": "",
+   "결과": "대상 아님",
+   "칸설명": "주민등록지"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "etcGroupResumeItemAnswers.specialAbility",
+   "인식": "talent",
+   "근거": "name-hints",
+   "결과": "확인 필요",
+   "칸설명": "특기 | 특기를 입력해주세요."
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "ms",
+   "인식": "militaryStart",
+   "근거": "placeholder-date",
+   "결과": "채움",
+   "칸설명": "- 복무기간을 입력해주세요. | 입대일"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "me",
+   "인식": "militaryPeriod",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "- 복무기간을 입력해주세요."
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "d",
+   "인식": "address2",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "현주소 | 상세 주소를 입력해주세요."
+  },
+  {
+   "모양": "buttons",
+   "종류": "buttons:비대상/대상",
+   "name": "",
+   "인식": "버튼묶음",
+   "근거": "",
+   "결과": "채움",
+   "칸설명": "장애여부"
+  },
+  {
+   "모양": "buttons",
+   "종류": "buttons:비대상/군필/미필/면제/복무중",
+   "name": "",
+   "인식": "버튼묶음",
+   "근거": "",
+   "결과": "채움",
+   "칸설명": "병역"
+  },
+  {
+   "모양": "buttons",
+   "종류": "buttons:비대상/대상",
+   "name": "",
+   "인식": "버튼묶음",
+   "근거": "",
+   "결과": "채움",
+   "칸설명": "보훈여부"
+  },
+  {
+   "모양": "buttons",
+   "종류": "buttons:18 개월/21 개월/24 개월",
+   "name": "",
+   "인식": "버튼묶음",
+   "근거": "",
+   "결과": "건드리지 않음",
+   "칸설명": "병역"
+  },
+  {
+   "모양": "dropdown",
+   "종류": "dropdown",
+   "name": "",
+   "인식": "nationality",
+   "근거": "",
+   "결과": "건드리지 않음",
+   "칸설명": "국적을 선택해주세요. | 국적"
+  },
+  {
+   "모양": "search-button",
+   "종류": "btn:search",
+   "name": "openAddr",
+   "인식": "검색버튼",
+   "근거": "",
+   "결과": "대상 아님",
+   "칸설명": "현주소"
+  },
+  {
+   "모양": "search-button",
+   "종류": "btn:search",
+   "name": "openReg",
+   "인식": "검색버튼",
+   "근거": "",
+   "결과": "대상 아님",
+   "칸설명": "주민등록지"
+  }
+ ]
+}

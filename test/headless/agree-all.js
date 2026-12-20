@@ -1,0 +1,1 @@
+(async () => { const r = await window.__pubAgreeAll(); const on = [...document.querySelectorAll("input:checked")].map(i => i.id || i.value).join(","); return `on=${on} clicks=${window.clicks.join(',')} checked=${r.checked} already=${r.already} disabled=${r.disabled} optional=${r.optional} only=${!!r.onlyAll}`; })()

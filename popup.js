@@ -1,9 +1,7 @@
 const out = document.getElementById('out');
 
-async function inject(tabId) {
-  // 모든 프레임에 엔진 주입 (다른 주소의 프레임은 크롬이 막을 수 있음)
-  await chrome.scripting.executeScript({ target: { tabId, allFrames: true }, files: ['schema.js', 'alias.js', 'qnet.js', 'fill.js'] });
-}
+// 엔진 주입·채우기 흐름은 fillflow.js(팝업과 단축키가 함께 씀)
+const inject = tabId => PubFillFlow.inject(tabId);
 async function activeTab() { const [t] = await chrome.tabs.query({ active: true, currentWindow: true }); return t; }
 
 const passEl = document.getElementById('pass');
@@ -44,70 +42,15 @@ document.getElementById('fill').onclick = async () => {
     out.textContent = '채우는 중...';
     const profile = await PubVault.load();
     if (!profile || !Object.keys(profile).length) { out.textContent = '먼저 "내 정보 설정"에서 정보를 저장해 주세요.'; return; }
-    // 페이지에 보낼 정보: 예전 버전이 남긴 지원 기록(applications)은 채우기에 필요 없어 뺌
-    const pageProfile = { ...profile }; delete pageProfile.applications;
     const { fieldMappings = {} } = await chrome.storage.local.get('fieldMappings');
     const tab = await activeTab();
-    await inject(tab.id);
-    const overwrite = document.getElementById('overwrite').checked;
-    let res = await chrome.scripting.executeScript({
-      target: { tabId: tab.id, allFrames: true },
-      func: (p, o) => (window.__pubFill ? window.__pubFill(p, o) : null),
-      args: [pageProfile, { overwrite, fieldMappings }],
+    const r = await PubFillFlow.run({
+      tab, profile, fieldMappings, overwrite: document.getElementById('overwrite').checked,
+      call: msg => chrome.runtime.sendMessage(msg),
+      status: t => { out.textContent = t; },
+      copyText: t => navigator.clipboard.writeText(t),
     });
-    if (res.some(r => r.result && r.result.addressSearchOpenRequested)) {
-      await new Promise(r => setTimeout(r, 300));
-      await inject(tab.id);
-      const addressOnlyProfile = { address1: profile.address1, zip: profile.zip, address2: profile.address2 };
-      const addressResults = await chrome.scripting.executeScript({
-        target: { tabId: tab.id, allFrames: true },
-        func: p => (window.__pubFill ? window.__pubFill(p, { addressOnly: true }) : null),
-        args: [addressOnlyProfile],
-      });
-      res = [...res, ...addressResults];
-      if (!res.some(r => r.result && r.result.addressSearchDone)) {
-        const pending = res.find(r => r.result && r.result.addressSearchOpenRequested);
-        if (pending) {
-          pending.result.addrSearch = true;
-          pending.result.check = (pending.result.check || 0) + 1;
-          pending.result.addressSearchReason = '우편번호 탭을 눌렀지만 검색칸이 열리지 않았습니다.';
-        }
-      }
-    }
-    let filled = 0, check = 0; const missing = new Set(), nochoice = new Set();
-    let addrSearch = false, addressSearchDone = false, schoolSearch = false, addressSearchReason = '';
-    for (const r of res) if (r.result) { filled += r.result.filled; if (r.result.addrSearch) addrSearch = true; if (r.result.addressSearchDone) addressSearchDone = true; if (r.result.addressSearchReason) addressSearchReason = r.result.addressSearchReason; if (r.result.schoolSearch) schoolSearch = true; (r.result.missing || []).forEach(m => missing.add(m)); (r.result.nochoice || []).forEach(m => nochoice.add(m)); }
-    // 선택 버튼을 고르면 새 칸이 나타나는 사이트를 위해 잠시 뒤 빈 칸만 한 번 더 채움
-    let lastRes = res;
-    if (filled) {
-      await new Promise(r => setTimeout(r, 700));
-      const res2 = await chrome.scripting.executeScript({ target: { tabId: tab.id, allFrames: true }, func: (p, m, addressDone) => (window.__pubFill ? window.__pubFill(p, { overwrite: false, keepMarks: true, fieldMappings: m, skipKliAddress: true, kliAddressHandled: true, fillKliAddressDetail: addressDone }) : null), args: [pageProfile, fieldMappings, addressSearchDone] });
-      for (const r of res2) if (r.result) { filled += r.result.filled; check += r.result.check; }
-      lastRes = res2;
-    } else for (const r of res) if (r.result) check += r.result.check;
-    // React 선택 목록(Greenhouse 등): 마지막 채우기에서 표시한 칸을 백그라운드가 크롬 디버거로 고름 (최상위 화면만)
-    const rsTargets = ((lastRes.find(r => r.frameId === 0) || {}).result || {}).rsTargets || [];
-    let rsMsg = '';
-    if (rsTargets.length) {
-      out.textContent = '선택 목록 고르는 중... (크롬 위 "디버깅 중" 안내는 끝나면 사라집니다)';
-      const rr = await chrome.runtime.sendMessage({ type: 'reactSelect', tabId: tab.id, targets: rsTargets });
-      if (rr && rr.ok) { filled += rr.done; check += rr.failed.length; if (rr.failed.length) rsMsg = `\n\n목록에서 못 고른 값(노란 테두리):\n${rr.failed.join(', ')}`; }
-      else { check += rsTargets.length; rsMsg = `\n\n선택 목록 ${rsTargets.length}칸은 직접 골라 주세요.` + (rr && rr.error ? ` (${rr.error})` : ''); }
-    }
-    let msg = `채운 칸: ${filled}개\n직접 확인할 빈 칸: ${check}개`;
-    msg += rsMsg;
-    // 증명사진 첨부(1·2차 채우기 합): 사이트에서 미리보기·자르기 창이 뜨면 직접 확인
-    const photos = [...res, ...(lastRes !== res ? lastRes : [])].reduce((n, r) => n + ((r.result && r.result.photo) || 0), 0);
-    if (photos) msg += `\n\n증명사진 ${photos}곳 첨부(사진이 맞게 올라갔는지 확인해 주세요)`;
-    if (missing.size) msg += `\n\n내 정보에 비어 있어 건너뛴 항목:\n${[...missing].join(', ')}`;
-    if (nochoice.size) msg += `\n\n선택지를 못 찾은 항목:\n${[...nochoice].join(', ')}`;
-    if (schoolSearch) msg += `\n\n학교명은 검색 칸에 넣고 검색까지 했습니다. 검색 결과에서 학교를 클릭해 주세요.`;
-    // 주소는 사이트의 검색 창에서 골라야 하는 경우: 내 주소를 클립보드에 복사
-    if (addrSearch && !addressSearchDone && profile.address1) {
-      if (addressSearchReason) msg += `\n\n자동 검색 상태: ${addressSearchReason}`;
-      try { await navigator.clipboard.writeText(profile.address1); msg += `\n\n주소 검색이 자동으로 끝나지 않았습니다. 우편번호/주소 검색 창을 열고 검색 칸에 ⌘+V 한 뒤, 맞는 결과를 직접 골라 주세요. 주소는 클립보드에 복사해 두었습니다.`; }
-      catch { msg += `\n\n주소는 사이트의 '우편번호 검색'에서 직접 골라 주세요.`; }
-    }
+    const msg = r.msg;
     out.textContent = msg;
   } catch (e) {
     out.textContent = '이 페이지에서는 실행할 수 없습니다.\n(' + e.message + ')';
@@ -141,7 +84,7 @@ document.getElementById('scan').onclick = async () => {
     const rows = res.flatMap(r => r.result || []);
     // 못 알아본·제외·노란 칸은 값을 뺀 칸 구조를 함께 붙임(제보 한 번으로 재현할 수 있게)
     const shapes = rows.filter(r => r.구조).map(r => `[${r.인식}] ${r.name || ''} ${r.칸설명 || ''}\n  ${r.구조}`);
-    const text = `페이지: ${new URL(tab.url).host} · 확장 ${chrome.runtime.getManifest().version}\n` + rows.map(r => [r.인식, r.구역 || '', r.종류, r.name, r.칸설명].join('\t')).join('\n')
+    const text = `페이지: ${new URL(tab.url).host} · 확장 ${chrome.runtime.getManifest().version}\n` + rows.map(r => [r.인식, r.구역 || '', r.종류, r.name, r.칸설명, r.근거 ? '근거:' + r.근거 : ''].join('\t').replace(/\t+$/, '')).join('\n')
       + (shapes.length ? `\n\n--- 못 알아봤거나 확인이 필요한 칸의 구조 (값 제외) ---\n` + shapes.join('\n') : '');
     await navigator.clipboard.writeText(text);
     out.textContent = `칸 ${rows.length}개의 구조를 복사했습니다.\n입력값은 포함하지 않습니다.`;
@@ -154,12 +97,6 @@ document.getElementById('opts').onclick = () => chrome.runtime.openOptionsPage()
 
 // 동의 항목 모두 체크: 이 버튼을 누를 때만, 지금 화면의 동의 체크박스·'동의함' 버튼을 체크
 document.getElementById('agree').onclick = async () => {
-  try {
-    const tab = await activeTab();
-    await inject(tab.id);
-    const res = await chrome.scripting.executeScript({ target: { tabId: tab.id, allFrames: true }, func: () => (window.__pubAgreeAll ? window.__pubAgreeAll() : null) });
-    let c = 0, a = 0, d = 0;
-    for (const r of res) if (r.result) { c += r.result.checked; a += r.result.already; d += r.result.disabled; }
-    out.textContent = `동의 체크: ${c}개` + (a ? ` (이미 체크됨 ${a}개)` : '') + (d ? `\n잠겨 있어 못 누른 항목 ${d}개: 약관을 끝까지 내리거나 '내용 확인'을 누른 뒤 다시 눌러 주세요.` : '') + (c + a === 0 && !d ? '\n이 화면에서 동의 항목을 찾지 못했습니다.' : '');
-  } catch (e) { out.textContent = '이 페이지에서는 실행할 수 없습니다.\n(' + e.message + ')'; }
+  try { out.textContent = (await PubFillFlow.agreeAll((await activeTab()).id)).msg; }
+  catch (e) { out.textContent = '이 페이지에서는 실행할 수 없습니다.\n(' + e.message + ')'; }
 };

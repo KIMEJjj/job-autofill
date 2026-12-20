@@ -1,0 +1,361 @@
+{
+ "first": {
+  "filled": 7,
+  "check": 3,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": true,
+  "done": true,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 0,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:input:personalInformation.currentAddress.postalCode ¦ 04541 ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"personalInformation.currentAddress.postalCode\\\",\\\"\\\",\\\"우편번호|우편번호\\\",\\\"\\\"]\",0]",
+  "1:input:personalInformation.currentAddress.address ¦ 서울특별시 중구 을지로 79 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"personalInformation.currentAddress.address\\\",\\\"\\\",\\\"실거주지|주소\\\",\\\"\\\"]\",0]",
+  "2:button:open ¦ 주소 찾기 ¦  ¦ ",
+  "3:input:personalInformation.currentAddress.detailedAddress ¦ 101동 1001호 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"personalInformation.currentAddress.detailedAddress\\\",\\\"\\\",\\\"상세주소|상세주소|상세주소\\\",\\\"\\\"]\",0]",
+  "4:input:personalInformation.registeredAddress.postalCode ¦ 04541 ¦ check ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"personalInformation.registeredAddress.postalCode\\\",\\\"\\\",\\\"등본상우편번호|등본상우편번호\\\",\\\"\\\"]\",0]",
+  "5:button:openReg ¦ 주소 찾기 ¦  ¦ ",
+  "6:input:personalInformation.registeredAddress.address ¦ 서울특별시 중구 을지로 79 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"personalInformation.registeredAddress.address\\\",\\\"\\\",\\\"등본상주소|등본상주소|주소\\\",\\\"\\\"]\",0]",
+  "7:input:personalInformation.registeredAddress.detailedAddress ¦ 101동 1001호 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"personalInformation.registeredAddress.detailedAddress\\\",\\\"\\\",\\\"등본상상세주소|등본상상세주소|상세주소\\\",\\\"\\\"]\",0]",
+  "8:input:workHistory.workExperiences.0.companyName ¦ 테스트공사 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"workHistory.workExperiences.0.companyName\\\",\\\"\\\",\\\"회사명|회사명\\\",\\\"career\\\"]\",0]",
+  "9:input:workHistory.workExperiences.0.reasonForResignation ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"workHistory.workExperiences.0.reasonForResignation\\\",\\\"\\\",\\\"퇴직사유|퇴직사유\\\",\\\"career\\\"]\",0]",
+  "10:input:languagesCertificationsAndOtherActivity.certifiedLanguageTests.0.registrationNumber ¦ 1234567 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"languagesCertificationsAndOtherActivity.certifiedLanguageTests.0.registrationNumber\\\",\\\"\\\",\\\"등록번호|등록번호\\\",\\\"languages\\\"]\",0]",
+  "11:input:languagesCertificationsAndOtherActivity.certificatesLicenses.0.registrationNumber ¦ 23-K9-012345 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"languagesCertificationsAndOtherActivity.certificatesLicenses.0.registrationNumber\\\",\\\"\\\",\\\"등록번호|등록번호\\\",\\\"certificates\\\"]\",0]",
+  "12:input:languagesCertificationsAndOtherActivity.certificatesLicenses.0.issuingAgency ¦ 대한상공회의소 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"languagesCertificationsAndOtherActivity.certificatesLicenses.0.issuingAgency\\\",\\\"\\\",\\\"발급기관|발급기관\\\",\\\"certificates\\\"]\",0]",
+  "13:input:languagesCertificationsAndOtherActivity.computerSkills.0.programName ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"languagesCertificationsAndOtherActivity.computerSkills.0.programName\\\",\\\"\\\",\\\"프로그램명|프로그램명\\\",\\\"skills\\\"]\",0]",
+  "14:input:languagesCertificationsAndOtherActivity.volunteerExperiences.0.hostOrganization ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"languagesCertificationsAndOtherActivity.volunteerExperiences.0.hostOrganization\\\",\\\"\\\",\\\"주관기관|주관기관\\\",\\\"activities\\\"]\",0]",
+  "15:button:x ¦ × ¦  ¦ ",
+  "16:input:q ¦ 서울특별시 중구 을지로 79 ¦  ¦ "
+ ],
+ "값2": [
+  "0:input:personalInformation.currentAddress.postalCode ¦ 04541 ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"personalInformation.currentAddress.postalCode\\\",\\\"\\\",\\\"우편번호|우편번호\\\",\\\"\\\"]\",0]",
+  "1:input:personalInformation.currentAddress.address ¦ 서울특별시 중구 을지로 79 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"personalInformation.currentAddress.address\\\",\\\"\\\",\\\"실거주지|주소\\\",\\\"\\\"]\",0]",
+  "2:button:open ¦ 주소 찾기 ¦  ¦ ",
+  "3:input:personalInformation.currentAddress.detailedAddress ¦ 101동 1001호 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"personalInformation.currentAddress.detailedAddress\\\",\\\"\\\",\\\"상세주소|상세주소|상세주소\\\",\\\"\\\"]\",0]",
+  "4:input:personalInformation.registeredAddress.postalCode ¦ 04541 ¦ check ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"personalInformation.registeredAddress.postalCode\\\",\\\"\\\",\\\"등본상우편번호|등본상우편번호\\\",\\\"\\\"]\",0]",
+  "5:button:openReg ¦ 주소 찾기 ¦  ¦ ",
+  "6:input:personalInformation.registeredAddress.address ¦ 서울특별시 중구 을지로 79 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"personalInformation.registeredAddress.address\\\",\\\"\\\",\\\"등본상주소|등본상주소|주소\\\",\\\"\\\"]\",0]",
+  "7:input:personalInformation.registeredAddress.detailedAddress ¦ 101동 1001호 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"personalInformation.registeredAddress.detailedAddress\\\",\\\"\\\",\\\"등본상상세주소|등본상상세주소|상세주소\\\",\\\"\\\"]\",0]",
+  "8:input:workHistory.workExperiences.0.companyName ¦ 테스트공사 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"workHistory.workExperiences.0.companyName\\\",\\\"\\\",\\\"회사명|회사명\\\",\\\"career\\\"]\",0]",
+  "9:input:workHistory.workExperiences.0.reasonForResignation ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"workHistory.workExperiences.0.reasonForResignation\\\",\\\"\\\",\\\"퇴직사유|퇴직사유\\\",\\\"career\\\"]\",0]",
+  "10:input:languagesCertificationsAndOtherActivity.certifiedLanguageTests.0.registrationNumber ¦ 1234567 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"languagesCertificationsAndOtherActivity.certifiedLanguageTests.0.registrationNumber\\\",\\\"\\\",\\\"등록번호|등록번호\\\",\\\"languages\\\"]\",0]",
+  "11:input:languagesCertificationsAndOtherActivity.certificatesLicenses.0.registrationNumber ¦ 23-K9-012345 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"languagesCertificationsAndOtherActivity.certificatesLicenses.0.registrationNumber\\\",\\\"\\\",\\\"등록번호|등록번호\\\",\\\"certificates\\\"]\",0]",
+  "12:input:languagesCertificationsAndOtherActivity.certificatesLicenses.0.issuingAgency ¦ 대한상공회의소 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"languagesCertificationsAndOtherActivity.certificatesLicenses.0.issuingAgency\\\",\\\"\\\",\\\"발급기관|발급기관\\\",\\\"certificates\\\"]\",0]",
+  "13:input:languagesCertificationsAndOtherActivity.computerSkills.0.programName ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"languagesCertificationsAndOtherActivity.computerSkills.0.programName\\\",\\\"\\\",\\\"프로그램명|프로그램명\\\",\\\"skills\\\"]\",0]",
+  "14:input:languagesCertificationsAndOtherActivity.volunteerExperiences.0.hostOrganization ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"languagesCertificationsAndOtherActivity.volunteerExperiences.0.hostOrganization\\\",\\\"\\\",\\\"주관기관|주관기관\\\",\\\"activities\\\"]\",0]",
+  "15:button:x ¦ × ¦  ¦ ",
+  "16:input:q ¦ 서울특별시 중구 을지로 79 ¦  ¦ "
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "personalInformation.currentAddress.postalCode",
+   "인식": "zip",
+   "근거": "zip-label",
+   "결과": "건드리지 않음",
+   "칸설명": "우편번호 | 우편번호"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "personalInformation.currentAddress.address",
+   "인식": "address1",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "실거주지 | 주소"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "personalInformation.currentAddress.detailedAddress",
+   "인식": "address2",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "상세주소 | 상세주소 | 상세주소"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "personalInformation.registeredAddress.postalCode",
+   "인식": "-",
+   "근거": "",
+   "결과": "확인 필요",
+   "칸설명": "등본상 우편번호 | 등본상 우편번호"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "personalInformation.registeredAddress.address",
+   "인식": "-",
+   "근거": "",
+   "결과": "채움",
+   "칸설명": "등본상 주소 | 등본상 주소 | 주소"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "personalInformation.registeredAddress.detailedAddress",
+   "인식": "-",
+   "근거": "",
+   "결과": "채움",
+   "칸설명": "등본상 상세주소 | 등본상 상세주소 | 상세주소"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "workHistory.workExperiences.0.companyName",
+   "인식": "career.company",
+   "근거": "attr-list",
+   "결과": "채움",
+   "칸설명": "회사명 | 회사명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "workHistory.workExperiences.0.reasonForResignation",
+   "인식": "career.reason",
+   "근거": "attr-list",
+   "결과": "건드리지 않음",
+   "칸설명": "퇴직사유 | 퇴직사유"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "languagesCertificationsAndOtherActivity.certifiedLanguageTests.0.registrationNumber",
+   "인식": "languages.number",
+   "근거": "attr-list",
+   "결과": "채움",
+   "칸설명": "등록번호 | 등록번호"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "languagesCertificationsAndOtherActivity.certificatesLicenses.0.registrationNumber",
+   "인식": "certificates.number",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "등록번호 | 등록번호"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "languagesCertificationsAndOtherActivity.certificatesLicenses.0.issuingAgency",
+   "인식": "certificates.issuer",
+   "근거": "attr-list",
+   "결과": "채움",
+   "칸설명": "발급기관* | 발급기관*"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "languagesCertificationsAndOtherActivity.computerSkills.0.programName",
+   "인식": "(제외)",
+   "근거": "name-hints",
+   "결과": "제외",
+   "칸설명": "프로그램명* | 프로그램명*"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "languagesCertificationsAndOtherActivity.volunteerExperiences.0.hostOrganization",
+   "인식": "activities.org",
+   "근거": "name-hints",
+   "결과": "건드리지 않음",
+   "칸설명": "주관기관* | 주관기관*"
+  },
+  {
+   "모양": "search-button",
+   "종류": "btn:search",
+   "name": "open",
+   "인식": "검색버튼",
+   "근거": "",
+   "결과": "대상 아님",
+   "칸설명": "주소 찾기"
+  },
+  {
+   "모양": "search-button",
+   "종류": "btn:search",
+   "name": "openReg",
+   "인식": "검색버튼",
+   "근거": "",
+   "결과": "대상 아님",
+   "칸설명": "주소 찾기"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "personalInformation.currentAddress.postalCode",
+   "인식": "zip",
+   "근거": "zip-label",
+   "결과": "건드리지 않음",
+   "칸설명": "우편번호 | 우편번호"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "personalInformation.currentAddress.address",
+   "인식": "address1",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "실거주지 | 주소"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "personalInformation.currentAddress.detailedAddress",
+   "인식": "address2",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "상세주소 | 상세주소 | 상세주소"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "personalInformation.registeredAddress.postalCode",
+   "인식": "-",
+   "근거": "",
+   "결과": "확인 필요",
+   "칸설명": "등본상 우편번호 | 등본상 우편번호"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "personalInformation.registeredAddress.address",
+   "인식": "-",
+   "근거": "",
+   "결과": "채움",
+   "칸설명": "등본상 주소 | 등본상 주소 | 주소"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "personalInformation.registeredAddress.detailedAddress",
+   "인식": "-",
+   "근거": "",
+   "결과": "채움",
+   "칸설명": "등본상 상세주소 | 등본상 상세주소 | 상세주소"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "workHistory.workExperiences.0.companyName",
+   "인식": "career.company",
+   "근거": "attr-list",
+   "결과": "채움",
+   "칸설명": "회사명 | 회사명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "workHistory.workExperiences.0.reasonForResignation",
+   "인식": "career.reason",
+   "근거": "attr-list",
+   "결과": "건드리지 않음",
+   "칸설명": "퇴직사유 | 퇴직사유"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "languagesCertificationsAndOtherActivity.certifiedLanguageTests.0.registrationNumber",
+   "인식": "languages.number",
+   "근거": "attr-list",
+   "결과": "채움",
+   "칸설명": "등록번호 | 등록번호"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "languagesCertificationsAndOtherActivity.certificatesLicenses.0.registrationNumber",
+   "인식": "certificates.number",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "등록번호 | 등록번호"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "languagesCertificationsAndOtherActivity.certificatesLicenses.0.issuingAgency",
+   "인식": "certificates.issuer",
+   "근거": "attr-list",
+   "결과": "채움",
+   "칸설명": "발급기관* | 발급기관*"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "languagesCertificationsAndOtherActivity.computerSkills.0.programName",
+   "인식": "(제외)",
+   "근거": "name-hints",
+   "결과": "제외",
+   "칸설명": "프로그램명* | 프로그램명*"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "languagesCertificationsAndOtherActivity.volunteerExperiences.0.hostOrganization",
+   "인식": "activities.org",
+   "근거": "name-hints",
+   "결과": "건드리지 않음",
+   "칸설명": "주관기관* | 주관기관*"
+  },
+  {
+   "모양": "search-button",
+   "종류": "btn:search",
+   "name": "open",
+   "인식": "검색버튼",
+   "근거": "",
+   "결과": "대상 아님",
+   "칸설명": "주소 찾기"
+  },
+  {
+   "모양": "search-button",
+   "종류": "btn:search",
+   "name": "openReg",
+   "인식": "검색버튼",
+   "근거": "",
+   "결과": "대상 아님",
+   "칸설명": "주소 찾기"
+  }
+ ]
+}

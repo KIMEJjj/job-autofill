@@ -1,0 +1,351 @@
+{
+ "first": {
+  "filled": 13,
+  "check": 0,
+  "missing": [
+   "제대구분"
+  ],
+  "nochoice": [],
+  "addrSearch": false,
+  "done": true,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 1,
+  "check": 0,
+  "missing": [
+   "제대구분"
+  ],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:input:in_name ¦ 홍길동 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"\\\",\\\"in_name\\\",\\\"성명|공백은입력불가능합니다.\\\",\\\"\\\"]\",0]",
+  "1:input:in_birth ¦ 1999.03.07 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"\\\",\\\"in_birth\\\",\\\"생년월일\\\",\\\"\\\"]\",0]",
+  "2:div: ¦ true ¦ ok ¦ ",
+  "3:div: ¦ false ¦  ¦ ",
+  "4:div: ¦ true ¦ ok ¦ ",
+  "5:div: ¦ false ¦  ¦ ",
+  "6:input:in_p1 ¦ 010 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"\\\",\\\"in_p1\\\",\\\"휴대전화번호\\\",\\\"\\\"]\",0]",
+  "7:input:in_p2 ¦ 1234 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"\\\",\\\"in_p2\\\",\\\"-\\\",\\\"\\\"]\",0]",
+  "8:input:in_p3 ¦ 5678 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"\\\",\\\"in_p3\\\",\\\"-\\\",\\\"\\\"]\",0]",
+  "9:input:in_email ¦ testuser@gmail.com ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"\\\",\\\"in_email\\\",\\\"이메일\\\",\\\"\\\"]\",0]"
+ ],
+ "값2": [
+  "0:input:in_name ¦ 홍길동 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"\\\",\\\"in_name\\\",\\\"성명|공백은입력불가능합니다.\\\",\\\"\\\"]\",0]",
+  "1:input:in_birth ¦ 1999.03.07 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"\\\",\\\"in_birth\\\",\\\"생년월일\\\",\\\"\\\"]\",0]",
+  "2:div: ¦ true ¦ ok ¦ ",
+  "3:div: ¦ false ¦  ¦ ",
+  "4:div: ¦ true ¦ ok ¦ ",
+  "5:div: ¦ false ¦  ¦ ",
+  "6:input:in_p1 ¦ 010 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"\\\",\\\"in_p1\\\",\\\"휴대전화번호\\\",\\\"\\\"]\",0]",
+  "7:input:in_p2 ¦ 1234 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"\\\",\\\"in_p2\\\",\\\"-\\\",\\\"\\\"]\",0]",
+  "8:input:in_p3 ¦ 5678 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"\\\",\\\"in_p3\\\",\\\"-\\\",\\\"\\\"]\",0]",
+  "9:input:in_email ¦ testuser@gmail.com ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"\\\",\\\"in_email\\\",\\\"이메일\\\",\\\"\\\"]\",0]"
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "in_name",
+   "인식": "name",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "성명 | 공백은 입력불가능합니다."
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "in_birth",
+   "인식": "birth",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "생년월일"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "in_p1",
+   "인식": "phone",
+   "근거": "mobile-label",
+   "결과": "채움",
+   "칸설명": "휴대전화번호"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "in_p2",
+   "인식": "phone",
+   "근거": "layout-split",
+   "결과": "채움",
+   "칸설명": "-"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "in_p3",
+   "인식": "phone",
+   "근거": "layout-split",
+   "결과": "채움",
+   "칸설명": "-"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "in_email",
+   "인식": "email",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "이메일"
+  },
+  {
+   "모양": "buttons",
+   "종류": "buttons:내국인/외국인",
+   "name": "",
+   "인식": "버튼묶음",
+   "근거": "",
+   "결과": "채움",
+   "칸설명": "내외국인구분"
+  },
+  {
+   "모양": "buttons",
+   "종류": "buttons:남자/여자",
+   "name": "",
+   "인식": "버튼묶음",
+   "근거": "",
+   "결과": "채움",
+   "칸설명": "성별"
+  },
+  {
+   "모양": "dropdown",
+   "종류": "dropdown:cl-combobox",
+   "name": "cb_dis",
+   "인식": "militaryDischarge",
+   "근거": "",
+   "결과": "건드리지 않음",
+   "칸설명": "--선택-- | --선택--"
+  },
+  {
+   "모양": "custom-combobox",
+   "종류": "custom:combobox",
+   "name": "cb_mil",
+   "인식": "-",
+   "근거": "",
+   "결과": "대상 아님",
+   "칸설명": "병역구분"
+  },
+  {
+   "모양": "custom-combobox",
+   "종류": "custom:combobox",
+   "name": "cb_branch",
+   "인식": "-",
+   "근거": "",
+   "결과": "대상 아님",
+   "칸설명": "군별"
+  },
+  {
+   "모양": "custom-combobox",
+   "종류": "custom:combobox",
+   "name": "cb_rank",
+   "인식": "-",
+   "근거": "",
+   "결과": "대상 아님",
+   "칸설명": "계급"
+  },
+  {
+   "모양": "search-button",
+   "종류": "btn:search",
+   "name": "btn_zip",
+   "인식": "검색버튼",
+   "근거": "",
+   "결과": "대상 아님",
+   "칸설명": "우편번호"
+  },
+  {
+   "모양": "aria-radio",
+   "종류": "aria:radio",
+   "name": "",
+   "인식": "nationality",
+   "근거": "",
+   "결과": "건드리지 않음",
+   "칸설명": "내외국인구분"
+  },
+  {
+   "모양": "aria-radio",
+   "종류": "aria:radio",
+   "name": "",
+   "인식": "gender",
+   "근거": "",
+   "결과": "건드리지 않음",
+   "칸설명": "성별"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "in_name",
+   "인식": "name",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "성명 | 공백은 입력불가능합니다."
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "in_birth",
+   "인식": "birth",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "생년월일"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "in_p1",
+   "인식": "phone",
+   "근거": "mobile-label",
+   "결과": "채움",
+   "칸설명": "휴대전화번호"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "in_p2",
+   "인식": "phone",
+   "근거": "layout-split",
+   "결과": "채움",
+   "칸설명": "-"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "in_p3",
+   "인식": "phone",
+   "근거": "layout-split",
+   "결과": "채움",
+   "칸설명": "-"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "in_email",
+   "인식": "email",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "이메일"
+  },
+  {
+   "모양": "buttons",
+   "종류": "buttons:내국인/외국인",
+   "name": "",
+   "인식": "버튼묶음",
+   "근거": "",
+   "결과": "채움",
+   "칸설명": "내외국인구분"
+  },
+  {
+   "모양": "buttons",
+   "종류": "buttons:남자/여자",
+   "name": "",
+   "인식": "버튼묶음",
+   "근거": "",
+   "결과": "채움",
+   "칸설명": "성별"
+  },
+  {
+   "모양": "dropdown",
+   "종류": "dropdown:cl-combobox",
+   "name": "cb_dis",
+   "인식": "militaryDischarge",
+   "근거": "",
+   "결과": "건드리지 않음",
+   "칸설명": "--선택-- | --선택--"
+  },
+  {
+   "모양": "custom-combobox",
+   "종류": "custom:combobox",
+   "name": "cb_mil",
+   "인식": "-",
+   "근거": "",
+   "결과": "대상 아님",
+   "칸설명": "병역구분"
+  },
+  {
+   "모양": "custom-combobox",
+   "종류": "custom:combobox",
+   "name": "cb_branch",
+   "인식": "-",
+   "근거": "",
+   "결과": "대상 아님",
+   "칸설명": "군별"
+  },
+  {
+   "모양": "custom-combobox",
+   "종류": "custom:combobox",
+   "name": "cb_rank",
+   "인식": "-",
+   "근거": "",
+   "결과": "대상 아님",
+   "칸설명": "계급"
+  },
+  {
+   "모양": "search-button",
+   "종류": "btn:search",
+   "name": "btn_zip",
+   "인식": "검색버튼",
+   "근거": "",
+   "결과": "대상 아님",
+   "칸설명": "우편번호"
+  },
+  {
+   "모양": "aria-radio",
+   "종류": "aria:radio",
+   "name": "",
+   "인식": "nationality",
+   "근거": "",
+   "결과": "건드리지 않음",
+   "칸설명": "내외국인구분"
+  },
+  {
+   "모양": "aria-radio",
+   "종류": "aria:radio",
+   "name": "",
+   "인식": "gender",
+   "근거": "",
+   "결과": "건드리지 않음",
+   "칸설명": "성별"
+  }
+ ]
+}

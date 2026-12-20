@@ -1,3 +1,4 @@
+import { engineFiles } from '../engine-files.mjs';
 // 사용: node rec-shots.mjs <확장폴더> <URL> <출력폴더> <시나리오 js 파일>
 // rec.mjs와 같은 준비를 하되, 화면이 바뀔 때만 오는 screencast 대신 일정 간격 스크린샷을 찍어
 // 움직임이 적은 화면(주소 입력 등)도 부드러운 GIF로 만들 수 있게 합니다.
@@ -15,7 +16,7 @@ const ev = async e => { const r = await send('Runtime.evaluate', { expression: e
 await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 860, deviceScaleFactor: 2, mobile: false });
 await send('Page.navigate', { url }); await sleep(6000);
 for (const f of ['schema.js', 'alias.js', 'qnet.js', 'test/sample.js']) await ev(fs.readFileSync(dir + '/' + f, 'utf8'));
-await ev(fs.readFileSync(dir + '/fill.js', 'utf8'));
+await ev(engineFiles(dir).filter(f => f.startsWith('engine/')).map(f => fs.readFileSync(dir + '/' + f, 'utf8')).join('\n'));
 await ev(`(() => { const d = document.createElement('div'); d.innerHTML = \`
 <div style="position:fixed;top:12px;right:16px;width:260px;padding:13px;background:#fff;border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.28);font:13px/1.5 -apple-system,'Apple SD Gothic Neo',sans-serif;color:#1d2329;z-index:2147483647">
 <div style="font-size:14px;font-weight:700;margin-bottom:9px">지원서 자동입력</div>

@@ -1,0 +1,138 @@
+{
+ "first": {
+  "filled": 0,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 0,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:button: ¦ × ¦  ¦ ",
+  "1:input: ¦  ¦  ¦ [\"[\\\"input\\\",\\\"search\\\",\\\"\\\",\\\"\\\",\\\"자격증검색|빅데이터분석기사|키워드입력후enter\\\",\\\"certificates\\\"]\",0]",
+  "2:input:license[0].organization ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"license[0].organization\\\",\\\"issuer\\\",\\\"발급기관|발급기관\\\",\\\"certificates\\\"]\",0]",
+  "3:input:license[0].registNumber ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"license[0].registNumber\\\",\\\"number\\\",\\\"등록번호|등록번호\\\",\\\"certificates\\\"]\",0]",
+  "4:input:license[0].acquireDate ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"license[0].acquireDate\\\",\\\"date\\\",\\\"취득일|취득일\\\",\\\"certificates\\\"]\",0]"
+ ],
+ "값2": [
+  "0:button: ¦ × ¦  ¦ ",
+  "1:input: ¦  ¦  ¦ [\"[\\\"input\\\",\\\"search\\\",\\\"\\\",\\\"\\\",\\\"자격증검색|빅데이터분석기사|키워드입력후enter\\\",\\\"certificates\\\"]\",0]",
+  "2:input:license[0].organization ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"license[0].organization\\\",\\\"issuer\\\",\\\"발급기관|발급기관\\\",\\\"certificates\\\"]\",0]",
+  "3:input:license[0].registNumber ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"license[0].registNumber\\\",\\\"number\\\",\\\"등록번호|등록번호\\\",\\\"certificates\\\"]\",0]",
+  "4:input:license[0].acquireDate ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"license[0].acquireDate\\\",\\\"date\\\",\\\"취득일|취득일\\\",\\\"certificates\\\"]\",0]"
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "input:search",
+   "name": "",
+   "인식": "(제외)",
+   "근거": "skip-words",
+   "결과": "제외",
+   "칸설명": "자격증검색 | 빅데이터분석기사 | 키워드 입력 후 Enter"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "license[0].organization",
+   "인식": "certificates.issuer",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "발급기관 | 발급기관"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "license[0].registNumber",
+   "인식": "certificates.number",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "등록번호 | 등록번호"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "license[0].acquireDate",
+   "인식": "certificates.date",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "취득일 | 취득일"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "input:search",
+   "name": "",
+   "인식": "(제외)",
+   "근거": "skip-words",
+   "결과": "제외",
+   "칸설명": "자격증검색 | 빅데이터분석기사 | 키워드 입력 후 Enter"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "license[0].organization",
+   "인식": "certificates.issuer",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "발급기관 | 발급기관"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "license[0].registNumber",
+   "인식": "certificates.number",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "등록번호 | 등록번호"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "license[0].acquireDate",
+   "인식": "certificates.date",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "취득일 | 취득일"
+  }
+ ]
+}

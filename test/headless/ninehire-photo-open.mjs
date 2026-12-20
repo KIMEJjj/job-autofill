@@ -4,7 +4,7 @@ import { spawn } from 'child_process';
 const [,, dir, url, port = '9371'] = process.argv;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-  ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=/private/tmp/claude-501/cdpprof${Date.now()}`, '--window-size=1280,1600', 'about:blank'], { stdio: 'ignore' });
+  ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=/private/tmp/claude-501/cdpprof${process.pid}-${Date.now()}`, '--window-size=1280,1600', 'about:blank'], { stdio: 'ignore' });
 let tabs;
 for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${port}/json`)).json(); break; } catch { await sleep(250); } }
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl);

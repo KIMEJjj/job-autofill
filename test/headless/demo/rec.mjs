@@ -1,7 +1,8 @@
+import { engineFiles } from '../engine-files.mjs';
 // 사용: node rec.mjs <확장폴더> <URL> <출력폴더> <시나리오 js 파일>
 import fs from 'fs'; import { spawn } from 'child_process';
 const [,, dir, url, outdir, scen] = process.argv;
-const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', '--remote-debugging-port=9341', `--user-data-dir=/private/tmp/claude-501/recprof${Date.now()}`, '--window-size=1280,860', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
+const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', '--remote-debugging-port=9341', `--user-data-dir=/private/tmp/claude-501/recprof${process.pid}-${Date.now()}`, '--window-size=1280,860', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch('http://127.0.0.1:9341/json')).json(); break; } catch { await sleep(250); } }
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
@@ -13,7 +14,7 @@ await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 860, dev
 await send('Page.navigate', { url }); await sleep(6000);
 for (const f of ['schema.js', 'alias.js', 'qnet.js', 'test/sample.js']) await ev(fs.readFileSync(dir + '/' + f, 'utf8'));
 // 시연용으로만 느리게 + 고르기 전에 그 칸으로 이동
-await ev(fs.readFileSync(dir + '/fill.js', 'utf8').replace("const sleep = ms => new Promise(r => setTimeout(r, ms));", "const sleep = ms => new Promise(r => setTimeout(r, ms * 3));").split("btn.click(); await sleep(250);").join("btn.scrollIntoView({ block: 'center', behavior: 'smooth' }); await sleep(250); btn.click(); await sleep(250);"));
+await ev(engineFiles(dir).filter(f => f.startsWith('engine/')).map(f => fs.readFileSync(dir + '/' + f, 'utf8')).join('\n').replace("const sleep = ms => new Promise(r => setTimeout(r, ms));", "const sleep = ms => new Promise(r => setTimeout(r, ms * 3));").split("btn.click(); await sleep(250);").join("btn.scrollIntoView({ block: 'center', behavior: 'smooth' }); await sleep(250); btn.click(); await sleep(250);"));
 // 공통 화면 장치: 팝업 모양, 자막, 초록 표시 유지
 await ev(`(() => { const d = document.createElement('div'); d.innerHTML = \`
 <div style="position:fixed;top:12px;right:16px;width:260px;padding:13px;background:#fff;border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.28);font:13px/1.5 -apple-system,'Apple SD Gothic Neo',sans-serif;color:#1d2329;z-index:2147483647">

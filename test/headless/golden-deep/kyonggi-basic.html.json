@@ -1,0 +1,320 @@
+{
+ "first": {
+  "filled": 9,
+  "check": 2,
+  "missing": [
+   "복무형태(병역 역종)"
+  ],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 0,
+  "check": 2,
+  "missing": [
+   "복무형태(병역 역종)"
+  ],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:select:mojip_unit ¦  ¦ check ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"mojip_unit\\\",\\\"\\\",\\\"지원분야()\\\",\\\"\\\"]\",0]",
+  "1:input:ename ¦ HONG GILDONG ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"ename\\\",\\\"\\\",\\\"성명(영문)\\\",\\\"\\\"]\",0]",
+  "2:select:jumin2 ¦ 1 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"jumin2\\\",\\\"jumin2\\\",\\\"생년월일(성별)()\\\",\\\"\\\"]\",0]",
+  "3:input:jumin1 ¦ 990307 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"jumin1\\\",\\\"\\\",\\\"생년월일(성별)()\\\",\\\"\\\"]\",0]",
+  "5:input:myAge ¦ (나이) ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"myAge\\\",\\\"\\\",\\\"나이|만\\\",\\\"\\\"]\",0]",
+  "7:input:zip ¦ 04524 ¦  ¦ ",
+  "8:input:zip1 ¦ 04524 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"zip1\\\",\\\"\\\",\\\"현주소()|우편번호찾기\\\",\\\"\\\"]\",0]",
+  "9:input:juso ¦ 서울특별시 중구 을지로 79 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"juso\\\",\\\"\\\",\\\"현주소()\\\",\\\"\\\"]\",0]",
+  "10:input:bunji ¦ 101동 1001호 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"bunji\\\",\\\"\\\",\\\"현주소()\\\",\\\"\\\"]\",0]",
+  "11:input:hyun_tel ¦ 02-123-4567 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"hyun_tel\\\",\\\"\\\",\\\"자택전화()\\\",\\\"\\\"]\",0]",
+  "12:input:tel_hp ¦ 010-1234-5678 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"tel_hp\\\",\\\"\\\",\\\"휴대전화()\\\",\\\"\\\"]\",0]",
+  "13:input:email ¦ testuser@gmail.com ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"email\\\",\\\"\\\",\\\"e-mail()\\\",\\\"\\\"]\",0]",
+  "14:select:byungyuk_gb1 ¦  ¦ check ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"byungyuk_gb1\\\",\\\"\\\",\\\"병역(역종)()\\\",\\\"\\\"]\",0]"
+ ],
+ "값2": [
+  "0:select:mojip_unit ¦  ¦ check ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"mojip_unit\\\",\\\"\\\",\\\"지원분야()\\\",\\\"\\\"]\",0]",
+  "1:input:ename ¦ HONG GILDONG ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"ename\\\",\\\"\\\",\\\"성명(영문)\\\",\\\"\\\"]\",0]",
+  "2:select:jumin2 ¦ 1 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"jumin2\\\",\\\"jumin2\\\",\\\"생년월일(성별)()\\\",\\\"\\\"]\",0]",
+  "3:input:jumin1 ¦ 990307 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"jumin1\\\",\\\"\\\",\\\"생년월일(성별)()\\\",\\\"\\\"]\",0]",
+  "5:input:myAge ¦ (나이) ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"myAge\\\",\\\"\\\",\\\"나이|만\\\",\\\"\\\"]\",0]",
+  "7:input:zip ¦ 04524 ¦  ¦ ",
+  "8:input:zip1 ¦ 04524 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"zip1\\\",\\\"\\\",\\\"현주소()|우편번호찾기\\\",\\\"\\\"]\",0]",
+  "9:input:juso ¦ 서울특별시 중구 을지로 79 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"juso\\\",\\\"\\\",\\\"현주소()\\\",\\\"\\\"]\",0]",
+  "10:input:bunji ¦ 101동 1001호 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"bunji\\\",\\\"\\\",\\\"현주소()\\\",\\\"\\\"]\",0]",
+  "11:input:hyun_tel ¦ 02-123-4567 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"hyun_tel\\\",\\\"\\\",\\\"자택전화()\\\",\\\"\\\"]\",0]",
+  "12:input:tel_hp ¦ 010-1234-5678 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"tel_hp\\\",\\\"\\\",\\\"휴대전화()\\\",\\\"\\\"]\",0]",
+  "13:input:email ¦ testuser@gmail.com ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"email\\\",\\\"\\\",\\\"e-mail()\\\",\\\"\\\"]\",0]",
+  "14:select:byungyuk_gb1 ¦  ¦ check ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"byungyuk_gb1\\\",\\\"\\\",\\\"병역(역종)()\\\",\\\"\\\"]\",0]"
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "mojip_unit",
+   "인식": "-",
+   "근거": "",
+   "결과": "확인 필요",
+   "칸설명": "지원분야(*)"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "ename",
+   "인식": "nameEn",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "성명(영문)"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "jumin2",
+   "인식": "gender",
+   "근거": "gender-options",
+   "결과": "채움",
+   "칸설명": "생년월일(성별)(*)"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "jumin1",
+   "인식": "birth",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "생년월일(성별)(*)"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "myAge",
+   "인식": "-",
+   "근거": "",
+   "결과": "못 알아봄",
+   "칸설명": "나이 | 만"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "zip1",
+   "인식": "zip",
+   "근거": "zip-label",
+   "결과": "채움",
+   "칸설명": "현주소(*) | 우편번호찾기"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "juso",
+   "인식": "address1",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "현주소(*)"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "bunji",
+   "인식": "address2",
+   "근거": "layout-address",
+   "결과": "채움",
+   "칸설명": "현주소(*)"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "hyun_tel",
+   "인식": "tel",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "자택전화(*)"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "tel_hp",
+   "인식": "phone",
+   "근거": "mobile-label",
+   "결과": "채움",
+   "칸설명": "휴대전화(*)"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "email",
+   "인식": "email",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "e-mail(*)"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "byungyuk_gb1",
+   "인식": "militaryClass",
+   "근거": "military-class-options",
+   "결과": "확인 필요",
+   "칸설명": "병역(역종)(*)"
+  },
+  {
+   "모양": "search-button",
+   "종류": "btn:search",
+   "name": "",
+   "인식": "검색버튼",
+   "근거": "",
+   "결과": "대상 아님",
+   "칸설명": "우편번호찾기"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "mojip_unit",
+   "인식": "-",
+   "근거": "",
+   "결과": "확인 필요",
+   "칸설명": "지원분야(*)"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "ename",
+   "인식": "nameEn",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "성명(영문)"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "jumin2",
+   "인식": "gender",
+   "근거": "gender-options",
+   "결과": "채움",
+   "칸설명": "생년월일(성별)(*)"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "jumin1",
+   "인식": "birth",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "생년월일(성별)(*)"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "myAge",
+   "인식": "-",
+   "근거": "",
+   "결과": "못 알아봄",
+   "칸설명": "나이 | 만"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "zip1",
+   "인식": "zip",
+   "근거": "zip-label",
+   "결과": "채움",
+   "칸설명": "현주소(*) | 우편번호찾기"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "juso",
+   "인식": "address1",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "현주소(*)"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "bunji",
+   "인식": "address2",
+   "근거": "layout-address",
+   "결과": "채움",
+   "칸설명": "현주소(*)"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "hyun_tel",
+   "인식": "tel",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "자택전화(*)"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "tel_hp",
+   "인식": "phone",
+   "근거": "mobile-label",
+   "결과": "채움",
+   "칸설명": "휴대전화(*)"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "email",
+   "인식": "email",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "e-mail(*)"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "byungyuk_gb1",
+   "인식": "militaryClass",
+   "근거": "military-class-options",
+   "결과": "확인 필요",
+   "칸설명": "병역(역종)(*)"
+  },
+  {
+   "모양": "search-button",
+   "종류": "btn:search",
+   "name": "",
+   "인식": "검색버튼",
+   "근거": "",
+   "결과": "대상 아님",
+   "칸설명": "우편번호찾기"
+  }
+ ]
+}

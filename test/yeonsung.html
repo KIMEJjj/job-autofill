@@ -1,0 +1,68 @@
+<!doctype html><meta charset=utf-8><title>연성대(eXria) 지원서</title><body>
+<!-- 구조 참고: 연성대 yuis.yeonsung.ac.kr 지원서(2026-12-07 사용자 칸 목록·칸 구조, 값 없음). eXria 화면:
+     - 칸: div#ipbXxx.Default_InputBox_OuterClass > input#ipbXxx_text (name 없음). 이름표는 절대 위치 div라 칸과 떨어져 있어 엉뚱한 글자('비밀번호' 등)가 잡힘
+     - 목록: div#cbbXxx.Default_ComboBox_OuterClass > input#cbbXxx_text(글자 칸) + input#cbbXxx_btn(type=button). 버튼을 눌러야 목록이 뜸
+     - 라디오: name=radio_item_rdbXxx. '최종제출(제출/미제출)' 라디오는 절대 건드리면 안 됨 -->
+<style>
+#frfMst{position:relative;width:900px;height:700px}
+.lbl{position:absolute;font-size:12px}.Default_InputBox_OuterClass,.Default_ComboBox_OuterClass{position:absolute;height:20px}
+.Default_ComboBox_OuterClass input[type=text]{width:90px}.lst{position:absolute;background:#fff;border:1px solid #333;z-index:9}.lst div{padding:2px 6px;cursor:pointer}
+</style>
+<div id="frfMst" class="Default_UIControl_OuterClass Default_Freeform_OuterClass frfBorder">
+ <div class="lbl" style="left:10px;top:10px">성명</div><div id="ipbNm" class="Default_UIControl_OuterClass Default_InputBox_OuterClass" style="left:80px;top:10px"><input id="ipbNm_text" type="text" class="Default_UIControl_Class Default_InputBox_Class ipbReq" maxlength="50"></div>
+ <div class="lbl" style="left:300px;top:10px">한자</div><div id="ipbChaNm" class="Default_UIControl_OuterClass Default_InputBox_OuterClass" style="left:350px;top:10px"><input id="ipbChaNm_text" type="text" class="Default_UIControl_Class Default_InputBox_Class ipbReq" maxlength="100"></div>
+ <div class="lbl" style="left:560px;top:10px">영문</div><div id="ipbEngNm" class="Default_UIControl_OuterClass Default_InputBox_OuterClass" style="left:610px;top:10px"><input id="ipbEngNm_text" type="text" class="Default_UIControl_Class Default_InputBox_Class ipbReq" maxlength="100"></div>
+ <div class="lbl" style="left:10px;top:50px">여권과 동일한 영문성명 입력</div>
+ <div class="lbl" style="left:10px;top:80px">생년월일</div><div id="dipBirthday" class="Default_UIControl_OuterClass Default_DateInput_OuterClass" style="left:80px;top:80px;position:absolute"><input id="dipBirthday_text" type="text" class="Default_UIControl_Class Default_DateInput_Class" maxlength="10"></div>
+ <div class="lbl" style="left:300px;top:80px">남여</div>
+ <div id="cbbGenderRcd" class="Default_UIControl_OuterClass Default_ComboBox_OuterClass cbbReqBorder" style="left:350px;top:80px"><input type="text" id="cbbGenderRcd_text" class="Default_UIControl_Class Default_ComboBox_Class cbbReq" readonly><input type="button" id="cbbGenderRcd_btn" class="Default_ComboBox_Button_Class" value="▼"></div>
+ <div class="lbl" style="left:560px;top:80px">나이</div><div id="ipbAge" class="Default_UIControl_OuterClass Default_InputBox_OuterClass" style="left:610px;top:80px"><input id="ipbAge_text" type="text" class="ipbOpt" readonly maxlength="3"></div>
+ <div class="lbl" style="left:10px;top:120px">국적</div>
+ <div id="cbbNatRcd" class="Default_UIControl_OuterClass Default_ComboBox_OuterClass" style="left:80px;top:120px"><input type="text" id="cbbNatRcd_text" class="Default_ComboBox_Class cbbReq" readonly><input type="button" id="cbbNatRcd_btn" class="Default_ComboBox_Button_Class" value="▼"></div>
+ <div class="lbl" style="left:10px;top:160px">비밀번호</div>
+ <div class="lbl" style="left:10px;top:190px">비밀번호</div><div id="ipbTelNo" class="Default_UIControl_OuterClass Default_InputBox_OuterClass" style="left:80px;top:190px"><input id="ipbTelNo_text" type="text" class="ipbReq" maxlength="30"></div>
+ <div class="lbl" style="left:300px;top:190px">비밀번호</div><div id="ipbCtelNo" class="Default_UIControl_OuterClass Default_InputBox_OuterClass" style="left:350px;top:190px"><input id="ipbCtelNo_text" type="text" class="ipbReq" maxlength="30"></div>
+ <div class="lbl" style="left:560px;top:190px">비밀번호</div><div id="ipbEmail" class="Default_UIControl_OuterClass Default_InputBox_OuterClass" style="left:610px;top:190px"><input id="ipbEmail_text" type="text" class="ipbReq" maxlength="50"></div>
+ <div class="lbl" style="left:10px;top:230px">주소</div><div id="edmZipcode" class="Default_UIControl_OuterClass Default_EditMask_OuterClass ipbReqBorder" style="left:80px;top:230px"><input id="edmZipcode_text" type="text" class="Default_UIControl_Class Default_EditMask_Class ipbReq" maxlength="6"></div>
+ <div id="ipbAddr1" class="Default_UIControl_OuterClass Default_InputBox_OuterClass ipbReqBorder" style="left:200px;top:230px"><input id="ipbAddr1_text" type="text" class="Default_UIControl_Class Default_InputBox_Class ipbReq" style="width:400px"></div>
+ <div class="lbl" style="left:10px;top:260px">( 외국인, 국외거주자는 추가 주소란에만 입력 )</div>
+ <div id="ipbAddr2" class="Default_UIControl_OuterClass Default_InputBox_OuterClass ipbReqBorder" style="left:200px;top:290px"><input id="ipbAddr2_text" type="text" class="Default_UIControl_Class Default_InputBox_Class ipbReq" style="width:400px"></div>
+ <div class="lbl" style="left:620px;top:160px;color:red">※ 전화번호 입력시 - 없이 숫자만 입력합니다.</div>
+ <div class="lbl" style="left:10px;top:330px">병역</div>
+ <div id="cbbMilsvDivRcd" class="Default_UIControl_OuterClass Default_ComboBox_OuterClass" style="left:80px;top:330px"><input type="text" id="cbbMilsvDivRcd_text" class="cbbReq" readonly><input type="button" id="cbbMilsvDivRcd_btn" class="Default_ComboBox_Button_Class" value="▼"></div>
+ <div class="lbl" style="left:300px;top:330px">면제사유</div><div id="ipbExemptRsn" class="Default_UIControl_OuterClass Default_InputBox_OuterClass" style="left:380px;top:330px"><input id="ipbExemptRsn_text" type="text"></div>
+ <table style="position:absolute;left:10px;top:380px"><tr><td>보훈</td><td><label><input type="radio" name="radio_item_rdbVaYn" class="Default_RadioButton">본인</label> <label><input type="radio" name="radio_item_rdbVaYn" class="Default_RadioButton">그 외</label> <label><input type="radio" name="radio_item_rdbVaYn" class="Default_RadioButton">해당없음</label></td></tr>
+  <tr><td>최종제출</td><td><label><input type="radio" name="radio_item_rdbFinalSubmit" class="Default_RadioButton">제출</label> <label><input type="radio" name="radio_item_rdbFinalSubmit" class="Default_RadioButton">미제출</label></td></tr></table>
+</div>
+<script>
+// eXria 목록(2026-12-07 사용자가 준 실제 HTML): table#X_listarea_table > tr > td > div#X_option_N(onmouseover=현재 항목 표시, onclick=현재 항목 선택) > table > td(글자).
+// 실제 연성대(프레임 두 겹)는 안쪽 iframe의 버튼 onclick(showList)이 최상위 창(window.top.document)에 목록을 띄우고,
+// 항목 이벤트는 page.getTargetCtl('sbpFrame,frame;sbpFrame,frame;cbbGenderRcd')로 안쪽 컨트롤에 전달함(?topList=1)
+const topList = new URLSearchParams(location.search).get('topList') === '1';
+function combo(base, items){ const b=document.getElementById(base+'_btn'), t=document.getElementById(base+'_text'); let cur=items.length-1;
+  const hostDoc = topList ? window.top.document : document;
+  b.addEventListener(topList ? 'click' : 'mousedown',()=>{ hostDoc.querySelectorAll('.lst').forEach(x=>x.remove()); const r=b.getBoundingClientRect(); const l=hostDoc.createElement('div'); l.className='lst'; l.style.position='absolute'; l.style.background='#fff'; l.style.border='1px solid #333'; l.style.zIndex='9'; l.style.left=(r.left-90)+'px'; l.style.top=(r.bottom+(hostDoc.defaultView||window).scrollY)+'px';
+    const tb=hostDoc.createElement('table'); tb.id=base+'_listarea_table'; const body=hostDoc.createElement('tbody'); tb.appendChild(body);
+    items.forEach((it,i)=>{ const tr=hostDoc.createElement('tr'); const td=hostDoc.createElement('td'); const d=hostDoc.createElement('div'); d.id=base+'_option_'+i; d.setAttribute('name',base+'_option');
+      d.innerHTML='<table class="Default_ComboBox_itemgroup_Class" cellspacing="0" width="100%"><tbody><tr><td style="height:20px">'+it+'</td></tr></tbody></table>';
+      d.addEventListener('mouseover',()=>{ cur=i; }); d.addEventListener('click',()=>{ t.value=items[cur]; t.dataset.picked=items[cur]; l.remove(); });
+      td.appendChild(d); tr.appendChild(td); body.appendChild(tr); });
+    l.appendChild(tb); hostDoc.body.appendChild(l); }); }
+// 날짜 칸: 초점이 나갈 때 1999-03-07 또는 19990307만 날짜로 인정, 그 밖의 글자는 1970-01-01로 바뀜(실제 화면에서 본 증상)
+{ const bd=document.getElementById('dipBirthday_text'); bd.addEventListener('blur',()=>{ const v=bd.value.trim(); if(!v) return; if(/^\d{4}-\d{2}-\d{2}$/.test(v)) return; if(/^\d{8}$/.test(v)) { bd.value=v.slice(0,4)+'-'+v.slice(4,6)+'-'+v.slice(6); return; } bd.value='1970-01-01'; }); }
+// 일반 프레임워크(eXria 등) 입력 모델 커밋 재현:
+// - InputBox(ipbAddr1·ipbAddr2): focus 시점의 값과 blur 시점의 값이 달라져야 내부 모델(committed)에 저장됨
+// - EditMask(edmZipcode): focus 후 키 입력(keydown)으로 들어온 글자만 내부 모델에 저장됨
+for (const id of ['ipbAddr1_text','ipbAddr2_text']) {
+  const el=document.getElementById(id); let focused=false, before='';
+  el.addEventListener('focus',()=>{ focused=true; before=el.value; });
+  el.addEventListener('blur',()=>{ if(focused && el.value && el.value!==before) el.dataset.committed=el.value; focused=false; });
+}
+{ const z=document.getElementById('edmZipcode_text'); let focused=false, buf='';
+  z.addEventListener('focus',()=>{ focused=true; buf=''; });
+  z.addEventListener('keydown',e=>{ if(focused && /^\d$/.test(e.key)) buf+=e.key; });
+  z.addEventListener('blur',()=>{ if(focused && buf.length>=5) z.dataset.committed=buf; focused=false; }); }
+combo('cbbGenderRcd',['남','여']); combo('cbbNatRcd',['대한민국','미국','일본','중국']); combo('cbbMilsvDivRcd',['필','미필','면제','해당없음']);
+</script>
+<script src="../schema.js"></script><script src="../alias.js"></script><script src="../qnet.js"></script><script src="engine.js"></script><script src="sample.js"></script>
+</body>

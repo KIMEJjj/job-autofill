@@ -1,0 +1,637 @@
+{
+ "probe": [
+  {
+   "id": "submit-guard.html",
+   "page": "/test/submit-guard.html",
+   "probe": "test/headless/submit-guard.js",
+   "want": "name=홍길동 submits=0 clicks=0 rrn=000000-0000000 pw= auth= intro="
+  },
+  {
+   "id": "admission.html",
+   "page": "/test/admission.html",
+   "probe": "test/headless/admission.js",
+   "want": "10/0 t0=N t1=Y d0=2015.03 d1=2018.03 a2=01 a3=02 s2=셋째학교 s3=넷째학교"
+  },
+  {
+   "id": "admission-mixed.html",
+   "page": "/test/admission-mixed.html",
+   "probe": "test/headless/admission-mixed.js",
+   "want": "4/0 s1=테스트대학교 a0=01 t1=Y"
+  },
+  {
+   "id": "focuscheck.html",
+   "page": "/test/focuscheck.html",
+   "probe": "test/headless/focuscheck.js",
+   "want": "3/0 name=true email=true picker=0"
+  },
+  {
+   "id": "kcmf-phone.html",
+   "page": "/test/kcmf-phone.html",
+   "probe": "test/headless/kcmf-phone.js",
+   "want": "match=phone section=certificates phone=01012345678 result=1/0"
+  },
+  {
+   "id": "lh-address.html",
+   "page": "/test/lh-address.html",
+   "probe": "test/headless/lh-address.js",
+   "want": "fields=zip/address1/address2 values=04524/서울특별시 중구 을지로 79/101동 1001호 result=3/0"
+  },
+  {
+   "id": "kordi-email.html",
+   "page": "/test/kordi-email.html",
+   "probe": "test/headless/kordi-email.js",
+   "want": "fields=name/email/email/(제외)/email/email/(제외)/(제외) values=홍길동/testuser/gmail.com/testuser/gmail.com domains=gmail.com/gmail.com selected=2 auth= result=7/0"
+  },
+  {
+   "id": "kordi-email.html?open=1",
+   "page": "/test/kordi-email.html?open=1",
+   "probe": "test/headless/kordi-email.js",
+   "want": "fields=name/email/email/(제외)/email/email/(제외)/(제외) values=홍길동/testuser/gmail.com/testuser/gmail.com domains=gmail.com/gmail.com selected=2 auth= result=7/0"
+  },
+  {
+   "id": "kordi-email.html?direct=1",
+   "page": "/test/kordi-email.html?direct=1",
+   "probe": "test/headless/kordi-email.js",
+   "want": "fields=name/email/email/(제외)/email/email/(제외)/(제외) values=홍길동/testuser/gmail.com/testuser/gmail.com domains=직접입력/직접입력 selected=2 auth= result=7/0"
+  },
+  {
+   "id": "kordi-contact.html",
+   "page": "/test/kordi-contact.html",
+   "probe": "test/headless/kordi-contact.js",
+   "want": "fields=emergencyPhone/emergencyPhone/birth/birth values=010/98765432/3/7 selected=3 result=7/0"
+  },
+  {
+   "id": "cert-name-gate.html",
+   "page": "/test/cert-name-gate.html",
+   "probe": "test/headless/cert-name-gate.js",
+   "want": "fields=certificates.name/certificates.number/certificates.name/certificates.number blank=/// manual=한국사능력검정시험 1급/2401-000123/국사편찬위원회/2024-02-20 result=3/0"
+  },
+  {
+   "id": "kmu-recruiter.html",
+   "page": "/test/kmu-recruiter.html",
+   "probe": "test/headless/kmu-recruiter.js",
+   "want": "fields=militaryStart/militaryEnd/(제외)/hobby/talent values=2019.05.01/2020.10.31//독서/문서정리 groups=군필/18 개월 dropdowns=만기제대/대한민국/채용사이트 result=9/0"
+  },
+  {
+   "id": "kmu-recruiter.html?discharge-open=1",
+   "page": "/test/kmu-recruiter.html?discharge-open=1",
+   "probe": "test/headless/kmu-recruiter.js",
+   "want": "fields=militaryStart/militaryEnd/(제외)/hobby/talent values=2019.05.01/2020.10.31//독서/문서정리 groups=군필/18 개월 dropdowns=만기제대/대한민국/채용사이트 result=9/0"
+  },
+  {
+   "id": "kmu-recruiter.html?plain=1",
+   "page": "/test/kmu-recruiter.html?plain=1",
+   "probe": "test/headless/kmu-recruiter.js",
+   "want": "fields=militaryStart/militaryEnd/(제외)/hobby/talent values=2019.05.01/2020.10.31//독서/문서정리 groups=군필/18 개월 dropdowns=만기제대/대한민국/채용사이트 result=9/0"
+  },
+  {
+   "id": "recruiter-birth.html",
+   "page": "/test/recruiter-birth.html",
+   "probe": "test/headless/recruiter-birth.js",
+   "want": "birth=1999.03.07 ok=1 name=홍길동 result=2/0"
+  },
+  {
+   "id": "recruiter-birth.html?keep=1",
+   "page": "/test/recruiter-birth.html?keep=1",
+   "probe": "test/headless/recruiter-birth.js",
+   "want": "birth=1999.03.07 ok=1 name=홍길동 result=2/0"
+  },
+  {
+   "id": "recruiter-birth.html?ats=1&keep=1",
+   "page": "/test/recruiter-birth.html?ats=1&keep=1",
+   "probe": "test/headless/recruiter-birth.js",
+   "want": "birth=1999.03.07 ok=1 name=홍길동 result=2/0"
+  },
+  {
+   "id": "recruiter-birth.html?nocal=1",
+   "page": "/test/recruiter-birth.html?nocal=1",
+   "probe": "test/headless/recruiter-birth.js",
+   "want": "birth=1999.03.07 ok=text name=홍길동 result=2/0"
+  },
+  {
+   "id": "sewc.html",
+   "page": "/test/sewc.html",
+   "probe": "test/headless/sewc.js",
+   "want": "fields=name/nameHanja/nameEn/birth/phone/email/zip/address2/- values=홍길동/HONG GILDONG/1999-03-07/010-1234-5678/testuser@gmail.com/04524/서울특별시 중구 을지로 79/101동 1001호  (을지로2가) alerts=0 addrSearch=false result=7/2"
+  },
+  {
+   "id": "sewc.html?a1label=1",
+   "page": "/test/sewc.html?a1label=1",
+   "probe": "test/headless/sewc.js",
+   "want": "fields=name/nameHanja/nameEn/birth/phone/email/zip/address2/address1 values=홍길동/HONG GILDONG/1999-03-07/010-1234-5678/testuser@gmail.com/04524/서울특별시 중구 을지로 79/101동 1001호  (을지로2가) alerts=0 addrSearch=false result=7/1"
+  },
+  {
+   "id": "sewc.html?zipdiff=1",
+   "page": "/test/sewc.html?zipdiff=1",
+   "probe": "test/headless/sewc.js",
+   "want": "fields=name/nameHanja/nameEn/birth/phone/email/zip/address2/- values=홍길동/HONG GILDONG/1999-03-07/010-1234-5678/testuser@gmail.com/04541/서울특별시 중구 을지로 79/101동 1001호  (을지로2가) alerts=0 addrSearch=false result=7/2"
+  },
+  {
+   "id": "kyonggi-login.html",
+   "page": "/test/kyonggi-login.html",
+   "probe": "test/headless/kyonggi-login.js",
+   "want": "fields=name/email/birth values=홍길동/testuser@gmail.com/990307/ result=3/0"
+  },
+  {
+   "id": "kyonggi-basic.html",
+   "page": "/test/kyonggi-basic.html",
+   "probe": "test/headless/kyonggi-basic.js",
+   "want": "fields=nameEn/gender/birth/zip/address1/address2/tel/phone/email/militaryClass values=HONG GILDONG/남/990307/04524/04524/서울특별시 중구 을지로 79/101동 1001호/02-123-4567/010-1234-5678/testuser@gmail.com mil=--- 선택 ---/--- 선택 ---/// alerts=0 addrSearch=false"
+  },
+  {
+   "id": "kyonggi-basic.html?type=1",
+   "page": "/test/kyonggi-basic.html?type=1",
+   "probe": "test/headless/kyonggi-basic.js",
+   "want": "fields=nameEn/gender/birth/zip/address1/address2/tel/phone/email/militaryClass values=HONG GILDONG/남/990307/04524/04524/서울특별시 중구 을지로 79/101동 1001호/02-123-4567/010-1234-5678/testuser@gmail.com mil=현역/육군/병장/2019.05.01/2020.11.30 alerts=0 addrSearch=false"
+  },
+  {
+   "id": "kyonggi-basic.html#2",
+   "page": "/test/kyonggi-basic.html",
+   "probe": "test/headless/kyonggi-branch.js",
+   "want": "육군→육군 | 대한민국 육군→육군 | 육군(현역)→육군 | Army→육군 | 해병대→--- 선택 --- | 공익→보충역/육군"
+  },
+  {
+   "id": "sunmoon.html",
+   "page": "/test/sunmoon.html",
+   "probe": "test/headless/sunmoon.js",
+   "want": "age=ok basic=HONG GILDONG/남/010-1234-5678/02-123-4567/04524/서울특별시 중구 을지로 79/101동 1001호/bohun:N/군필/ edu1=고졸,201503,201802,테스트고등학교, edu2=학사,201803,202502,테스트대학교 경영학과,3.85/4.5 edu3=,,,, minor= result=17/3"
+  },
+  {
+   "id": "sunmoon-join.html",
+   "page": "/test/sunmoon-join.html",
+   "probe": "test/headless/sunmoon-join.js",
+   "want": "values=testuser@gmail.com/홍길동/HONG GILDONG/M/1999-03-07/010-1234-5678/대한민국 juminBack=[0123456] result=8/0"
+  },
+  {
+   "id": "content-rules.html",
+   "page": "/test/content-rules.html",
+   "probe": "test/headless/content-rules.js",
+   "want": "final=finalEdu:3 uni=lastUniversity:Test University kinds=militaryBranch/education.level/education.status/military/-/- values=육군/고졸/군필 leak=false shape=true"
+  },
+  {
+   "id": "yeonsung.html",
+   "page": "/test/yeonsung.html",
+   "probe": "test/headless/yeonsung.js",
+   "want": "text=홍길동/HONG GILDONG/1999-03-07/021234567/01012345678/testuser@gmail.com/04524/서울특별시 중구 을지로 79/101동 1001호 addrCommit=04524/서울특별시 중구 을지로 79/101동 1001호 combo=남/대한민국/필 va=해당없음 final=[] exempt=[]"
+  },
+  {
+   "id": "yeonsung-frame.html",
+   "page": "/test/yeonsung-frame.html",
+   "probe": "test/headless/yeonsung-frame.js",
+   "want": "combo=남/대한민국/필 topOpen=0"
+  },
+  {
+   "id": "visual-label.html",
+   "page": "/test/visual-label.html",
+   "probe": "test/headless/visual-label.js",
+   "want": "vals=홍길동/1999-03-07/010-1234-5678/testuser@gmail.com/04524/서울특별시 중구 을지로 79/101동 1001호 pw=[] result=7/0"
+  },
+  {
+   "id": "chosun.html",
+   "page": "/test/chosun.html",
+   "probe": "test/headless/chosun.js",
+   "want": "name=홍길동 birth=1999.03.07 phone=010-1234-5678 email=testuser@gmail.com local=내국인 gender=남자 mil=군필/육군/병장/만기제대 zip=04524 result=14/0"
+  },
+  {
+   "id": "sensitive.html",
+   "page": "/test/sensitive.html",
+   "probe": "test/headless/sensitive.js",
+   "want": "nm=홍길동 v1= v2= v3= v4= v5="
+  },
+  {
+   "id": "section-blank.html",
+   "page": "/test/section-blank.html",
+   "probe": "test/headless/section-blank.js",
+   "want": "eduSchool1=테스트고등학교 eduMajor1= eduNote1= carCompany1=테스트공사 carNote1= certSeq1= certName1=컴퓨터활용능력 1급 x1= langTest1=TOEIC"
+  },
+  {
+   "id": "nmc-mobile.html",
+   "page": "/test/nmc-mobile.html",
+   "probe": "test/headless/nmc-mobile.js",
+   "want": "name=홍길동 mobile=010-1234-5678 email=testuser@gmail.com/testuser@gmail.com pw= cert= result=6/0"
+  },
+  {
+   "id": "widget-registry.html",
+   "page": "/test/widget-registry.html",
+   "probe": "test/headless/widget-registry.js",
+   "want": "teach=4 scan=input:text/input:text/buttons:예/아니오/dropdown:cl-combobox/aria:radio leak=false records=input:text:name:채움:label-score input:text:-:확인 필요 buttons:예/아니오:버튼묶음:건드리지 않음 dropdown:cl-combobox:-:못 알아봄 aria:radio:-:확인 필요"
+  },
+  {
+   "id": "jobaba-rrn.html",
+   "page": "/test/jobaba-rrn.html",
+   "probe": "test/headless/jobaba-rrn.js",
+   "want": "name=홍길동 front=991231 back=0123456 regaddr= leak=false result=3/0"
+  },
+  {
+   "id": "costco-address.html",
+   "page": "/test/costco-address.html",
+   "probe": "test/headless/costco-address.js",
+   "want": "z=04524 a=서울특별시 중구 을지로 79 d=101동 1001호 open=false reason="
+  },
+  {
+   "id": "costco-address.html?danger=1",
+   "page": "/test/costco-address.html?danger=1",
+   "probe": "test/headless/costco-danger.js",
+   "want": "clicked=false a="
+  },
+  {
+   "id": "ym-date.html",
+   "page": "/test/ym-date.html",
+   "probe": "test/headless/ym-date.js",
+   "want": "s=2019.05 e=2020.11 hs=2015.03 he=2018.02"
+  },
+  {
+   "id": "gh-education.html",
+   "page": "/test/gh-education.html",
+   "probe": "test/headless/gh-education.js",
+   "want": "sy=2018 ey=2025 rs=degree=학사,endMonth=February,majorEn=Business Administration,schoolEn=Test University,startMonth=March"
+  },
+  {
+   "id": "recruitee.html",
+   "page": "/test/recruitee.html",
+   "probe": "test/headless/recruitee.js",
+   "want": "3/0 name=HONG GILDONG email=testuser@gmail.com phone=010-1234-5678"
+  },
+  {
+   "id": "residence.html",
+   "page": "/test/residence.html",
+   "probe": "test/headless/residence.js",
+   "want": "a=South Korea l=Korea, Republic of t=대한민국 c=Seoul q=none miss= e5= e6= rs= mail=testuser@gmail.com emailCombo=testuser@gmail.com | foreign a= l= t= miss="
+  },
+  {
+   "id": "greeting-address.html",
+   "page": "/test/greeting-address.html",
+   "probe": "test/headless/greeting-address.js",
+   "want": "zip=zip regzip=(제외) reason=career.reason langNo=languages.number certNo=certificates.number prog=(제외) host=activities.org | z=04541 a=서울특별시 중구 을지로 79 d=101동 1001호 done=true open=false | reg z=04541 a=서울특별시 중구 을지로 79 d=101동 1001호 | pre z=04541 done=true | other a=서울특별시 중구 을지로 7 z= | regDiff z=04533 a=서울특별시 중구 을지로 7 d=3층"
+  },
+  {
+   "id": "greeting-address.html?names=1",
+   "page": "/test/greeting-address.html?names=1",
+   "probe": "test/headless/greeting-address-names.js",
+   "want": "heads=실거주지/등본상 주소 regzip=- regaddr=- regdet=- | cur z=04541 a=서울특별시 중구 을지로 79 d=101동 1001호 | reg z=04533 a=서울특별시 중구 을지로 7 d=3층"
+  },
+  {
+   "id": "G:form",
+   "page": "/test/form.html",
+   "probe": "test/headless/snap.js",
+   "want": "55/0 | kor_nm=홍길동 | eng_nm=HONG GILDONG | birth=19990307 | sex=✓M | hp1=010 | hp2=1234 | hp3=5678 | emer=010-9876-5432 | mail_id=testuser | mail_dom=gmail.com | mail_sel=gmail.com | mail_id2=testuser | mail_dom2=gmail.com | mail_sel2=gmail.com | zip=04524 | addr1=서울특별시 중구 을지로 79 | addr2=101동 1001호 | jumin=991231-0123456 | mil=1 | mil_kind=육군 | rank=병장 | mil_s=2019-05-01 | mil_e=2020-11-30 | bohun=✓N | dis=비대상 | e_lv1=고등학교 | e_sc1=테스트고등학교 | e_s1=201503 | e_e1=201802 | e_st1=졸업 | e_lv2=대학교 | e_sc2=테스트대학교 | e_mj2=경영학과 | e_s2=201803 | e_e2=202502 | e_st2=졸업 | e_g2=3.85 | e_m2=4.5 | c_n1=컴퓨터활용능력 1급 | c_i1=대한상공회의소 | c_d1=2023.08.11 | c_no1=23-K9-012345 | c_n2=한국사능력검정시험 1급 | c_i2=국사편찬위원회 | c_d2=2024.02.20 | c_no2=2401-000123 | l_t1=TOEIC | l_s1=900 | l_d1=20240610 | w_c1=테스트공사 | w_d1=경영지원팀 | w_p1=인턴 | w_s1=2025-01-02 | w_e1=2025-06-30 | w_t1=문서 관리 및 행정 지원"
+  },
+  {
+   "id": "G:recruiter",
+   "page": "/test/recruiter.html",
+   "probe": "test/headless/snap.js",
+   "want": "6/0 | name=홍길동 | mobile1=010 | mobile2=1234 | mobile3=5678 | email=testuser@gmail.com | emailConfirm=testuser@gmail.com"
+  },
+  {
+   "id": "G:choices",
+   "page": "/test/choices.html",
+   "probe": "test/headless/snap.js",
+   "want": "6/0 | g=✓1 | mil=A | vet=N | dis=✓N | vet2=비대상 | dis2=0"
+  },
+  {
+   "id": "G:toggles",
+   "page": "/test/toggles.html",
+   "probe": "test/headless/snap.js",
+   "want": "4/1 | disYn=✓N | vetYn=✓N"
+  },
+  {
+   "id": "G:questions",
+   "page": "/test/questions.html",
+   "probe": "test/headless/snap.js",
+   "want": "5/1 | q1=2 | q2=2 | q3=1 | q4=2 | q6=비해당"
+  },
+  {
+   "id": "G:mui",
+   "page": "/test/mui.html",
+   "probe": "test/headless/snap.js",
+   "want": "3/0 | personal_info_4404.0.sections.0.value=HONG GILDONG | personal_info_4404.0.sections.1.value=010-9876-5432 | veterans_4406.0.sections.0.value=✓N"
+  },
+  {
+   "id": "G:mui2",
+   "page": "/test/mui2.html",
+   "probe": "test/headless/snap.js",
+   "want": "2/0 | personal_info_4404.0.sections.0.value=010-1234-5678 | personal_info_4404.0.sections.1.value=testuser@gmail.com"
+  },
+  {
+   "id": "G:period",
+   "page": "/test/period.html",
+   "probe": "test/headless/snap.js",
+   "want": "8/0 | mil=군필 | spec=보병 | ms=2019.05.01 | me=2020.11.30 | c1=테스트공사 | cs1=2025.01.02 | ce1=2025.06.30 | cd1=문서 관리 및 행정 지원"
+  },
+  {
+   "id": "G:kei",
+   "page": "/test/kei.html",
+   "probe": "test/headless/snap.js",
+   "want": "9/0 | military.militaryTypeCode=✓2 | military.militaryBranchCode=육군 | military.militaryRole=보병 | military.militaryPositionCode=병장 | military.militaryStartDate=2025.01.02 | military.militaryEndDate=2025.06.30 | military.militaryDischargeCode=만기제대 | nationality=대한민국 | pi0=예"
+  },
+  {
+   "id": "G:edu",
+   "page": "/test/edu.html",
+   "probe": "test/headless/snap.js",
+   "want": "8/0 | highschool.graduationTypeCode=✓1 | college[0].degreeTypeCode=✓B | college[0].schoolName=테스트대학교 | college[0].majorName=경영학과 | college[0].startDate=2018.03 | college[0].endDate=2025.02 | college[0].graduationTypeCode=✓1 | career[0].careerCriteriaCodeSn=인턴"
+  },
+  {
+   "id": "G:emailcheck",
+   "page": "/test/emailcheck.html",
+   "probe": "test/headless/snap.js",
+   "want": "6/0 | eid=testuser | edom=gmail.com | esel=gmail.com | p1=010 | p2=1234 | p3=5678"
+  },
+  {
+   "id": "G:trinity",
+   "page": "/test/trinity.html",
+   "probe": "test/headless/snap.js",
+   "want": "10/1 | ms=2019.05.01 | me=2020.11.30 | z=04524 | a=서울특별시 중구 을지로 79 | d=101동 1001호 | rz=04524 | ra=서울특별시 중구 을지로 79 | q=서울특별시 중구 을지로 79 | md=101동 1001호"
+  },
+  {
+   "id": "G:kli-address",
+   "page": "/test/kli-address.html",
+   "probe": "test/headless/snap.js",
+   "want": "2/0 | currentAddress.address=서울특별시 중구 을지로 79 | currentAddress.detailAddress=101동 1001호 | postcodify_test=서울특별시 중구 을지로 79 | modalAddress=서울특별시 중구 을지로 79 | modalDetail=101동 1001호"
+  },
+  {
+   "id": "G:cj",
+   "page": "/test/cj.html",
+   "probe": "test/headless/snap.js",
+   "want": "24/0 | last_name=홍 | first_name=길동 | zz_eng_last_name=HONG | zz_eng_first_name=GILDONG | sex=✓M | birthdate=1999.03.07 | email_id=testuser | email_domain=gmail.com | domainList=gmail.com | zz_cell_phone_kor1=010 | zz_cell_phone_kor2=1234 | zz_cell_phone_kor3=5678 | zz_army_r050=✓1 | zz_army_r060=육군 | zz_army_r070=병장 | zz_army_str_dt=2019.05.01 | zz_army_end_dt=2020.11.30 | zz_school_nm=테스트고등학교 | zz_str_yymm=2015.03 | zz_end_yymm=2018.02 | zz_company_nm=테스트공사 | zz_position=인턴 | career_zz_str_yymm=2025.01 | career_zz_end_yymm=2025.06 | zz_inst_nm=대한상공회의소 | certificate_zz_acqu_dt=2023.08.11"
+  },
+  {
+   "id": "G:ninehire",
+   "page": "/test/ninehire.html",
+   "probe": "test/headless/snap.js",
+   "want": "12/0 | #0=홍길동 | #1=HONG GILDONG | #2=01012345678 | #3=testuser@gmail.com | #5=테스트공사 | #6=2025.01.02 | #7=2025.06.30 | #8=인턴 | #9=경영지원팀 | #10=문서 관리 및 행정 지원 | #11=TOEIC | #13=900"
+  },
+  {
+   "id": "costco?multi=1:costco-address-jibun.js",
+   "page": "/test/costco-address.html?multi=1",
+   "probe": "test/headless/costco-address-jibun.js",
+   "want": "z=04524 a=서울특별시 중구 을지로 79 reason="
+  },
+  {
+   "id": "costco:costco-address-single.js",
+   "page": "/test/costco-address.html",
+   "probe": "test/headless/costco-address-single.js",
+   "want": "z=04524 a=서울특별시 중구 을지로 79 reason="
+  },
+  {
+   "id": "costco?multi=1:costco-address-fail.js",
+   "page": "/test/costco-address.html?multi=1",
+   "probe": "test/headless/costco-address-fail.js",
+   "want": "z= a= reason=검색 결과 2줄 중 내 주소와 같은 줄을 찾지 못했습니다."
+  },
+  {
+   "id": "costco?ovl=1:costco-address-ovl.js",
+   "page": "/test/costco-address.html?ovl=1",
+   "probe": "test/headless/costco-address-ovl.js",
+   "want": "z=04524 a=서울특별시 중구 을지로 79 d=101동 1001호 open=false alerts=0 reason="
+  },
+  {
+   "id": "X:twitter",
+   "page": "/test/twitter.html",
+   "probe": "test/headless/twitter.js",
+   "want": "{\"filled\":4,\"check\":2,\"twitter\":\"https://x.com/test-user\",\"linkedin\":\"https://www.linkedin.com/in/test-user\",\"github\":\"https://github.com/test-user\",\"portfolio\":\"https://test-user.example.com\",\"companyTwitter\":\"\",\"twitterUsername\":\"\"}"
+  },
+  {
+   "id": "X:ashby-location",
+   "page": "/test/ashby-location.html",
+   "probe": "test/headless/ashby-location.js",
+   "want": "{\"result\":\"1/0\",\"value\":\"Seoul, South Korea\"}"
+  },
+  {
+   "id": "X:ashby-education",
+   "page": "/test/ashby-education.html",
+   "probe": "test/headless/ashby-education.js",
+   "want": "{\"result\":\"8/0\",\"picked\":{\"hs-start-month\":\"March\",\"hs-start-year\":\"2015\",\"hs-end-month\":\"February\",\"hs-end-year\":\"2018\",\"uni-start-month\":\"March\",\"uni-start-year\":\"2018\",\"uni-end-month\":\"February\",\"uni-end-year\":\"2025\"}}"
+  },
+  {
+   "id": "kli-address.html?closed=1",
+   "page": "/test/kli-address.html?closed=1",
+   "probe": "test/headless/kli-address.js",
+   "want": "{\"filled\":2,\"check\":0,\"addressSearch\":false,\"searchRecognized\":false,\"searchedQuery\":true,\"sampleHasDetail\":true,\"addressFilled\":true,\"detailFilled\":true,\"modalDetailFilled\":true,\"savedDetailEvent\":true,\"confirmedSave\":true}"
+  },
+  {
+   "id": "kli-address.html?slow=1",
+   "page": "/test/kli-address.html?slow=1",
+   "probe": "test/headless/kli-address.js",
+   "want": "{\"filled\":2,\"check\":0,\"addressSearch\":false,\"searchRecognized\":false,\"searchedQuery\":true,\"sampleHasDetail\":true,\"addressFilled\":true,\"detailFilled\":true,\"modalDetailFilled\":true,\"savedDetailEvent\":true,\"confirmedSave\":true}"
+  },
+  {
+   "id": "kli-address.html?multiple=1",
+   "page": "/test/kli-address.html?multiple=1",
+   "probe": "test/headless/kli-address-ambiguous.js",
+   "want": "{\"check\":1,\"addressSearch\":true,\"reason\":\"같은 우편번호 결과가 여러 개여서 자동 선택하지 않았습니다.\",\"addressUnchanged\":true,\"modalStillOpen\":true}"
+  },
+  {
+   "id": "kli-address-frame.html",
+   "page": "/test/kli-address-frame.html",
+   "probe": "test/headless/kli-address-frame.js",
+   "want": "{\"filled\":2,\"parentFallback\":true,\"pickerDone\":true,\"addressFilled\":true,\"detailFilled\":true}"
+  },
+  {
+   "id": "kli-address-open-frame.html",
+   "page": "/test/kli-address-open-frame.html",
+   "probe": "test/headless/kli-address-open-frame.js",
+   "want": "{\"openRequested\":true,\"pickerDone\":true,\"addressFilled\":true,\"detailFilled\":true}"
+  },
+  {
+   "id": "google-aria.html",
+   "page": "/test/google-aria.html",
+   "probe": "test/headless/google-aria.js",
+   "want": "{\"ariaScan\":[\"-\",\"-\",\"-\"],\"check\":3,\"yellow\":3,\"teachable\":3}"
+  },
+  {
+   "id": "teach.html",
+   "page": "/test/teach.html",
+   "probe": "test/headless/teach.js",
+   "inject": true,
+   "want": "{\"firstCheck\":1,\"mappedFilled\":2,\"value\":\"홍길동\",\"radioChecked\":true,\"fingerprint\":\"[\\\"[\\\\\\\"input\\\\\\\",\\\\\\\"text\\\\\\\",\\\\\\\"custom-field\\\\\\\",\\\\\\\"custom-field\\\\\\\",\\\\\\\"추가항목|추가항목\\\\\\\",\\\\\\\"\\\\\\\"]\\\",0]\"}"
+  },
+  {
+   "id": "cert-search-row.html",
+   "page": "/test/cert-search-row.html",
+   "probe": "test/headless/cert-search-row.js",
+   "want": "{\"filled\":3,\"issuer\":\"가짜 발급기관 B\",\"number\":\"FAKE-222\",\"date\":\"2024.05.06\"}"
+  },
+  {
+   "id": "koreg-timing.html",
+   "page": "/test/koreg-timing.html",
+   "probe": "test/headless/koreg-timing.js",
+   "want": "{\"filled\":1,\"validationAlerts\":0,\"eventOrderOk\":true}"
+  },
+  {
+   "id": "kli-address.html?prefilled",
+   "page": "/test/kli-address.html",
+   "probe": "test/headless/kli-address-prefilled.js",
+   "want": "{\"filled\":2,\"check\":0,\"addressSearch\":false,\"addressFilled\":true,\"detailFilled\":true}"
+  },
+  {
+   "id": "kli-address.html?wrongzip",
+   "page": "/test/kli-address.html?wrongzip=1",
+   "probe": "test/headless/kli-address-no-zip.js",
+   "want": "{\"check\":1,\"addressSearch\":true,\"reason\":\"내 우편번호와 일치하는 검색 결과가 없습니다.\",\"addressUnchanged\":true,\"modalStillOpen\":true}"
+  },
+  {
+   "id": "school-search.html",
+   "page": "/test/school-search.html",
+   "probe": "test/headless/school-search.js",
+   "want": "테스트고등학교,ok,2015.03,2018.02,region=서울특별시,track=인문계열,status=졸업,dayNight=주간 / 테스트대학교,ok,2018.03,2024.02,track=자연계열,degree=학사,admission=편입,status=졸업,campus=본교 registered=0 result=11/0+0/0"
+  },
+  {
+   "id": "school-search.html?opt=div",
+   "page": "/test/school-search.html?opt=div",
+   "probe": "test/headless/school-search.js",
+   "want": "테스트고등학교,ok,2015.03,2018.02,region=서울특별시,track=인문계열,status=졸업,dayNight=주간 / 테스트대학교,ok,2018.03,2024.02,track=자연계열,degree=학사,admission=편입,status=졸업,campus=본교 registered=0 result=11/0+0/0"
+  },
+  {
+   "id": "school-search.html?opt=down",
+   "page": "/test/school-search.html?opt=down",
+   "probe": "test/headless/school-search.js",
+   "want": "테스트고등학교,ok,2015.03,2018.02,region=서울특별시,track=인문계열,status=졸업,dayNight=주간 / 테스트대학교,ok,2018.03,2024.02,track=자연계열,degree=학사,admission=편입,status=졸업,campus=본교 registered=0 result=11/0+0/0"
+  },
+  {
+   "id": "school-search.html?order=univ",
+   "page": "/test/school-search.html?order=univ",
+   "probe": "test/headless/school-search.js",
+   "want": "테스트대학교,ok,2018.03,2024.02,track=자연계열,degree=학사,admission=편입,status=졸업,campus=본교 / 테스트고등학교,ok,2015.03,2018.02,region=서울특별시,track=인문계열,status=졸업,dayNight=주간 registered=0 result=11/0+0/0"
+  },
+  {
+   "id": "school-search.html?dup=1",
+   "page": "/test/school-search.html?dup=1",
+   "probe": "test/headless/school-search.js",
+   "want": "-,check,2015.03,2018.02,region=서울특별시,track=인문계열,status=졸업,dayNight=주간 / -,check,2018.03,2024.02,track=자연계열,degree=학사,admission=편입,status=졸업,campus=본교 registered=0 result=9/2+0/1"
+  },
+  {
+   "id": "school-search.html?none=1",
+   "page": "/test/school-search.html?none=1",
+   "probe": "test/headless/school-search.js",
+   "want": "-,check,2015.03,2018.02,region=서울특별시,track=인문계열,status=졸업,dayNight=주간 / 테스트대학교,ok,2018.03,2024.02,track=자연계열,degree=학사,admission=편입,status=졸업,campus=본교 registered=0 result=10/1+0/1"
+  },
+  {
+   "id": "io-gate.html",
+   "page": "/test/io-gate.html",
+   "probe": "test/headless/io-gate.js",
+   "want": "refused=0000000 pressed=3333 confirm=01 submits=0 values=//xy"
+  },
+  {
+   "id": "agree-all.html",
+   "page": "/test/agree-all.html",
+   "probe": "test/headless/agree-all.js",
+   "want": "on=all,c1,Y,c3,N2 clicks=all,c2,N2 checked=1 already=0 disabled=0 optional=2 only=true"
+  },
+  {
+   "id": "agree-all.html?all=none",
+   "page": "/test/agree-all.html?all=none",
+   "probe": "test/headless/agree-all.js",
+   "want": "on=c1,Y,c3 clicks=c1,c3,Y checked=3 already=0 disabled=0 optional=2 only=false"
+  },
+  {
+   "id": "agree-all.html?all=lock",
+   "page": "/test/agree-all.html?all=lock",
+   "probe": "test/headless/agree-all.js",
+   "want": "on=c1,Y,c3 clicks=c1,c3,Y checked=3 already=0 disabled=1 optional=2 only=false"
+  },
+  {
+   "id": "agree-all.html?all=long",
+   "page": "/test/agree-all.html?all=long",
+   "probe": "test/headless/agree-all.js",
+   "want": "on=all,c1,Y,c3 clicks=all,c1,c3,Y checked=4 already=0 disabled=0 optional=2 only=false"
+  },
+  {
+   "id": "agree-all.html?all=mine",
+   "page": "/test/agree-all.html?all=mine",
+   "probe": "test/headless/agree-all.js",
+   "want": "on=all,c1,c2,Y,c3,N2 clicks=all,N2 checked=1 already=0 disabled=0 optional=1 only=true"
+  }
+ ],
+ "deep": [
+  "/test/admission-mixed.html",
+  "/test/admission.html",
+  "/test/ashby-education.html",
+  "/test/ashby-location.html",
+  "/test/blur-wipe.html",
+  "/test/cert-name-gate.html",
+  "/test/cert-search-row.html",
+  "/test/certs.html",
+  "/test/certs2.html",
+  "/test/choices.html",
+  "/test/chosun.html",
+  "/test/cj.html",
+  "/test/content-rules.html",
+  "/test/costco-address.html",
+  "/test/costco-address.html?danger=1",
+  "/test/costco-address.html?multi=1",
+  "/test/costco-address.html?ovl=1",
+  "/test/edu.html",
+  "/test/emailcheck.html",
+  "/test/focuscheck.html",
+  "/test/form.html",
+  "/test/gh-education.html",
+  "/test/google-aria.html",
+  "/test/google-heading.html",
+  "/test/greenhouse-name.html",
+  "/test/greenhouse-source.html",
+  "/test/greeting-address.html",
+  "/test/greeting-address.html?names=1",
+  "/test/jobaba-rrn.html",
+  "/test/kcmf-phone.html",
+  "/test/kei.html",
+  "/test/kli-address-frame.html",
+  "/test/kli-address-open-frame.html",
+  "/test/kli-address.html",
+  "/test/kli-address.html?closed=1",
+  "/test/kli-address.html?multiple=1",
+  "/test/kli-address.html?slow=1",
+  "/test/kli-address.html?wrongzip=1",
+  "/test/kli-name.html",
+  "/test/kmu-recruiter.html",
+  "/test/kmu-recruiter.html?discharge-open=1",
+  "/test/kmu-recruiter.html?plain=1",
+  "/test/kordi-contact.html",
+  "/test/kordi-email.html",
+  "/test/kordi-email.html?direct=1",
+  "/test/kordi-email.html?open=1",
+  "/test/koreg-timing.html",
+  "/test/kyonggi-basic.html",
+  "/test/kyonggi-basic.html?type=1",
+  "/test/kyonggi-login.html",
+  "/test/late-dropdown.html",
+  "/test/lh-address.html",
+  "/test/mui.html",
+  "/test/mui2.html",
+  "/test/ninehire.html",
+  "/test/nmc-mobile.html",
+  "/test/period.html",
+  "/test/photo.html",
+  "/test/questions.html",
+  "/test/react-select.html",
+  "/test/recruitee.html",
+  "/test/recruiter-birth.html",
+  "/test/recruiter-birth.html?ats=1&keep=1",
+  "/test/recruiter-birth.html?keep=1",
+  "/test/recruiter-birth.html?nocal=1",
+  "/test/recruiter.html",
+  "/test/residence.html",
+  "/test/rule-postcodify.html",
+  "/test/rule-rest.html",
+  "/test/school-search.html",
+  "/test/school-search.html?order=univ",
+  "/test/section-blank.html",
+  "/test/sensitive.html",
+  "/test/sewc.html",
+  "/test/sewc.html?a1label=1",
+  "/test/sewc.html?zipdiff=1",
+  "/test/sks.html",
+  "/test/submit-guard.html",
+  "/test/sunmoon-join.html",
+  "/test/sunmoon.html",
+  "/test/teach-demo.html",
+  "/test/teach.html",
+  "/test/toggles.html",
+  "/test/trinity.html",
+  "/test/twitter.html",
+  "/test/visual-label.html",
+  "/test/widget-registry.html",
+  "/test/yeonsung-frame.html",
+  "/test/yeonsung.html",
+  "/test/ym-date.html"
+ ]
+}

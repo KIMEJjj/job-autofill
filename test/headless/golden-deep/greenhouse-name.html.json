@@ -1,0 +1,136 @@
+{
+ "first": {
+  "filled": 2,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 0,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:input:legal_first_name_korean ¦ 길동 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"legal_first_name_korean\\\",\\\"legal_first_name_korean\\\",\\\"legalfirstname(korean)|legalfirstname(korean)\\\",\\\"\\\"]\",0]",
+  "1:input:legal_last_name_korean ¦ 홍 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"legal_last_name_korean\\\",\\\"legal_last_name_korean\\\",\\\"legallastname(korean)|legallastname(korean)\\\",\\\"\\\"]\",0]",
+  "2:input:preferred_first_name ¦ GILDONG ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"preferred_first_name\\\",\\\"preferred_first_name\\\",\\\"preferredfirstname|preferredfirstname\\\",\\\"\\\"]\",0]",
+  "3:input:preferred_first_name_english ¦ GILDONG ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"preferred_first_name_english\\\",\\\"preferred_first_name_english\\\",\\\"preferredfirstname(english)|preferredfirstname\\\",\\\"\\\"]\",0]"
+ ],
+ "값2": [
+  "0:input:legal_first_name_korean ¦ 길동 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"legal_first_name_korean\\\",\\\"legal_first_name_korean\\\",\\\"legalfirstname(korean)|legalfirstname(korean)\\\",\\\"\\\"]\",0]",
+  "1:input:legal_last_name_korean ¦ 홍 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"legal_last_name_korean\\\",\\\"legal_last_name_korean\\\",\\\"legallastname(korean)|legallastname(korean)\\\",\\\"\\\"]\",0]",
+  "2:input:preferred_first_name ¦ GILDONG ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"preferred_first_name\\\",\\\"preferred_first_name\\\",\\\"preferredfirstname|preferredfirstname\\\",\\\"\\\"]\",0]",
+  "3:input:preferred_first_name_english ¦ GILDONG ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"preferred_first_name_english\\\",\\\"preferred_first_name_english\\\",\\\"preferredfirstname(english)|preferredfirstname\\\",\\\"\\\"]\",0]"
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "legal_first_name_korean",
+   "인식": "name",
+   "근거": "korean-legal-name",
+   "결과": "채움",
+   "칸설명": "Legal First Name (Korean) | Legal First Name (Korean)"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "legal_last_name_korean",
+   "인식": "name",
+   "근거": "korean-legal-name",
+   "결과": "채움",
+   "칸설명": "Legal Last Name (Korean) | Legal Last Name (Korean)"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "preferred_first_name",
+   "인식": "nameEn",
+   "근거": "preferred-first-name",
+   "결과": "채움",
+   "칸설명": "Preferred First Name | Preferred First Name"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "preferred_first_name_english",
+   "인식": "nameEn",
+   "근거": "preferred-first-name",
+   "결과": "채움",
+   "칸설명": "Preferred First Name (English) | Preferred First Name"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "legal_first_name_korean",
+   "인식": "name",
+   "근거": "korean-legal-name",
+   "결과": "채움",
+   "칸설명": "Legal First Name (Korean) | Legal First Name (Korean)"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "legal_last_name_korean",
+   "인식": "name",
+   "근거": "korean-legal-name",
+   "결과": "채움",
+   "칸설명": "Legal Last Name (Korean) | Legal Last Name (Korean)"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "preferred_first_name",
+   "인식": "nameEn",
+   "근거": "preferred-first-name",
+   "결과": "채움",
+   "칸설명": "Preferred First Name | Preferred First Name"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "preferred_first_name_english",
+   "인식": "nameEn",
+   "근거": "preferred-first-name",
+   "결과": "채움",
+   "칸설명": "Preferred First Name (English) | Preferred First Name"
+  }
+ ]
+}

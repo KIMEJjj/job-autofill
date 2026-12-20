@@ -13,5 +13,5 @@
 <div class="row"><div class="th">학위구분</div><div class="td"><label><input type="radio" name="graduateSchool[0].degreeTypeCode" value="M">석사</label><label><input type="radio" name="graduateSchool[0].degreeTypeCode" value="D">박사</label></div></div></div>
 <h3 class="tit">경력사항</h3><div class="row"><div class="th">고용형태</div><div class="td"><select name="career[0].careerCriteriaCodeSn"><option value="">선택</option><option>정규직</option><option>인턴</option></select></div></div>
 <script>document.querySelectorAll('[name="highschool.graduationTypeCode"]').forEach(r=>r.addEventListener('change',()=>{document.getElementById('hsMore').style.display='';}));</script>
-<script src="../schema.js"></script><script src="../alias.js"></script><script src="../qnet.js"></script><script src="../fill.js"></script><script src="sample.js"></script>
+<script src="../schema.js"></script><script src="../alias.js"></script><script src="../qnet.js"></script><script src="engine.js"></script><script src="sample.js"></script>
 <script>window.SAMPLE.career[0].type='인턴';</script>

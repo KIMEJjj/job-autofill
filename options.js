@@ -18,6 +18,14 @@ function inputFor(f, value) {
   }
   el.dataset.key = f.key;
   el.value = value || '';
+  // 가려서 표시할 항목(주민등록번호): 비밀번호처럼 가리고 '보기'를 누르는 동안만 보임
+  if (f.secret && el.tagName === 'INPUT') {
+    el.type = 'password'; el.autocomplete = 'off';
+    const show = document.createElement('button'); show.type = 'button'; show.textContent = '보기'; show.style.cssText = 'margin-left:6px;padding:2px 8px';
+    const on = () => { el.type = 'text'; }, off = () => { el.type = 'password'; };
+    show.addEventListener('pointerdown', on); ['pointerup', 'pointerleave', 'blur'].forEach(ev => show.addEventListener(ev, off));
+    const lab = document.createElement('label'); lab.append(f.label, el, show); return lab;
+  }
   if (el.tagName === 'SELECT' && el.selectedIndex < 0) el.selectedIndex = 0; // 빈 선택지가 없는 목록(주민등록지)은 첫 선택지가 기본
   const lab = document.createElement('label');
   lab.append(f.label, el);
@@ -114,6 +122,8 @@ function photoSection(value) {
 async function saveProfile() {
   await PubVault.save(collect());
 }
+// 저장하려는데 잠겨 있었으면, 고친 내용을 잠깐 들고 있다가 잠금 해제 직후 저장(다시 불러오며 고친 내용이 사라지지 않게)
+let pendingSave = null;
 
 function collect() {
   const p = {};
@@ -149,7 +159,13 @@ function showGate(mode) {
   $('pass1').focus();
   $('gateKc').classList.add('hidden');
   if (mode === 'unlock' && window.chrome && chrome.runtime && chrome.runtime.sendNativeMessage) PubVault.keychainStatus().then(k => { if (k.ok && k.hasKey) $('gateKc').classList.remove('hidden'); });
+  $('gateUndo').classList.add('hidden');
+  if (mode === 'unlock') PubVault.hasPrev().then(h => { if (h) $('gateUndo').classList.remove('hidden'); });
 }
+// 백업을 가져왔는데 그 백업의 잠금 암호를 모를 때: 가져오기 전 정보로 되돌림
+$('gateUndo').onclick = async () => {
+  if (await PubVault.restorePrev()) { $('gateUndo').classList.add('hidden'); $('gateMsg').textContent = '가져오기 전 정보로 되돌렸습니다. 원래 잠금 암호로 풀어 주세요.'; }
+};
 $('gateKc').onclick = async () => {
   $('gateMsg').textContent = 'Touch ID 또는 Mac 암호를 확인해 주세요…';
   const r = await chrome.runtime.sendMessage({ type: 'keychainUnlock' });
@@ -185,6 +201,7 @@ async function showApp() {
   $('gate').classList.add('hidden');
   $('app').classList.remove('hidden');
   refreshKc();
+  if (pendingSave) { const p = pendingSave; pendingSave = null; try { await PubVault.save(p); flash('잠금을 풀고 저장했습니다'); } catch {} }
   render(await PubVault.load());
 }
 
@@ -205,7 +222,10 @@ $('gateBtn').onclick = async () => {
     const k = await PubVault.keychainStatus();
     if (k.ok && k.hasKey) { $('gateMsg').textContent = '키체인 열쇠도 새로 저장합니다. Touch ID를 확인해 주세요…'; await PubVault.keychainSave(); }
   }
-  else await PubVault.create(p1);
+  else {
+    try { await PubVault.create(p1); }
+    catch { showGate('unlock'); $('gateMsg').textContent = '이미 암호화된 정보가 있습니다. 그 잠금 암호로 풀어 주세요.'; return; }
+  }
   showApp();
   flash(gateMode === 'change' ? '암호를 바꿨습니다' : '암호화했습니다');
 };
@@ -213,7 +233,10 @@ $('gateBtn').onclick = async () => {
 
 $('save').onclick = async () => {
   try { await saveProfile(); flash('암호화해 저장했습니다'); }
-  catch { showGate('unlock'); }
+  catch (e) {
+    if (e && e.message === 'locked') { pendingSave = collect(); showGate('unlock'); }
+    else flash('저장하지 못했습니다: ' + ((e && e.message) || '알 수 없는 오류'));
+  }
 };
 $('lock').onclick = async () => { await PubVault.lock(); formEl.innerHTML = ''; showGate('unlock'); };
 $('changePass').onclick = async () => { await saveProfile(); showGate('change'); };
@@ -236,9 +259,10 @@ $('importFile').onchange = async (e) => {
   if (!file) return;
   let data;
   try { data = JSON.parse(await file.text()); } catch { flash('파일 형식이 맞지 않습니다'); return; }
+  if (data && data.ct && !PubVault.isVault(data)) { flash('백업 파일이 손상되어 가져올 수 없습니다'); return; }
   if (PubVault.isVault(data)) {
-    if (!confirm('지금 저장된 정보를 이 백업으로 바꿉니다. 백업을 만들 때의 잠금 암호가 필요합니다. 계속할까요?')) return;
-    await PubVault.importVault(data);
+    if (!confirm('지금 저장된 정보를 이 백업으로 바꿉니다. 백업을 만들 때의 잠금 암호가 필요합니다. 암호가 맞지 않으면 잠금 화면에서 가져오기 전으로 되돌릴 수 있습니다. 계속할까요?')) return;
+    try { await PubVault.importVault(data); } catch { flash('백업 파일 형식이 맞지 않습니다'); return; }
     formEl.innerHTML = '';
     showGate('unlock');
   } else {
@@ -271,8 +295,9 @@ function placeItem(listKey, values, nameKey) {
   if (!row) { row = listRow(list, {}); box.appendChild(row); }
   return fillRow(row, values);
 }
-document.body.insertAdjacentHTML('beforeend', '<input type="file" id="photoFile" accept="image/*" multiple hidden>');
-document.getElementById('photoFile').onchange = async (e) => {
+// 자격증 사진 글자 인식용 파일 칸. 증명사진 칸(#photoFile)과 id가 겹치면 '파일 선택'이 증명사진 창을 열어서 다른 id를 씀
+document.body.insertAdjacentHTML('beforeend', '<input type="file" id="ocrFile" accept="image/*" multiple hidden>');
+document.getElementById('ocrFile').onchange = async (e) => {
   const files = [...e.target.files];
   e.target.value = '';
   if (files.length) processPhotos(files);
@@ -298,7 +323,7 @@ function makeDropZone() {
     if (files.length) processPhotos(files);
     else document.getElementById('ocrStatus').textContent = '이미지 파일(jpg, png 등)만 올릴 수 있습니다.';
   });
-  z.querySelector('#dropPick').onclick = (e) => { e.stopPropagation(); document.getElementById('photoFile').click(); };
+  z.querySelector('#dropPick').onclick = (e) => { e.stopPropagation(); document.getElementById('ocrFile').click(); };
   return z;
 }
 // 붙여넣기: 상자가 선택돼 있거나 입력칸이 아닌 곳에서 이미지일 때만. 입력칸의 글자 붙여넣기는 그대로

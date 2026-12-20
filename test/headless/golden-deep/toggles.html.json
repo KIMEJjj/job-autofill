@@ -1,0 +1,208 @@
+{
+ "first": {
+  "filled": 4,
+  "check": 1,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 2,
+  "check": 1,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:input:disYn ¦ ✓ ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"disYn\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "1:input:disYn ¦  ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"disYn\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "2:select:disLevel ¦  ¦ check ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"disLevel\\\",\\\"\\\",\\\"대상\\\",\\\"\\\"]\",0]",
+  "3:input:vetYn ¦ ✓ ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"vetYn\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "4:input:vetYn ¦  ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"vetYn\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "6:button: ¦ 군필 ¦ ok ¦ ",
+  "7:button: ¦ 미필 ¦  ¦ ",
+  "8:button: ¦ 면제 ¦  ¦ ",
+  "9:button: ¦ 비대상 ¦  ¦ ",
+  "10:button: ¦ 남 ¦ ok ¦ ",
+  "11:button: ¦ 여 ¦  ¦ ",
+  "12:button: ¦ 저장 ¦  ¦ ",
+  "13:button: ¦ 제출하기 ¦  ¦ "
+ ],
+ "값2": [
+  "0:input:disYn ¦ ✓ ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"disYn\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "1:input:disYn ¦  ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"disYn\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "2:select:disLevel ¦  ¦ check ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"disLevel\\\",\\\"\\\",\\\"대상\\\",\\\"\\\"]\",0]",
+  "3:input:vetYn ¦ ✓ ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"vetYn\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "4:input:vetYn ¦  ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"vetYn\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "6:button: ¦ 군필 ¦ ok ¦ ",
+  "7:button: ¦ 미필 ¦  ¦ ",
+  "8:button: ¦ 면제 ¦  ¦ ",
+  "9:button: ¦ 비대상 ¦  ¦ ",
+  "10:button: ¦ 남 ¦ ok ¦ ",
+  "11:button: ¦ 여 ¦  ¦ ",
+  "12:button: ¦ 저장 ¦  ¦ ",
+  "13:button: ¦ 제출하기 ¦  ¦ "
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "disYn",
+   "인식": "disability",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "비대상대상 | 장애여부"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "disYn",
+   "인식": "-",
+   "근거": "",
+   "결과": "채움",
+   "칸설명": "비대상 | 비대상"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "disLevel",
+   "인식": "-",
+   "근거": "",
+   "결과": "확인 필요",
+   "칸설명": "대상"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "vetYn",
+   "인식": "veteran",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "비대상대상 | 보훈여부"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "vetYn",
+   "인식": "veteran",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "비대상대상 | 보훈여부"
+  },
+  {
+   "모양": "buttons",
+   "종류": "buttons:군필/미필/면제/비대상",
+   "name": "",
+   "인식": "버튼묶음",
+   "근거": "",
+   "결과": "채움",
+   "칸설명": "병역사항"
+  },
+  {
+   "모양": "buttons",
+   "종류": "buttons:남/여",
+   "name": "",
+   "인식": "버튼묶음",
+   "근거": "",
+   "결과": "채움",
+   "칸설명": "성별"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "disYn",
+   "인식": "disability",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "비대상대상 | 장애여부"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "disYn",
+   "인식": "-",
+   "근거": "",
+   "결과": "채움",
+   "칸설명": "비대상 | 비대상"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "disLevel",
+   "인식": "-",
+   "근거": "",
+   "결과": "확인 필요",
+   "칸설명": "대상"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "vetYn",
+   "인식": "veteran",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "비대상대상 | 보훈여부"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "vetYn",
+   "인식": "veteran",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "비대상대상 | 보훈여부"
+  },
+  {
+   "모양": "buttons",
+   "종류": "buttons:군필/미필/면제/비대상",
+   "name": "",
+   "인식": "버튼묶음",
+   "근거": "",
+   "결과": "채움",
+   "칸설명": "병역사항"
+  },
+  {
+   "모양": "buttons",
+   "종류": "buttons:남/여",
+   "name": "",
+   "인식": "버튼묶음",
+   "근거": "",
+   "결과": "채움",
+   "칸설명": "성별"
+  }
+ ]
+}

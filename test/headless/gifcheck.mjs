@@ -2,12 +2,12 @@
 // 사용: node test/headless/gifcheck.mjs <gif 경로(서버 기준, 예: /demo/a.gif)> <출력 폴더> [장면 번호들]
 import fs from 'fs'; import { spawn } from 'child_process';
 const [,, gif, out, pick = ''] = process.argv; const port = 9381; const sleep = ms => new Promise(r => setTimeout(r, ms));
-const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=/private/tmp/claude-501/cdpprof${Date.now()}`, 'about:blank'], { stdio: 'ignore' });
+const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=/private/tmp/claude-501/cdpprof${process.pid}-${Date.now()}`, 'about:blank'], { stdio: 'ignore' });
 let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${port}/json`)).json(); break; } catch { await sleep(250); } }
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
 let id = 0; const pend = {}; ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id && pend[m.id]) { pend[m.id](m); delete pend[m.id]; } };
 const send = (method, params = {}) => new Promise(r => { const i = ++id; pend[i] = r; ws.send(JSON.stringify({ id: i, method, params })); });
-await send('Page.navigate', { url: 'http://127.0.0.1:8765/test/headless/gifenc.html' }); await sleep(800);
+await send('Page.navigate', { url: `http://127.0.0.1:${process.env.WEB || 8765}/test/headless/gifenc.html` }); await sleep(800);
 const r = await send('Runtime.evaluate', { expression: `(async () => {
   const buf = await (await fetch(${JSON.stringify(encodeURI(gif))})).arrayBuffer();
   const dec = new ImageDecoder({ data: buf, type: 'image/gif' }); await dec.tracks.ready;

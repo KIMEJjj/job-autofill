@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8"><title>학교를 검색해서 고르는 학력 화면 (recruiter 새 화면형)</title>
+<style>.pop{position:absolute;background:#fff;border:1px solid #999;z-index:9}.seg button[aria-pressed=true]{color:green}</style>
+<!-- 사용자가 준 칸 목록(값 없음)과 화면 모양으로 만듦. 학교 목록 항목의 태그는 확인하지 못해 ?opt=li|div|down 세 가지로 시험 -->
+<h2>학력사항</h2><div id="root"></div>
+<script>
+const Q = new URLSearchParams(location.search), OPT = Q.get('opt') || 'li';
+const SCHOOLS = ['가나고등학교', '테스트고등학교', '테스트여자고등학교', '테스트대학교', '테스트대학교 대학원', '샘플대학교', '첫째대학교'];
+const svg = '<svg width="16" height="16"><rect width="16" height="16"/></svg>';
+const seg = (k, xs) => `<div class="seg" data-k="${k}">${xs.map((x, i) => `<div><button type="button" aria-pressed="${i === 0}"><p>${x}</p></button></div>`).join('')}</div>`;
+const row = (t, h) => `<div class="css-lnhj11"><div><span>${t}</span><span>*</span></div><div>${h}</div></div>`;
+const search = '<div class="css-mjs2vf"><div class="ats-flex"><div class="w">' + svg + '<input class="ats-outline-none enable" placeholder="학교명을 검색해주세요." type="text"></div></div></div>';
+const dd = (k, ph, xs) => `<div class="ats-inline-flex ats-relative"><button type="button" class="ats-flex dd" data-k="${k}" data-x="${xs.join('|')}"><p>${ph}</p>${svg}</button></div>`;
+const dates = '<input type="text" placeholder="입학일" class="s"> – <input type="text" placeholder="졸업일" class="e">';
+const SIDO = ['서울특별시', '부산광역시', '경기도', '충청북도'];
+const high = row('졸업구분', seg('status', ['졸업', '졸업예정', '중퇴', '검정고시'])) + row('학교정보', search + dd('region', '학교 소재지를 선택해주세요.', SIDO) + dd('track', '계열을 선택해주세요.', ['인문계열', '자연계열', '예체능계열', '전문계']) + seg('dayNight', ['주간', '야간'])) + row('재학기간', dates + seg('y', ['2 년', '3 년']));
+const univ = row('학위구분', seg('degree', ['전문학사', '학사'])) + row('입학구분', seg('admission', ['입학', '편입'])) + row('졸업구분', seg('status', ['졸업', '졸업예정', '수료', '중퇴', '휴학', '재학'])) + row('학교정보', search + seg('campus', ['본교', '분교'])) + row('재학기간', dates) + row('학과계열', dd('track', '학과계열을 선택해주세요.', ['인문계열', '공학계열', '자연계열']));
+const order = Q.get('order') === 'univ' ? [univ, high] : [high, univ];
+root.innerHTML = order.map(h => `<section class="blk">${h}</section>`).join('') + '<button type="button">+ 고등학교</button>';
+window.registered = 0;
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { b.closest('.seg').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', 'false')); b.setAttribute('aria-pressed', 'true'); });
+document.querySelectorAll('.dd').forEach(b => b.onclick = () => { const old = b.parentElement.querySelector('.pop'); if (old) return old.remove(); const u = document.createElement('ul'); u.className = 'pop'; b.dataset.x.split('|').forEach(t => { const li = document.createElement('li'); li.innerHTML = `<button type="button">${t}</button>`; li.firstChild.onclick = e => { e.stopPropagation(); b.querySelector('p').textContent = t; b.dataset.v = t; u.remove(); }; u.append(li); }); b.parentElement.append(u); });
+document.querySelectorAll('input[placeholder^="학교명"]').forEach(inp => {
+  const wrap = inp.closest('.css-mjs2vf'); let timer, picked = '';
+  const close = () => wrap.querySelectorAll('.pop').forEach(p => p.remove());
+  inp.addEventListener('input', () => { picked = ''; inp.dataset.ok = ''; clearTimeout(timer); close(); const q = inp.value.trim(); if (!q) return;
+    timer = setTimeout(() => { close(); const pop = document.createElement('div'); pop.className = 'pop';
+      const hits = SCHOOLS.filter(s => s.includes(q)); if (Q.get('dup') && hits.length) hits.push(hits[0]);
+      const add = (html, f) => { const li = document.createElement(OPT === 'li' ? 'li' : 'div'); li.innerHTML = OPT === 'li' ? `<button type="button">${html}</button>` : `<div><p>${html}</p></div>`; (OPT === 'li' ? li.firstChild : li).addEventListener(OPT === 'down' ? 'mousedown' : 'click', f); pop.append(li); };
+      hits.forEach(s => add(s, () => { picked = s; inp.value = s; inp.dataset.ok = s; close(); }));
+      add(`+ <span>'${q}'</span> 등록하기`, () => { window.registered++; close(); });
+      wrap.append(pop); }, 450); });
+  // 목록에서 고르지 않고 나가면 사이트가 글자를 지움
+  inp.addEventListener('blur', () => setTimeout(() => { if (!picked) { inp.value = ''; } }, 900));
+});
+</script>
+<script src="../schema.js"></script><script src="../alias.js"></script><script src="../qnet.js"></script><script src="sample.js"></script><script src="engine.js"></script>

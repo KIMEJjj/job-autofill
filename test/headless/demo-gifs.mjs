@@ -1,11 +1,12 @@
 // 기능별 시연 GIF 녹화(가짜 정보만 사용): 헤드리스 크롬에서 2배 해상도로 장면을 찍고 test/headless/gifenc.html로 GIF를 만듭니다.
-// 사용: node test/headless/demo-gifs.mjs <확장폴더> [만들 번호들, 예: 1,4]   (로컬 서버 8765 필요) → demo/*.gif
+// 사용: node test/headless/demo-gifs.mjs <확장폴더> [만들 번호들, 예: 1,4]   (로컬 서버 필요: 포트는 WEB, 기본 8765) → demo/*.gif
+import { engineFiles } from './engine-files.mjs';
 import fs from 'fs'; import { spawn } from 'child_process';
 const [,, dir, only = ''] = process.argv; const port = 9380;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const BASE = 'http://127.0.0.1:8765';
+const BASE = `http://127.0.0.1:${process.env.WEB || 8765}`;
 const VW = 1100, VH = 720;
-const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=/private/tmp/claude-501/cdpprof${Date.now()}`, `--window-size=${VW},${VH}`, '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
+const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=/private/tmp/claude-501/cdpprof${process.pid}-${Date.now()}`, `--window-size=${VW},${VH}`, '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
 let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${port}/json`)).json(); break; } catch { await sleep(250); } }
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
 let id = 0; const pend = {}; ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id && pend[m.id]) { pend[m.id](m); delete pend[m.id]; } };
@@ -78,7 +79,7 @@ async function dragFileAnim(label) {
 const DEMOS = {
   1: ['01-웹지원서-채우기', async () => {
     await go(`${BASE}/test/form.html`);
-    for (const f of ['schema.js', 'alias.js', 'qnet.js', 'test/sample.js', 'fill.js']) await ev(fs.readFileSync(dir + '/' + f, 'utf8'));
+    for (const f of engineFiles(dir, { profile: true })) await ev(fs.readFileSync(dir + '/' + f, 'utf8'));
     await ev(PROFILE);
     await cap('공공기관·기업 지원서 페이지를 엽니다', 1800);
     // 확장 팝업(안내서 그림)을 오른쪽 위에 띄움
@@ -106,7 +107,7 @@ const DEMOS = {
   }],
   3: ['03-웹지원서-사진첨부', async () => {
     await go(`${BASE}/test/photo.html`);
-    for (const f of ['schema.js', 'alias.js', 'qnet.js', 'test/sample.js', 'fill.js']) await ev(fs.readFileSync(dir + '/' + f, 'utf8'));
+    for (const f of engineFiles(dir, { profile: true })) await ev(fs.readFileSync(dir + '/' + f, 'utf8'));
     await ev(PROFILE);
     await cap('증명사진 칸과 서류 첨부 칸이 함께 있는 지원서(시험 페이지)', 1800);
     await ev(POPUP('06-popup'));
@@ -185,7 +186,7 @@ async function teachPage() {
   await go(`${BASE}/test/teach-demo.html`);
   // 녹화용: 닫힌 선택 창을 열어 볼 수 있게(확장 코드는 그대로), 연결 저장은 흉내
   await ev(`(() => { const o = Element.prototype.attachShadow; Element.prototype.attachShadow = function (x) { return o.call(this, { ...x, mode: 'open' }); }; window.chrome = { runtime: { sendMessage: async m => { window.__saved = m; return { ok: true }; } } }; return 1; })()`);
-  for (const f of ['schema.js', 'alias.js', 'qnet.js', 'test/sample.js', 'fill.js']) await ev(fs.readFileSync(dir + '/' + f, 'utf8'));
+  for (const f of engineFiles(dir, { profile: true })) await ev(fs.readFileSync(dir + '/' + f, 'utf8'));
   await ev(PROFILE);
 }
 DEMOS[8] = ['08-칸-알려주기(웹)', async () => {

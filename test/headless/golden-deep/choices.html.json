@@ -1,0 +1,216 @@
+{
+ "first": {
+  "filled": 6,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 0,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:input:g ¦ ✓ ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"g\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "1:input:g ¦  ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"g\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "2:select:mil ¦ A ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"mil\\\",\\\"\\\",\\\"병역구분\\\",\\\"\\\"]\",0]",
+  "3:select:vet ¦ N ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"vet\\\",\\\"\\\",\\\"보훈대상여부\\\",\\\"\\\"]\",0]",
+  "4:input:dis ¦  ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"dis\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "5:input:dis ¦ ✓ ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"dis\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "6:select:vet2 ¦ 비대상 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"vet2\\\",\\\"\\\",\\\"취업지원대상자\\\",\\\"\\\"]\",0]",
+  "7:select:dis2 ¦ 0 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"dis2\\\",\\\"\\\",\\\"장애인여부\\\",\\\"\\\"]\",0]"
+ ],
+ "값2": [
+  "0:input:g ¦ ✓ ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"g\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "1:input:g ¦  ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"g\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "2:select:mil ¦ A ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"mil\\\",\\\"\\\",\\\"병역구분\\\",\\\"\\\"]\",0]",
+  "3:select:vet ¦ N ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"vet\\\",\\\"\\\",\\\"보훈대상여부\\\",\\\"\\\"]\",0]",
+  "4:input:dis ¦  ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"dis\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "5:input:dis ¦ ✓ ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"dis\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "6:select:vet2 ¦ 비대상 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"vet2\\\",\\\"\\\",\\\"취업지원대상자\\\",\\\"\\\"]\",0]",
+  "7:select:dis2 ¦ 0 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"dis2\\\",\\\"\\\",\\\"장애인여부\\\",\\\"\\\"]\",0]"
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "g",
+   "인식": "gender",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "성별 | 성별"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "g",
+   "인식": "gender",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "성별 | 성별"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "mil",
+   "인식": "military",
+   "근거": "option-content",
+   "결과": "채움",
+   "칸설명": "병역구분"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "vet",
+   "인식": "veteran",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "보훈대상여부"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "dis",
+   "인식": "disability",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "장애여부 | 장애여부"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "dis",
+   "인식": "disability",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "장애여부 | 장애여부"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "vet2",
+   "인식": "veteran",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "취업지원대상자"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "dis2",
+   "인식": "disability",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "장애인 여부"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "g",
+   "인식": "gender",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "성별 | 성별"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "g",
+   "인식": "gender",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "성별 | 성별"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "mil",
+   "인식": "military",
+   "근거": "option-content",
+   "결과": "채움",
+   "칸설명": "병역구분"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "vet",
+   "인식": "veteran",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "보훈대상여부"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "dis",
+   "인식": "disability",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "장애여부 | 장애여부"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "dis",
+   "인식": "disability",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "장애여부 | 장애여부"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "vet2",
+   "인식": "veteran",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "취업지원대상자"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "dis2",
+   "인식": "disability",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "장애인 여부"
+  }
+ ]
+}

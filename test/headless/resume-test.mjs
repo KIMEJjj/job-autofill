@@ -1,14 +1,14 @@
 // 이력서 내보내기 시험: 설정 화면에서 가짜 프로필로 Word를 만들고, 인쇄 화면을 PDF로 저장 → test/docfill/out/
-// 사용: node test/headless/resume-test.mjs <확장폴더> [포트=9365]   (로컬 서버 8765 필요)
+// 사용: node test/headless/resume-test.mjs <확장폴더> [포트=9365]   (로컬 서버 필요: 포트는 WEB, 기본 8765)
 import fs from 'fs'; import { spawn } from 'child_process';
 const [,, dir, port = '9365'] = process.argv; const sleep = ms => new Promise(r => setTimeout(r, ms));
-const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=/private/tmp/claude-501/cdpprof${Date.now()}`, 'about:blank'], { stdio: 'ignore' });
-let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${port}/json`)).json(); break; } catch { await sleep(250); } }
+const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=/private/tmp/claude-501/cdpprof${process.pid}-${Date.now()}`, 'about:blank'], { stdio: 'ignore' });
+let tabs; for (let i = 0; i < 160; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${port}/json`)).json(); break; } catch { await sleep(250); } }
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
 let id = 0; const pend = {}; ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id && pend[m.id]) { pend[m.id](m); delete pend[m.id]; } };
 const send = (method, params = {}) => new Promise(r => { const i = ++id; pend[i] = r; ws.send(JSON.stringify({ id: i, method, params })); });
 const ev = async e => { const r = await send('Runtime.evaluate', { expression: e, awaitPromise: true, returnByValue: true }); return r.result.exceptionDetails ? { error: JSON.stringify(r.result.exceptionDetails).slice(0, 300) } : r.result.result.value; };
-await send('Page.navigate', { url: 'http://127.0.0.1:8765/options.html' }); await sleep(1500);
+await send('Page.navigate', { url: `http://127.0.0.1:${process.env.WEB || 8765}/options.html` }); await sleep(1500);
 const out = dir + '/test/docfill/out'; fs.mkdirSync(out, { recursive: true });
 const r = await ev(`(async () => {
   const s = document.createElement('script'); s.src = '/test/sample.js'; document.head.appendChild(s); await new Promise(z => s.onload = z);
@@ -37,10 +37,10 @@ if (r.error) { console.log(r.error); process.exit(1); }
 fs.writeFileSync(out + '/cv.docx', Buffer.from(r.b64, 'base64')); fs.writeFileSync(out + '/cv.html', r.html);
 fs.writeFileSync(out + '/cv_en.docx', Buffer.from(r.en.b64, 'base64')); fs.writeFileSync(out + '/cv_en.html', r.en.html);
 for (const f of ['cv', 'cv_en']) {
-  await send('Page.navigate', { url: `http://127.0.0.1:8765/test/docfill/out/${f}.html` }); await sleep(1200);
+  await send('Page.navigate', { url: `http://127.0.0.1:${process.env.WEB || 8765}/test/docfill/out/${f}.html` }); await sleep(1200);
   const pdf = await send('Page.printToPDF', { preferCSSPageSize: true, printBackground: true });
   fs.writeFileSync(`${out}/${f}.pdf`, Buffer.from(pdf.result.data, 'base64'));
 }
 console.log(JSON.stringify({ name: r.name, enName: r.en.name, status: r.status, pick: r.pick, twitter: r.twitter, twitterEn: r.twitterEn }));
-if (process.env.SHOT) { await send('Page.navigate', { url: 'http://127.0.0.1:8765/options.html' }); }
+if (process.env.SHOT) { await send('Page.navigate', { url: `http://127.0.0.1:${process.env.WEB || 8765}/options.html` }); }
 ws.close(); chrome.kill(); process.exit(0);

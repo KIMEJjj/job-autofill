@@ -315,9 +315,17 @@
   // ── 5. 사진 읽기 (여러 장 차례로) ──
   let worker = null;
   const base = (root.chrome && chrome.runtime && chrome.runtime.getURL) ? chrome.runtime.getURL('') : (root.PUBOCR_BASE || './');
+  // 작업자는 '만드는 중인 약속(promise)'을 기억함: 사진을 연달아 넣어도 작업자가 두 개 생기지 않고, 만들다 실패하면 다음에 새로 만듦.
+  // 1분 동안 안 쓰면 끝내서 메모리를 돌려줌
+  let idleTimer = null;
+  function idleLater() {
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(async () => { const ws = [worker, korWorker]; worker = korWorker = null; for (const p of ws) { try { const w = await p; if (w) await w.terminate(); } catch {} } }, 60000);
+  }
   async function getWorker(onProgress) {
+    clearTimeout(idleTimer);
     if (worker) return worker;
-    worker = await Tesseract.createWorker(['kor', 'eng'], 1, {
+    worker = Tesseract.createWorker(['kor', 'eng'], 1, {
       workerPath: base + 'lib/worker.min.js',
       corePath: base + 'lib/tesseract-core-simd-lstm.wasm.js',
       langPath: base + 'lib/lang',
@@ -326,28 +334,33 @@
       cacheMethod: 'none',
       logger: m => onProgress && m.status && onProgress({ stage: m.status, p: m.progress }),
     });
+    worker.catch(() => { worker = null; });
     return worker;
   }
   // 투명 배경은 흰색으로, 작은 이미지는 키워서(가로 2000px 기준, 최대 3배) 글자 인식률을 높임
   async function prepare(file) {
     const bmp = await createImageBitmap(file);
-    const scale = Math.min(3, Math.max(1, 2000 / bmp.width));
+    // 키우되 전체 화소는 1200만 이하로(긴 스크린샷·큰 사진이 메모리를 다 쓰지 않게)
+    const scale = Math.min(3, Math.max(1, 2000 / bmp.width), Math.sqrt(12e6 / (bmp.width * bmp.height)));
     const w = Math.round(bmp.width * scale), h = Math.round(bmp.height * scale);
     const c = (typeof OffscreenCanvas !== 'undefined') ? new OffscreenCanvas(w, h) : Object.assign(document.createElement('canvas'), { width: w, height: h });
     const g = c.getContext('2d');
     g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h);
     g.imageSmoothingQuality = 'high';
     g.drawImage(bmp, 0, 0, w, h);
+    if (bmp.close) bmp.close();
     const blob = c.convertToBlob ? await c.convertToBlob({ type: 'image/png' }) : await new Promise(r => c.toBlob(r, 'image/png'));
     return { blob, width: w };
   }
   let korWorker = null;
   async function getKorWorker() {
+    clearTimeout(idleTimer);
     if (korWorker) return korWorker;
-    korWorker = await Tesseract.createWorker('kor', 1, {
+    korWorker = Tesseract.createWorker('kor', 1, {
       workerPath: base + 'lib/worker.min.js', corePath: base + 'lib/tesseract-core-simd-lstm.wasm.js',
       langPath: base + 'lib/lang', workerBlobURL: false, gzip: true, cacheMethod: 'none',
     });
+    korWorker.catch(() => { korWorker = null; });
     return korWorker;
   }
   async function readImages(files, onProgress) {
@@ -374,6 +387,7 @@
         out.push({ file: files[i].name || `사진 ${i + 1}`, items: [], error: String(e && e.message || e) });
       }
     }
+    idleLater();
     return out;
   }
 

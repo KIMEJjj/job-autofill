@@ -8,4 +8,4 @@ document.querySelector('[name=eid]').addEventListener('blur',chk); document.quer
 const pchk=()=>{ const v=['p1','p2','p3'].map(n=>document.querySelector(`[name=${n}]`).value); if(v[0]&&(!v[1]||!v[2])) ALERTS.push('휴대폰 번호를 확인하세요'); };
 document.querySelector('[name=p1]').addEventListener('blur',pchk);
 </script>
-<script src="../schema.js"></script><script src="../alias.js"></script><script src="../qnet.js"></script><script src="../fill.js"></script><script src="sample.js"></script>
+<script src="../schema.js"></script><script src="../alias.js"></script><script src="../qnet.js"></script><script src="engine.js"></script><script src="sample.js"></script>

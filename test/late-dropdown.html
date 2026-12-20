@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><title>late dropdown</title>
+<style>.menu{display:none}.menu.open{display:block}</style>
+<div><label>성명</label><input name="nm" id="nm"></div>
+<table><tr><th>병역구분</th><td><label><input type="radio" name="mil" value="1">군필</label> <label><input type="radio" name="mil" value="2">미필</label></td></tr></table>
+<div id="slot"></div>
+<script>
+document.querySelectorAll('[name=mil]').forEach(r=>r.addEventListener('change',()=>setTimeout(()=>{ if(slot.innerHTML) return;
+ slot.innerHTML='<div><label>군별</label><div><button type="button" id="dd" aria-expanded="false"><p>군별을 선택해주세요.</p><svg width="10" height="10"><rect width="10" height="10"/></svg></button><ul class="menu" id="mn"><li><button type="button">육군</button></li><li><button type="button">해군</button></li><li><button type="button">공군</button></li></ul></div></div>';
+ dd.onclick=()=>{mn.classList.toggle('open');}; mn.querySelectorAll('button').forEach(b=>b.onclick=()=>{dd.querySelector('p').textContent=b.textContent;dd.dataset.v=b.textContent;mn.classList.remove('open');}); },200)));
+</script>
+<script src="../schema.js"></script><script src="../alias.js"></script><script src="../qnet.js"></script><script src="sample.js"></script><script src="engine.js"></script>

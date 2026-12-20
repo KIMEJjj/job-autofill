@@ -1,0 +1,258 @@
+{
+ "first": {
+  "filled": 6,
+  "check": 1,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 0,
+  "check": 1,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:select:x1 ¦ 육군 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"x1\\\",\\\"\\\",\\\"구분1\\\",\\\"\\\"]\",0]",
+  "1:select:x2 ¦ 고졸 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"x2\\\",\\\"\\\",\\\"항목a\\\",\\\"\\\"]\",0]",
+  "2:select:x3 ¦ 졸업 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"x3\\\",\\\"\\\",\\\"상태\\\",\\\"\\\"]\",0]",
+  "3:select:x4 ¦ 군필 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"x4\\\",\\\"\\\",\\\"b\\\",\\\"\\\"]\",0]",
+  "4:select:x5 ¦  ¦ check ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"x5\\\",\\\"\\\",\\\"최종학력\\\",\\\"\\\"]\",0]",
+  "5:input:edu9 ¦  ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"edu9\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "6:input:edu9 ¦  ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"edu9\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "7:input:edu9 ¦ ✓ ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"edu9\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "8:select:uni ¦ Test University ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"uni\\\",\\\"\\\",\\\"whichuniversityareyoucurrentlyattendingordidyoulastattend?\\\",\\\"\\\"]\",0]",
+  "9:input:mystery ¦ 비밀값123 ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"mystery\\\",\\\"\\\",\\\"비밀값123|알수없는칸\\\",\\\"\\\"]\",0]",
+  "10:button: ¦ 찾기 ¦  ¦ "
+ ],
+ "값2": [
+  "0:select:x1 ¦ 육군 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"x1\\\",\\\"\\\",\\\"구분1\\\",\\\"\\\"]\",0]",
+  "1:select:x2 ¦ 고졸 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"x2\\\",\\\"\\\",\\\"항목a\\\",\\\"\\\"]\",0]",
+  "2:select:x3 ¦ 졸업 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"x3\\\",\\\"\\\",\\\"상태\\\",\\\"\\\"]\",0]",
+  "3:select:x4 ¦ 군필 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"x4\\\",\\\"\\\",\\\"b\\\",\\\"\\\"]\",0]",
+  "4:select:x5 ¦  ¦ check ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"x5\\\",\\\"\\\",\\\"최종학력\\\",\\\"\\\"]\",0]",
+  "5:input:edu9 ¦  ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"edu9\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "6:input:edu9 ¦  ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"edu9\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "7:input:edu9 ¦ ✓ ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"edu9\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "8:select:uni ¦ Test University ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"uni\\\",\\\"\\\",\\\"whichuniversityareyoucurrentlyattendingordidyoulastattend?\\\",\\\"\\\"]\",0]",
+  "9:input:mystery ¦ 비밀값123 ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"mystery\\\",\\\"\\\",\\\"비밀값123|알수없는칸\\\",\\\"\\\"]\",0]",
+  "10:button: ¦ 찾기 ¦  ¦ "
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "x1",
+   "인식": "militaryBranch",
+   "근거": "option-content",
+   "결과": "채움",
+   "칸설명": "구분1"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "x2",
+   "인식": "education.level",
+   "근거": "option-content",
+   "결과": "채움",
+   "칸설명": "항목A"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "x3",
+   "인식": "education.status",
+   "근거": "option-content",
+   "결과": "채움",
+   "칸설명": "상태"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "x4",
+   "인식": "military",
+   "근거": "option-content",
+   "결과": "채움",
+   "칸설명": "B"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "x5",
+   "인식": "-",
+   "근거": "",
+   "결과": "확인 필요",
+   "칸설명": "최종학력"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "edu9",
+   "인식": "finalEdu",
+   "근거": "final-edu-radio",
+   "결과": "채움",
+   "칸설명": "학력사항 기재* | 학력사항 기재*"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "edu9",
+   "인식": "finalEdu",
+   "근거": "final-edu-radio",
+   "결과": "채움",
+   "칸설명": "학력사항 기재* | 학력사항 기재*"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "edu9",
+   "인식": "finalEdu",
+   "근거": "final-edu-radio",
+   "결과": "채움",
+   "칸설명": "학력사항 기재* | 학력사항 기재*"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "uni",
+   "인식": "lastUniversity",
+   "근거": "school-list",
+   "결과": "채움",
+   "칸설명": "Which university are you currently attending or did you last attend?"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "mystery",
+   "인식": "-",
+   "근거": "",
+   "결과": "못 알아봄",
+   "칸설명": "비밀값123 | 알수없는칸"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "x1",
+   "인식": "militaryBranch",
+   "근거": "option-content",
+   "결과": "채움",
+   "칸설명": "구분1"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "x2",
+   "인식": "education.level",
+   "근거": "option-content",
+   "결과": "채움",
+   "칸설명": "항목A"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "x3",
+   "인식": "education.status",
+   "근거": "option-content",
+   "결과": "채움",
+   "칸설명": "상태"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "x4",
+   "인식": "military",
+   "근거": "option-content",
+   "결과": "채움",
+   "칸설명": "B"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "x5",
+   "인식": "-",
+   "근거": "",
+   "결과": "확인 필요",
+   "칸설명": "최종학력"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "edu9",
+   "인식": "finalEdu",
+   "근거": "final-edu-radio",
+   "결과": "채움",
+   "칸설명": "학력사항 기재* | 학력사항 기재*"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "edu9",
+   "인식": "finalEdu",
+   "근거": "final-edu-radio",
+   "결과": "채움",
+   "칸설명": "학력사항 기재* | 학력사항 기재*"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "edu9",
+   "인식": "finalEdu",
+   "근거": "final-edu-radio",
+   "결과": "채움",
+   "칸설명": "학력사항 기재* | 학력사항 기재*"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "uni",
+   "인식": "lastUniversity",
+   "근거": "school-list",
+   "결과": "채움",
+   "칸설명": "Which university are you currently attending or did you last attend?"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "mystery",
+   "인식": "-",
+   "근거": "",
+   "결과": "못 알아봄",
+   "칸설명": "비밀값123 | 알수없는칸"
+  }
+ ]
+}

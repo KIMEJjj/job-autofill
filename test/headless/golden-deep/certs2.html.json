@@ -1,0 +1,156 @@
+{
+ "first": {
+  "filled": 5,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 0,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:input:b_n1 ¦ 컴퓨터활용능력 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"b_n1\\\",\\\"\\\",\\\"자격증명\\\",\\\"certificates\\\"]\",0]",
+  "1:select:b_g1 ¦ 1급 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"b_g1\\\",\\\"\\\",\\\"등급\\\",\\\"certificates\\\"]\",0]",
+  "2:input:b_i1 ¦ 대한상공회의소 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"b_i1\\\",\\\"\\\",\\\"발급기관\\\",\\\"certificates\\\"]\",0]",
+  "3:select:c_n1 ¦ 컴활 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"c_n1\\\",\\\"\\\",\\\"자격종류\\\",\\\"certificates\\\"]\",0]",
+  "4:select:c_g1 ¦ 심화 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"c_g1\\\",\\\"\\\",\\\"급수\\\",\\\"certificates\\\"]\",0]"
+ ],
+ "값2": [
+  "0:input:b_n1 ¦ 컴퓨터활용능력 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"b_n1\\\",\\\"\\\",\\\"자격증명\\\",\\\"certificates\\\"]\",0]",
+  "1:select:b_g1 ¦ 1급 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"b_g1\\\",\\\"\\\",\\\"등급\\\",\\\"certificates\\\"]\",0]",
+  "2:input:b_i1 ¦ 대한상공회의소 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"b_i1\\\",\\\"\\\",\\\"발급기관\\\",\\\"certificates\\\"]\",0]",
+  "3:select:c_n1 ¦ 컴활 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"c_n1\\\",\\\"\\\",\\\"자격종류\\\",\\\"certificates\\\"]\",0]",
+  "4:select:c_g1 ¦ 심화 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"c_g1\\\",\\\"\\\",\\\"급수\\\",\\\"certificates\\\"]\",0]"
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "b_n1",
+   "인식": "certificates.name",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "자격증명"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "b_g1",
+   "인식": "certificates.grade",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "등급"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "b_i1",
+   "인식": "certificates.issuer",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "발급기관"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "c_n1",
+   "인식": "certificates.name",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "자격종류"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "c_g1",
+   "인식": "certificates.grade",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "급수"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "b_n1",
+   "인식": "certificates.name",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "자격증명"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "b_g1",
+   "인식": "certificates.grade",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "등급"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "b_i1",
+   "인식": "certificates.issuer",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "발급기관"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "c_n1",
+   "인식": "certificates.name",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "자격종류"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "c_g1",
+   "인식": "certificates.grade",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "급수"
+  }
+ ]
+}

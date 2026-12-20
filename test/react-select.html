@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><title>React 선택 목록 (Greenhouse형)</title>
+<!-- react-select처럼 실제 키 입력(isTrusted)에만 열리고, 고르면 single-value가 생김. 학교는 글자를 쳐야 후보를 불러옴 -->
+<h2>Education</h2>
+<div><label for="school--0">School*</label><div class="select__control"><input id="school--0" type="text" role="combobox" aria-expanded="false"></div></div>
+<div><label for="degree--0">Degree*</label><div class="select__control"><input id="degree--0" type="text" role="combobox" aria-expanded="false"></div></div>
+<div><label for="start-month--0">Start date month</label><div class="select__control"><input id="start-month--0" type="text" role="combobox" aria-expanded="false"></div></div>
+<button type="submit" onclick="window.submits++">Submit application</button>
+<script>
+window.submits = 0;
+const DATA = { 'school--0': ['Sample University', 'Test University', 'Test University Hospital'], 'degree--0': ['High School', "Associate's Degree", "Bachelor's Degree", "Master's Degree"], 'start-month--0': ['January', 'February', 'March', 'April'] };
+for (const i of document.querySelectorAll('[role=combobox]')) {
+  const c = i.parentElement, asyncList = i.id === 'school--0'; let box = null, timer;
+  const close = () => { if (box) box.remove(); box = null; i.removeAttribute('aria-controls'); i.setAttribute('aria-expanded', 'false'); };
+  const open = q => { close(); box = document.createElement('div'); box.id = 'react-select-' + i.id + '-listbox'; i.setAttribute('aria-controls', box.id); i.setAttribute('aria-expanded', 'true');
+    const xs = asyncList && !q ? [] : DATA[i.id].filter(x => x.toLowerCase().includes(q.toLowerCase()));
+    xs.forEach((x, k) => { const o = document.createElement('div'); o.id = `react-select-${i.id}-option-${k}`; o.setAttribute('role', 'option'); o.textContent = x;
+      o.onclick = () => { c.querySelectorAll('.select__single-value').forEach(e => e.remove()); const v = document.createElement('div'); v.className = 'select__single-value'; v.textContent = x; c.prepend(v); i.value = ''; close(); }; box.append(o); });
+    if (!xs.length) box.textContent = 'Type to search'; c.after(box); };
+  i.addEventListener('keydown', e => { if (!e.isTrusted) return; if (e.key === 'ArrowDown') open(i.value); if (e.key === 'Escape') close(); });
+  i.addEventListener('input', e => { if (!e.isTrusted) { i.value = ''; return; } clearTimeout(timer); timer = setTimeout(() => open(i.value), asyncList ? 600 : 50); });
+}
+</script>
+<script src="../schema.js"></script><script src="../alias.js"></script><script src="../qnet.js"></script><script src="sample.js"></script><script src="engine.js"></script>

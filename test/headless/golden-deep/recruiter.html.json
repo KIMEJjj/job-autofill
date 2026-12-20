@@ -1,0 +1,176 @@
+{
+ "first": {
+  "filled": 6,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 0,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:input:name ¦ 홍길동 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"name\\\",\\\"name\\\",\\\"성명\\\",\\\"\\\"]\",0]",
+  "1:input:mobile1 ¦ 010 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"mobile1\\\",\\\"mobile1\\\",\\\"휴대전화|휴대전화첫번째자리\\\",\\\"\\\"]\",0]",
+  "2:input:mobile2 ¦ 1234 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"mobile2\\\",\\\"mobile2\\\",\\\"휴대전화두번째자리\\\",\\\"\\\"]\",0]",
+  "3:input:mobile3 ¦ 5678 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"mobile3\\\",\\\"mobile3\\\",\\\"휴대전화세번째자리\\\",\\\"\\\"]\",0]",
+  "4:input:email ¦ testuser@gmail.com ¦ ok ¦ [\"[\\\"input\\\",\\\"email\\\",\\\"email\\\",\\\"email\\\",\\\"이메일|이메일을입력해주세요.\\\",\\\"\\\"]\",0]",
+  "5:input:emailConfirm ¦ testuser@gmail.com ¦ ok ¦ [\"[\\\"input\\\",\\\"email\\\",\\\"emailConfirm\\\",\\\"emailConfirm\\\",\\\"이메일|이메일확인을위해다시한번입력해주세요.\\\",\\\"\\\"]\",0]"
+ ],
+ "값2": [
+  "0:input:name ¦ 홍길동 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"name\\\",\\\"name\\\",\\\"성명\\\",\\\"\\\"]\",0]",
+  "1:input:mobile1 ¦ 010 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"mobile1\\\",\\\"mobile1\\\",\\\"휴대전화|휴대전화첫번째자리\\\",\\\"\\\"]\",0]",
+  "2:input:mobile2 ¦ 1234 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"mobile2\\\",\\\"mobile2\\\",\\\"휴대전화두번째자리\\\",\\\"\\\"]\",0]",
+  "3:input:mobile3 ¦ 5678 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"mobile3\\\",\\\"mobile3\\\",\\\"휴대전화세번째자리\\\",\\\"\\\"]\",0]",
+  "4:input:email ¦ testuser@gmail.com ¦ ok ¦ [\"[\\\"input\\\",\\\"email\\\",\\\"email\\\",\\\"email\\\",\\\"이메일|이메일을입력해주세요.\\\",\\\"\\\"]\",0]",
+  "5:input:emailConfirm ¦ testuser@gmail.com ¦ ok ¦ [\"[\\\"input\\\",\\\"email\\\",\\\"emailConfirm\\\",\\\"emailConfirm\\\",\\\"이메일|이메일확인을위해다시한번입력해주세요.\\\",\\\"\\\"]\",0]"
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "name",
+   "인식": "name",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "성명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "mobile1",
+   "인식": "phone",
+   "근거": "mobile-label",
+   "결과": "채움",
+   "칸설명": "휴대전화 | 휴대전화 첫번째 자리"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "mobile2",
+   "인식": "phone",
+   "근거": "mobile-label",
+   "결과": "채움",
+   "칸설명": "휴대전화 두번째 자리"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "mobile3",
+   "인식": "phone",
+   "근거": "mobile-label",
+   "결과": "채움",
+   "칸설명": "휴대전화 세번째 자리"
+  },
+  {
+   "모양": "input",
+   "종류": "input:email",
+   "name": "email",
+   "인식": "email",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "이메일 | 이메일을 입력해주세요."
+  },
+  {
+   "모양": "input",
+   "종류": "input:email",
+   "name": "emailConfirm",
+   "인식": "email",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "이메일 | 이메일 확인을 위해 다시 한번 입력해주세요."
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "name",
+   "인식": "name",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "성명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "mobile1",
+   "인식": "phone",
+   "근거": "mobile-label",
+   "결과": "채움",
+   "칸설명": "휴대전화 | 휴대전화 첫번째 자리"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "mobile2",
+   "인식": "phone",
+   "근거": "mobile-label",
+   "결과": "채움",
+   "칸설명": "휴대전화 두번째 자리"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "mobile3",
+   "인식": "phone",
+   "근거": "mobile-label",
+   "결과": "채움",
+   "칸설명": "휴대전화 세번째 자리"
+  },
+  {
+   "모양": "input",
+   "종류": "input:email",
+   "name": "email",
+   "인식": "email",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "이메일 | 이메일을 입력해주세요."
+  },
+  {
+   "모양": "input",
+   "종류": "input:email",
+   "name": "emailConfirm",
+   "인식": "email",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "이메일 | 이메일 확인을 위해 다시 한번 입력해주세요."
+  }
+ ]
+}

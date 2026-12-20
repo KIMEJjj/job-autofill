@@ -33,7 +33,8 @@
   }
 
   const Vault = {
-    isVault: v => !!(v && v.ct && v.iv && v.salt),
+    // 형식 검사: 세 값이 모두 base64이고 salt 16바이트·iv 12바이트여야 함(깨진 백업을 넣어 잠금 해제 자체가 멈추지 않게)
+    isVault: v => { try { return !!(v && typeof v.ct === 'string' && unb64(v.salt).length === 16 && unb64(v.iv).length === 12 && unb64(v.ct).length > 16); } catch { return false; } },
     async state() {
       const { vault, profile } = await chrome.storage.local.get(['vault', 'profile']);
       if (!vault) return profile ? 'legacy' : 'empty';
@@ -41,6 +42,8 @@
     },
     // 처음 잠금 암호 정하기 (평문으로 남아 있던 옛 정보가 있으면 암호화해 옮기고 평문 삭제)
     async create(pass, initial) {
+      // 이미 암호화된 정보가 있으면 새로 만들지 않음(설정 창을 두 개 열었을 때 빈 정보로 덮어쓰는 일 방지)
+      if ((await chrome.storage.local.get('vault')).vault) throw new Error('exists');
       const salt = crypto.getRandomValues(new Uint8Array(16));
       const key = await deriveKey(pass, salt);
       const { profile } = await chrome.storage.local.get('profile');
@@ -51,9 +54,11 @@
     },
     async unlock(pass) {
       const { vault } = await chrome.storage.local.get('vault');
-      const key = await deriveKey(pass, unb64(vault.salt));
-      try { await decryptWith(key, vault); } catch { return false; } // 암호가 틀리면 GCM 검증 실패
+      if (!vault) return false;
+      let key;
+      try { key = await deriveKey(pass, unb64(vault.salt)); await decryptWith(key, vault); } catch { return false; } // 암호가 틀리면 GCM 검증 실패
       await keepKey(key);
+      await chrome.storage.local.remove('vaultPrev'); // 가져온 백업이 열렸으니 이전 정보 보관본은 지움
       return true;
     },
     async lock() { await chrome.storage.session.remove('vaultKey'); },
@@ -77,7 +82,20 @@
       await keepKey(key);
     },
     async exportVault() { const { vault } = await chrome.storage.local.get('vault'); return vault; },
-    async importVault(v) { await chrome.storage.local.set({ vault: v }); await chrome.storage.local.remove('profile'); await this.lock(); },
+    // 백업 가져오기: 형식이 맞을 때만. 기존 정보는 vaultPrev로 남겨 두었다가, 가져온 백업이 잠금 해제되면 지움(암호가 다른 백업이어도 되돌릴 수 있게)
+    async importVault(v) {
+      if (!this.isVault(v)) throw new Error('format');
+      const { vault: old, vaultPrev } = await chrome.storage.local.get(['vault', 'vaultPrev']);
+      await chrome.storage.local.set({ vault: v, ...(old && !vaultPrev ? { vaultPrev: old } : {}) });
+      await chrome.storage.local.remove('profile'); await this.lock();
+    },
+    async hasPrev() { return !!(await chrome.storage.local.get('vaultPrev')).vaultPrev; },
+    async restorePrev() {
+      const { vaultPrev } = await chrome.storage.local.get('vaultPrev');
+      if (!vaultPrev) return false;
+      await chrome.storage.local.set({ vault: vaultPrev }); await chrome.storage.local.remove('vaultPrev'); await this.lock();
+      return true;
+    },
   };
   // ── Mac 키체인 (도우미 프로그램 com.pubfill.keychain 을 통해, 꺼낼 때 Touch ID 또는 Mac 암호 확인) ──
   const HOST = 'com.pubfill.keychain';

@@ -9,12 +9,26 @@
 
 > **English:** A Chrome extension that autofills job application forms (Korean sites such as Greeting, Ninehire, recruiter.co.kr; global ATS such as Greenhouse, Lever, Ashby) and company .hwp/.docx templates. Your profile is encrypted locally (AES-256-GCM) and never leaves your computer. It never clicks submit.
 
-**할 수 있는 일:** 웹 지원서 채우기(국내 그리팅·나인하이어·recruiter·CJ·구글 설문, 해외 Greenhouse·Lever·Ashby) · 증명사진 자동 첨부(사진 칸만) · 회사 양식 파일 채우기(한글 .hwp·.hwpx, Word, PowerPoint, 미리보기 후 내려받기) · 내 이력서 내보내기(Word·PDF, 한국어·영문, 넣을 항목 고르기). 자세한 사용법은 `guide/안내서.md`(배포본에는 PDF)에 있습니다.
+## 할 수 있는 일
+
+| 기능 | 내용 |
+|---|---|
+| 웹 지원서 채우기 | 국내 그리팅·나인하이어·recruiter·CJ·구글 설문·대학과 공공기관 자체 지원서, 해외 Greenhouse·Lever·Ashby |
+| 눌러서 고르는 칸 | 목록·달력·버튼·주소 검색 창, **학교를 검색해 고르는 학력 칸** |
+| 동의 체크 | "전체 동의"가 있으면 그것만 누르고, **선택 동의는 체크하지 않음** |
+| 단축키 | 팝업을 열지 않고 채우기·잠금 해제·동의 체크 |
+| 증명사진 | 사진 칸에만 자동 첨부 |
+| 회사 양식 파일 | 한글(.hwp·.hwpx)·Word·PowerPoint 채우기, 미리보기 후 내려받기 |
+| 이력서 내보내기 | Word·PDF, 한국어·영문, 넣을 항목 고르기 |
+
+자세한 사용법은 `guide/안내서.md`(배포본에는 PDF)에 있습니다.
+
+## 개인정보
 
 - 내 정보는 잠금 암호로 전부 암호화(AES-256-GCM, PBKDF2 60만 회)되어 이 크롬 안에만 저장되며 인터넷으로 보내지 않습니다.
 - 잠금 암호는 어디에도 저장하지 않습니다. 잊어버리면 복구할 수 없습니다. 크롬을 닫으면 다시 잠깁니다.
-- 제출 버튼은 누르지 않습니다. 확인과 제출은 직접 합니다.
-- 주민등록번호, 인증번호, 비밀번호, 자기소개서 칸은 건드리지 않습니다.
+- 제출·접수·결제 버튼은 누르지 않습니다. 확인과 제출은 직접 합니다.
+- 주민등록번호 같은 민감 정보도 다른 내 정보처럼 암호화해 이 크롬 안에만 두고 채웁니다(설정 화면에서는 가려서 표시). 내 정보에 값이 없는 사이트 비밀번호·인증번호 칸과 자기소개서 칸은 채우지 않습니다.
 
 ## 설치 (1회)
 
@@ -31,6 +45,17 @@
 3. 확장 아이콘 → (크롬을 켠 뒤 처음이면 잠금 암호 입력) → **이 페이지 채우기**
 4. 초록 테두리 = 채운 칸, 노란 테두리 = 직접 확인할 빈 칸
 5. 내용 확인 → 자기소개서 작성 → 직접 제출
+
+### 단축키
+
+| 키 (Mac은 Alt 대신 Option) | 하는 일 |
+|---|---|
+| Alt + 1 | Touch ID·키체인으로 잠금 해제 |
+| Alt + 2 | 지금 화면의 빈 칸 채우기 |
+| Alt + 3 | 동의 체크(선택 동의 제외) |
+| Alt + Shift + A | 팝업 열기 |
+
+결과는 확장 아이콘의 숫자와, 아이콘에 마우스를 올리면 나오는 글로 알려 줍니다. 키가 안 먹으면 `chrome://extensions/shortcuts`에서 지정합니다.
 
 ## Touch ID · 키체인으로 잠금 해제
 
@@ -56,7 +81,7 @@
 ## 칸을 잘못 채우거나 못 채울 때
 
 확장 아이콘 → **칸 목록 복사 (값 제외)** → 이 저장소의 **Issues**에 사이트 주소와 함께 붙여 넣기.
-칸 이름과 구조만 복사되고 입력값은 포함되지 않습니다. 이 목록으로 인식 규칙(`schema.js`, `fill.js`)을 고칩니다.
+칸 이름과 구조만 복사되고 입력값은 포함되지 않습니다. 이 목록으로 인식 규칙(`schema.js`, `engine/rules.js`)을 고칩니다.
 같은 칸 이름을 다시 만나면 팝업의 **칸 알려 주기**로 직접 연결해 둘 수도 있습니다.
 
 ## 백업
@@ -76,7 +101,8 @@
 | `lib/` | 글자 인식 프로그램 tesseract.js 5.1.1과 한글·영문 데이터 (Apache-2.0, Mac 안에서만 실행) |
 | `background.js` | 키체인 잠금 해제 처리 (팝업이 닫혀도 완료) |
 | `native/` | Mac 키체인 도우미 프로그램(Swift)과 등록 스크립트 |
-| `fill.js` | 칸 찾기·입력 엔진 |
+| `engine/` | 칸 찾기·입력 엔진(구조는 `docs/설계/구조.md`) |
+| `fillflow.js` · `result-message.js` · `debugger-fill.js` | 채우기 흐름, 결과 문구, 실제 키 입력 |
 | `popup.html/js` | 아이콘 눌렀을 때 창 |
 | `options.html/js` | 내 정보 설정 화면(양식 채우기·이력서 내보내기·증명사진 포함) |
 | `docfill.js` | 회사 양식 파일(.hwp·.hwpx·.docx·.pptx) 채우기 |
@@ -84,9 +110,10 @@
 | `mappings.js` | 칸 알려 주기로 저장한 연결 목록 |
 | `guide/` | 그림 안내서(md·pdf) |
 | `demo/` | 기능별 시연 GIF(배포 제외) |
-| `test/` | 가짜 정보로 시험하는 가짜 지원서·양식, 헤드리스 시험 도구(`test/headless/README.md`), Touch ID 시험 화면(`touchid-test.html`) |
+| `test/` | 가짜 정보로 시험하는 가짜 지원서·양식, 헤드리스 시험 도구(`docs/절차/시험.md`), Touch ID 시험 화면(`touchid-test.html`) |
 | `LICENSE` · `THIRD_PARTY_NOTICES.md` · `SECURITY.md` | 라이선스(GPL-3.0), 함께 들어 있는 외부 저작물, 보안 원칙과 신고 방법 |
-| `AGENTS.md` · `CLAUDE.md` | AI 에이전트용 안내(원칙, 구조, 고치는 순서) |
+| `AGENTS.md` · `CLAUDE.md` · `GEMINI.md` | AI 에이전트용 안내(원칙과 읽을 곳) |
+| `docs/` | 구조, 기능, 절차, 결정, 교훈 |
 | `MAINTAINING.md` · `.github/` | 관리자 안내(합치기 판단·새 버전 올리기), 신고·제안 양식, 자동 원칙 검사 |
 
 ## 고치거나 기능을 보탤 때
@@ -100,8 +127,8 @@
 
 1. **개인정보 원칙을 지킵니다.** 외부 서버로 보내는 코드, 제출·로그인·본인인증 버튼을 누르는 코드, 암호화를 약하게 하는 코드는 받지 않습니다. (`SECURITY.md`)
 2. **가짜 정보로만 시험합니다.** 실제 이름·연락처·화면 캡처를 올리지 마세요. 시험 페이지는 `test/`에 가짜 지원서로 만듭니다.
-3. **전체 자동 시험을 통과해야 합니다.** `test/headless/all.sh` (크롬 필요, 원칙 검사 포함, 사용법은 `test/headless/README.md`)
-4. 버전을 올릴 때는 `manifest.json`의 version과 `fill.js`의 `ENGINE`을 함께 올립니다.
+3. **전체 자동 시험을 통과해야 합니다.** `test/headless/all.sh` (크롬 필요, 원칙 검사 포함, 사용법은 `docs/절차/시험.md`)
+4. 버전을 올릴 때는 `manifest.json`의 version과 `engine/base.js`의 `ENGINE`을 함께 올립니다.
 
 ## 라이선스
 

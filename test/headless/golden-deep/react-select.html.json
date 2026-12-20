@@ -1,0 +1,126 @@
+{
+ "first": {
+  "filled": 0,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [
+   "education.schoolEn=Test University",
+   "education.degree=학사",
+   "education.startMonth=March"
+  ],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 0,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [
+   "education.schoolEn=Test University",
+   "education.degree=학사",
+   "education.startMonth=March"
+  ],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:input:school--0 ¦  ¦  ¦ [\"[\\\"combobox\\\",\\\"text\\\",\\\"\\\",\\\"school--0\\\",\\\"school\\\",\\\"\\\"]\",0]",
+  "1:input:degree--0 ¦  ¦  ¦ [\"[\\\"combobox\\\",\\\"text\\\",\\\"\\\",\\\"degree--0\\\",\\\"degree\\\",\\\"\\\"]\",0]",
+  "2:input:start-month--0 ¦  ¦  ¦ [\"[\\\"combobox\\\",\\\"text\\\",\\\"\\\",\\\"start-month--0\\\",\\\"startdatemonth\\\",\\\"\\\"]\",0]",
+  "3:button: ¦ Submit application ¦  ¦ "
+ ],
+ "값2": [
+  "0:input:school--0 ¦  ¦  ¦ [\"[\\\"combobox\\\",\\\"text\\\",\\\"\\\",\\\"school--0\\\",\\\"school\\\",\\\"\\\"]\",0]",
+  "1:input:degree--0 ¦  ¦  ¦ [\"[\\\"combobox\\\",\\\"text\\\",\\\"\\\",\\\"degree--0\\\",\\\"degree\\\",\\\"\\\"]\",0]",
+  "2:input:start-month--0 ¦  ¦  ¦ [\"[\\\"combobox\\\",\\\"text\\\",\\\"\\\",\\\"start-month--0\\\",\\\"startdatemonth\\\",\\\"\\\"]\",0]",
+  "3:button: ¦ Submit application ¦  ¦ "
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "school--0",
+   "인식": "education.schoolEn",
+   "근거": "attr-list",
+   "결과": "건드리지 않음",
+   "칸설명": "School*"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "degree--0",
+   "인식": "education.degree",
+   "근거": "attr-list",
+   "결과": "건드리지 않음",
+   "칸설명": "Degree*"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "start-month--0",
+   "인식": "education.startMonth",
+   "근거": "attr-list",
+   "결과": "건드리지 않음",
+   "칸설명": "Start date month"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "school--0",
+   "인식": "education.schoolEn",
+   "근거": "attr-list",
+   "결과": "건드리지 않음",
+   "칸설명": "School*"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "degree--0",
+   "인식": "education.degree",
+   "근거": "attr-list",
+   "결과": "건드리지 않음",
+   "칸설명": "Degree*"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "start-month--0",
+   "인식": "education.startMonth",
+   "근거": "attr-list",
+   "결과": "건드리지 않음",
+   "칸설명": "Start date month"
+  }
+ ]
+}

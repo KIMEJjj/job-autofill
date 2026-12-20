@@ -1,0 +1,176 @@
+{
+ "first": {
+  "filled": 1,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 0,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:input:nm ¦ 홍길동 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"nm\\\",\\\"nm\\\",\\\"성명|성명\\\",\\\"\\\"]\",0]",
+  "1:input:phoneVerify ¦  ¦  ¦ [\"[\\\"input\\\",\\\"tel\\\",\\\"phoneVerify\\\",\\\"v1\\\",\\\"phoneverificationcode|phoneverificationcode\\\",\\\"\\\"]\",0]",
+  "2:input:authNo ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"authNo\\\",\\\"v2\\\",\\\"휴대폰|휴대폰\\\",\\\"\\\"]\",0]",
+  "3:input:mob ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"mob\\\",\\\"v3\\\",\\\"one-timecode|one-timecode\\\",\\\"\\\"]\",0]",
+  "4:input:hpChk ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"hpChk\\\",\\\"v4\\\",\\\"휴대폰번호|휴대폰번호|인증번호6자리\\\",\\\"\\\"]\",0]",
+  "5:input:smsCode ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"smsCode\\\",\\\"v5\\\",\\\"번호|번호\\\",\\\"\\\"]\",0]"
+ ],
+ "값2": [
+  "0:input:nm ¦ 홍길동 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"nm\\\",\\\"nm\\\",\\\"성명|성명\\\",\\\"\\\"]\",0]",
+  "1:input:phoneVerify ¦  ¦  ¦ [\"[\\\"input\\\",\\\"tel\\\",\\\"phoneVerify\\\",\\\"v1\\\",\\\"phoneverificationcode|phoneverificationcode\\\",\\\"\\\"]\",0]",
+  "2:input:authNo ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"authNo\\\",\\\"v2\\\",\\\"휴대폰|휴대폰\\\",\\\"\\\"]\",0]",
+  "3:input:mob ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"mob\\\",\\\"v3\\\",\\\"one-timecode|one-timecode\\\",\\\"\\\"]\",0]",
+  "4:input:hpChk ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"hpChk\\\",\\\"v4\\\",\\\"휴대폰번호|휴대폰번호|인증번호6자리\\\",\\\"\\\"]\",0]",
+  "5:input:smsCode ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"smsCode\\\",\\\"v5\\\",\\\"번호|번호\\\",\\\"\\\"]\",0]"
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "nm",
+   "인식": "name",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "성명 | 성명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:tel",
+   "name": "phoneVerify",
+   "인식": "(제외)",
+   "근거": "skip-words",
+   "결과": "제외",
+   "칸설명": "Phone verification code | Phone verification code"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "authNo",
+   "인식": "(제외)",
+   "근거": "sensitive-element",
+   "결과": "제외",
+   "칸설명": "휴대폰 | 휴대폰"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "mob",
+   "인식": "(제외)",
+   "근거": "skip-words",
+   "결과": "제외",
+   "칸설명": "One-time code | One-time code"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "hpChk",
+   "인식": "(제외)",
+   "근거": "sensitive-element",
+   "결과": "제외",
+   "칸설명": "휴대폰 번호 | 휴대폰 번호 | 인증번호 6자리"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "smsCode",
+   "인식": "(제외)",
+   "근거": "sensitive-element",
+   "결과": "제외",
+   "칸설명": "번호 | 번호"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "nm",
+   "인식": "name",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "성명 | 성명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:tel",
+   "name": "phoneVerify",
+   "인식": "(제외)",
+   "근거": "skip-words",
+   "결과": "제외",
+   "칸설명": "Phone verification code | Phone verification code"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "authNo",
+   "인식": "(제외)",
+   "근거": "sensitive-element",
+   "결과": "제외",
+   "칸설명": "휴대폰 | 휴대폰"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "mob",
+   "인식": "(제외)",
+   "근거": "skip-words",
+   "결과": "제외",
+   "칸설명": "One-time code | One-time code"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "hpChk",
+   "인식": "(제외)",
+   "근거": "sensitive-element",
+   "결과": "제외",
+   "칸설명": "휴대폰 번호 | 휴대폰 번호 | 인증번호 6자리"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "smsCode",
+   "인식": "(제외)",
+   "근거": "sensitive-element",
+   "결과": "제외",
+   "칸설명": "번호 | 번호"
+  }
+ ]
+}

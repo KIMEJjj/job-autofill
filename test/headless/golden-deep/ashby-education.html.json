@@ -1,0 +1,216 @@
+{
+ "first": {
+  "filled": 8,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 0,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:select:hs-start-month ¦ March ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"\\\",\\\"hs-start-month\\\",\\\"startdate\\\",\\\"\\\"]\",0]",
+  "1:select:hs-start-year ¦ 2015 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"\\\",\\\"hs-start-year\\\",\\\"startdate\\\",\\\"\\\"]\",0]",
+  "2:select:hs-end-month ¦ February ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"\\\",\\\"hs-end-month\\\",\\\"enddate\\\",\\\"\\\"]\",0]",
+  "3:select:hs-end-year ¦ 2018 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"\\\",\\\"hs-end-year\\\",\\\"enddate\\\",\\\"\\\"]\",0]",
+  "4:select:uni-start-month ¦ March ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"\\\",\\\"uni-start-month\\\",\\\"startdate\\\",\\\"\\\"]\",0]",
+  "5:select:uni-start-year ¦ 2018 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"\\\",\\\"uni-start-year\\\",\\\"startdate\\\",\\\"\\\"]\",0]",
+  "6:select:uni-end-month ¦ February ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"\\\",\\\"uni-end-month\\\",\\\"enddate\\\",\\\"\\\"]\",0]",
+  "7:select:uni-end-year ¦ 2025 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"\\\",\\\"uni-end-year\\\",\\\"enddate\\\",\\\"\\\"]\",0]"
+ ],
+ "값2": [
+  "0:select:hs-start-month ¦ March ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"\\\",\\\"hs-start-month\\\",\\\"startdate\\\",\\\"\\\"]\",0]",
+  "1:select:hs-start-year ¦ 2015 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"\\\",\\\"hs-start-year\\\",\\\"startdate\\\",\\\"\\\"]\",0]",
+  "2:select:hs-end-month ¦ February ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"\\\",\\\"hs-end-month\\\",\\\"enddate\\\",\\\"\\\"]\",0]",
+  "3:select:hs-end-year ¦ 2018 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"\\\",\\\"hs-end-year\\\",\\\"enddate\\\",\\\"\\\"]\",0]",
+  "4:select:uni-start-month ¦ March ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"\\\",\\\"uni-start-month\\\",\\\"startdate\\\",\\\"\\\"]\",0]",
+  "5:select:uni-start-year ¦ 2018 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"\\\",\\\"uni-start-year\\\",\\\"startdate\\\",\\\"\\\"]\",0]",
+  "6:select:uni-end-month ¦ February ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"\\\",\\\"uni-end-month\\\",\\\"enddate\\\",\\\"\\\"]\",0]",
+  "7:select:uni-end-year ¦ 2025 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"\\\",\\\"uni-end-year\\\",\\\"enddate\\\",\\\"\\\"]\",0]"
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "hs-start-month",
+   "인식": "education.startMonth",
+   "근거": "edu-date-selects",
+   "결과": "채움",
+   "칸설명": "Start Date"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "hs-start-year",
+   "인식": "education.startYear",
+   "근거": "edu-date-selects",
+   "결과": "채움",
+   "칸설명": "Start Date"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "hs-end-month",
+   "인식": "education.endMonth",
+   "근거": "edu-date-selects",
+   "결과": "채움",
+   "칸설명": "End Date"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "hs-end-year",
+   "인식": "education.endYear",
+   "근거": "edu-date-selects",
+   "결과": "채움",
+   "칸설명": "End Date"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "uni-start-month",
+   "인식": "education.startMonth",
+   "근거": "edu-date-selects",
+   "결과": "채움",
+   "칸설명": "Start Date"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "uni-start-year",
+   "인식": "education.startYear",
+   "근거": "edu-date-selects",
+   "결과": "채움",
+   "칸설명": "Start Date"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "uni-end-month",
+   "인식": "education.endMonth",
+   "근거": "edu-date-selects",
+   "결과": "채움",
+   "칸설명": "End Date"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "uni-end-year",
+   "인식": "education.endYear",
+   "근거": "edu-date-selects",
+   "결과": "채움",
+   "칸설명": "End Date"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "hs-start-month",
+   "인식": "education.startMonth",
+   "근거": "edu-date-selects",
+   "결과": "채움",
+   "칸설명": "Start Date"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "hs-start-year",
+   "인식": "education.startYear",
+   "근거": "edu-date-selects",
+   "결과": "채움",
+   "칸설명": "Start Date"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "hs-end-month",
+   "인식": "education.endMonth",
+   "근거": "edu-date-selects",
+   "결과": "채움",
+   "칸설명": "End Date"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "hs-end-year",
+   "인식": "education.endYear",
+   "근거": "edu-date-selects",
+   "결과": "채움",
+   "칸설명": "End Date"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "uni-start-month",
+   "인식": "education.startMonth",
+   "근거": "edu-date-selects",
+   "결과": "채움",
+   "칸설명": "Start Date"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "uni-start-year",
+   "인식": "education.startYear",
+   "근거": "edu-date-selects",
+   "결과": "채움",
+   "칸설명": "Start Date"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "uni-end-month",
+   "인식": "education.endMonth",
+   "근거": "edu-date-selects",
+   "결과": "채움",
+   "칸설명": "End Date"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "uni-end-year",
+   "인식": "education.endYear",
+   "근거": "edu-date-selects",
+   "결과": "채움",
+   "칸설명": "End Date"
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><title>blur wipe</title>
+<table><tr><th>성명</th><td><input name="nm" id="nm"></td></tr><tr><th>이메일</th><td><input name="email" id="email"></td></tr></table>
+<script>
+// 사이트가 입력 끝(blur) 때 실제 키 입력이 아니면 값을 지우는 구조
+for(const i of document.querySelectorAll('input')){let ok=false;i.addEventListener('input',e=>{if(e.isTrusted)ok=true;});i.addEventListener('blur',()=>{if(!ok)i.value='';});}
+</script>
+<script src="../schema.js"></script><script src="../alias.js"></script><script src="../qnet.js"></script><script src="sample.js"></script><script src="engine.js"></script>

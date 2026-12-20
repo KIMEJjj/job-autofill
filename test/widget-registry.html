@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>칸 모양 등록표: 칸 목록 복사·칸 알려 주기·결과 기록이 같은 칸을 봄</title>
+<style>.cl-combobox{display:inline-block;border:1px solid #999;padding:4px 8px;min-width:120px}</style></head><body>
+<h3>기본 정보</h3>
+<div><label for="nm">성명</label><input id="nm" name="nm" type="text"></div>
+<div><label for="cc">사원증 번호</label><input id="cc" name="badgeNo" type="text"></div>
+<!-- 구글 설문형 질문(이름표로 항목을 못 알아봄): 예전에는 칸 알려 주기 대상이 아니었음 -->
+<div role="listitem"><div>회사 동아리 활동 희망 여부</div>
+  <div role="radiogroup" aria-label="회사 동아리 활동 희망 여부"><div role="radio" aria-checked="false" data-value="예">예</div><div role="radio" aria-checked="false" data-value="아니오">아니오</div></div></div>
+<!-- eXbuilder6 목록(이름표로 항목을 못 알아봄): 예전에는 칸 알려 주기 대상이 아니었음 -->
+<div><span>희망 근무 형태</span><div class="cl-combobox" id="workType" title="희망 근무 형태"><div class="cl-text">--선택--</div><div class="cl-combobox-button" role="button">▼</div></div></div>
+<script src="../schema.js"></script><script src="../alias.js"></script><script src="../qnet.js"></script><script src="engine.js"></script><script src="sample.js"></script>
+</body></html>

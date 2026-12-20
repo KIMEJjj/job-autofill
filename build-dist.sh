@@ -9,7 +9,21 @@ mkdir -p dist
 # 새 버전 묶음을 다시 만들 때만 그 버전의 기존 산출물을 지우고, 다른 버전은 보존합니다.
 rm -rf "$OUT" "$PKG" "$PKG.zip"
 mkdir -p "$OUT"
-rsync -a --exclude '.git' --exclude '.claude/' --exclude 'test/' --exclude 'native/' --exclude 'dist/' --exclude 'guide/' --exclude 'touchid-test.*' --exclude 'build-dist.sh' --exclude '.DS_Store' --exclude '.gitignore' --exclude '.github/' --exclude 'MAINTAINING.md' --exclude 'README.md' --exclude '인수인계.md' --exclude '작업기록.md' --exclude 'AGENTS.md' --exclude 'AGENTS.local.md' --exclude 'CLAUDE.md' --exclude '발표자료/' --exclude 'demo/' ./ "$OUT/"
+# 넣을 것만 적음(새 폴더나 비공개 파일이 저절로 섞이지 않게). 확장이 쓰는 새 파일을 만들면 여기에 더함
+ROOT_FILES=(manifest.json popup.html popup.js options.html options.js mappings.js background.js fillflow.js result-message.js debugger-fill.js
+  schema.js alias.js qnet.js vault.js docfill.js resume.js ocr.js LICENSE SECURITY.md THIRD_PARTY_NOTICES.md)
+cp "${ROOT_FILES[@]}" "$OUT/"
+rsync -a --exclude '.DS_Store' engine lib "$OUT/"
+# 확장이 부르는 파일이 빠지면 멈춤
+python3 - "$OUT" <<'PY'
+import glob,json,os,re,sys
+out=sys.argv[1]; need=set()
+for h in glob.glob(out+'/*.html'): need|=set(re.findall(r'(?:src|href)="([^":]+)"',open(h,encoding='utf-8').read()))
+for j in glob.glob(out+'/*.js'): need|=set(re.findall(r"importScripts\('([^']+)'\)",open(j,encoding='utf-8').read()))
+need|={'engine/%s.js'%m for m in re.findall(r"'([a-z/-]+)'",re.search(r'MODULES = \[(.*?)\]',open(out+'/engine/files.js',encoding='utf-8').read(),re.S).group(1))}
+lost=[n for n in sorted(need) if not n.startswith('#') and not os.path.exists(os.path.join(out,n))]
+if lost: sys.exit('배포 묶음에 빠진 파일: '+', '.join(lost))
+PY
 python3 - "$OUT/manifest.json" <<'PY'
 import json,sys
 p=sys.argv[1]; m=json.load(open(p))

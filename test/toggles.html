@@ -15,4 +15,4 @@
 <form><div><span>제출</span><div><button>저장</button><button>제출하기</button></div></div></form>
 <script>document.querySelectorAll('.tg button').forEach(b=>b.addEventListener('click',()=>{b.parentElement.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');window.clicked=(window.clicked||[]).concat(b.textContent)}));
 document.querySelector('form').addEventListener('submit',e=>{e.preventDefault();window.SUBMITTED=true});</script>
-<script src="../schema.js"></script><script src="../alias.js"></script><script src="../qnet.js"></script><script src="../fill.js"></script><script src="sample.js"></script>
+<script src="../schema.js"></script><script src="../alias.js"></script><script src="../qnet.js"></script><script src="engine.js"></script><script src="sample.js"></script>

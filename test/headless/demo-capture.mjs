@@ -1,6 +1,7 @@
+import { engineFiles } from './engine-files.mjs';
 import fs from 'fs'; import { spawn } from 'child_process';
 const [,, dir, url, outdir] = process.argv;
-const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', '--remote-debugging-port=9340', `--user-data-dir=/private/tmp/claude-501/capprof${Date.now()}`, '--window-size=1280,860', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
+const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', '--remote-debugging-port=9340', `--user-data-dir=/private/tmp/claude-501/capprof${process.pid}-${Date.now()}`, '--window-size=1280,860', '--hide-scrollbars', 'about:blank'], { stdio: 'ignore' });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch('http://127.0.0.1:9340/json')).json(); break; } catch { await sleep(250); } }
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
@@ -11,7 +12,7 @@ let n = 0; const shot = async (label) => { const r = await send('Page.captureScr
 await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 860, deviceScaleFactor: 2, mobile: false });
 await send('Page.navigate', { url }); await sleep(6000);
 for (const f of ['schema.js', 'alias.js', 'qnet.js', 'test/sample.js']) await ev(fs.readFileSync(dir + '/' + f, 'utf8'));
-let fj = fs.readFileSync(dir + '/fill.js', 'utf8').replace("const sleep = ms => new Promise(r => setTimeout(r, ms));", "const sleep = ms => new Promise(r => setTimeout(r, ms * 3));").split("btn.click(); await sleep(250);").join("btn.scrollIntoView({ block: 'center' }); await sleep(250); btn.click(); await sleep(250);");
+let fj = engineFiles(dir).filter(f => f.startsWith('engine/')).map(f => fs.readFileSync(dir + '/' + f, 'utf8')).join('\n').replace("const sleep = ms => new Promise(r => setTimeout(r, ms));", "const sleep = ms => new Promise(r => setTimeout(r, ms * 3));").split("btn.click(); await sleep(250);").join("btn.scrollIntoView({ block: 'center' }); await sleep(250); btn.click(); await sleep(250);");
 await ev(fj);
 await ev("window.SAMPLE.militaryType = '현역병'");
 // 확장 팝업 모양(실제 popup.html과 같은 글자·배치)을 화면 오른쪽 위에 그림

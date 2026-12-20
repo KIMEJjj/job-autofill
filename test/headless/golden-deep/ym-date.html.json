@@ -1,0 +1,196 @@
+{
+ "first": {
+  "filled": 6,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 0,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:input:military.militaryTypeCode ¦  ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"military.militaryTypeCode\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "1:input:military.militaryTypeCode ¦ ✓ ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"military.militaryTypeCode\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "2:input:military.militaryStartDate ¦ 2019.05 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"military.militaryStartDate\\\",\\\"\\\",\\\"시작일|복무기간\\\",\\\"\\\"]\",0]",
+  "3:input:military.militaryEndDate ¦ 2020.11 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"military.militaryEndDate\\\",\\\"\\\",\\\"종료일|복무기간\\\",\\\"\\\"]\",0]",
+  "4:input:highschool.schoolName ¦ 테스트고등학교 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"highschool.schoolName\\\",\\\"\\\",\\\"학교명\\\",\\\"education\\\"]\",0]",
+  "5:input:highschool.entranceDate ¦ 2015.03 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"highschool.entranceDate\\\",\\\"\\\",\\\"입학일|재학기간|입학일\\\",\\\"education\\\"]\",0]",
+  "6:input:highschool.graduationDate ¦ 2018.02 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"highschool.graduationDate\\\",\\\"\\\",\\\"졸업일|재학기간|졸업일\\\",\\\"education\\\"]\",0]"
+ ],
+ "값2": [
+  "0:input:military.militaryTypeCode ¦  ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"military.militaryTypeCode\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "1:input:military.militaryTypeCode ¦ ✓ ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"military.militaryTypeCode\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "2:input:military.militaryStartDate ¦ 2019.05 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"military.militaryStartDate\\\",\\\"\\\",\\\"시작일|복무기간\\\",\\\"\\\"]\",0]",
+  "3:input:military.militaryEndDate ¦ 2020.11 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"military.militaryEndDate\\\",\\\"\\\",\\\"종료일|복무기간\\\",\\\"\\\"]\",0]",
+  "4:input:highschool.schoolName ¦ 테스트고등학교 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"highschool.schoolName\\\",\\\"\\\",\\\"학교명\\\",\\\"education\\\"]\",0]",
+  "5:input:highschool.entranceDate ¦ 2015.03 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"highschool.entranceDate\\\",\\\"\\\",\\\"입학일|재학기간|입학일\\\",\\\"education\\\"]\",0]",
+  "6:input:highschool.graduationDate ¦ 2018.02 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"highschool.graduationDate\\\",\\\"\\\",\\\"졸업일|재학기간|졸업일\\\",\\\"education\\\"]\",0]"
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "military.militaryTypeCode",
+   "인식": "military",
+   "근거": "name-hints",
+   "결과": "채움",
+   "칸설명": "병역구분 | 병역구분"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "military.militaryTypeCode",
+   "인식": "military",
+   "근거": "name-hints",
+   "결과": "채움",
+   "칸설명": "병역구분 | 병역구분"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "military.militaryStartDate",
+   "인식": "militaryStart",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "시작일 | 복무기간"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "military.militaryEndDate",
+   "인식": "militaryEnd",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "종료일 | 복무기간"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "highschool.schoolName",
+   "인식": "education.school",
+   "근거": "attr-list",
+   "결과": "채움",
+   "칸설명": "학교명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "highschool.entranceDate",
+   "인식": "education.start",
+   "근거": "attr-list",
+   "결과": "채움",
+   "칸설명": "입학일 | 재학기간 | 입학일"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "highschool.graduationDate",
+   "인식": "education.end",
+   "근거": "attr-list",
+   "결과": "채움",
+   "칸설명": "졸업일 | 재학기간 | 졸업일"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "military.militaryTypeCode",
+   "인식": "military",
+   "근거": "name-hints",
+   "결과": "채움",
+   "칸설명": "병역구분 | 병역구분"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "military.militaryTypeCode",
+   "인식": "military",
+   "근거": "name-hints",
+   "결과": "채움",
+   "칸설명": "병역구분 | 병역구분"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "military.militaryStartDate",
+   "인식": "militaryStart",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "시작일 | 복무기간"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "military.militaryEndDate",
+   "인식": "militaryEnd",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "종료일 | 복무기간"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "highschool.schoolName",
+   "인식": "education.school",
+   "근거": "attr-list",
+   "결과": "채움",
+   "칸설명": "학교명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "highschool.entranceDate",
+   "인식": "education.start",
+   "근거": "attr-list",
+   "결과": "채움",
+   "칸설명": "입학일 | 재학기간 | 입학일"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "highschool.graduationDate",
+   "인식": "education.end",
+   "근거": "attr-list",
+   "결과": "채움",
+   "칸설명": "졸업일 | 재학기간 | 졸업일"
+  }
+ ]
+}

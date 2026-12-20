@@ -1,4 +1,4 @@
-// 내 정보 항목 정의. 설정 화면(options.js)과 입력 엔진(fill.js)이 함께 씁니다.
+// 내 정보 항목 정의. 설정 화면(options.js)과 입력 엔진(engine/)이 함께 씁니다.
 // kw: 칸 옆 글자에 이 단어가 들어 있으면 이 항목으로 봅니다 (공백 무시, 소문자 비교)
 // ex: 이 단어가 들어 있으면 이 항목이 아닙니다
 // section: 학력·자격증처럼 화면의 구역 제목으로 구분해야 하는 항목
@@ -10,6 +10,8 @@
       { key: 'nameEn', label: '성명(영문)', kw: ['영문성명', '영문이름', '영문명', '성명(영문)', '이름(영문)', 'englishname'] },
       { key: 'nameHanja', label: '성명(한자)', kw: ['한자성명', '한자이름', '성명(한자)', '이름(한자)', '한문성명', '한문이름', '성명(한문)', '이름(한문)', '한자'] },
       { key: 'birth', label: '생년월일', type: 'date', kw: ['생년월일', '생일', 'birth'] },
+      // 주민등록번호: 다른 내 정보와 같이 암호화해 이 컴퓨터에만 저장하고 지원서 칸에 채움(밖으로 보내지 않음). 설정 화면에서는 가려서 표시(secret)
+      { key: 'rrn', label: '주민등록번호', type: 'rrn', secret: true, placeholder: '000000-0000000', kw: ['주민등록번호', '주민번호', '주민등록', 'residentregistrationnumber'], ex: ['생년월일', '주소', '우편', '등본', '거주', '소재지'] },
       { key: 'gender', label: '성별', type: 'select', choices: ['', '남', '여'], kw: ['성별'] },
       { key: 'nationality', label: '국적', placeholder: '대한민국', kw: ['국적', 'country', 'nationality'] },
       // 거주 국가(해외 지원서 'currently based' 질문): 저장하지 않고 채울 때 주소가 한국 주소면 '대한민국'으로 계산(fill.js derive)

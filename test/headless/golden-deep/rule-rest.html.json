@@ -1,0 +1,176 @@
+{
+ "first": {
+  "filled": 3,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 0,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:input:q_1 ¦ HONG GILDONG ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"q_1\\\",\\\"pn\\\",\\\"preferredname(ifapplicable)\\\",\\\"\\\"]\",0]",
+  "1:input:yr ¦ ✓ ¦ ok ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"yr\\\",\\\"\\\",\\\"\\\",\\\"career\\\"]\",0]",
+  "2:input:yr ¦  ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"yr\\\",\\\"\\\",\\\"\\\",\\\"career\\\"]\",0]",
+  "3:input:yr ¦  ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"yr\\\",\\\"\\\",\\\"\\\",\\\"career\\\"]\",0]",
+  "4:input:yr ¦  ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"yr\\\",\\\"\\\",\\\"\\\",\\\"career\\\"]\",0]",
+  "5:input:birthDay ¦ 1999.03.07 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"birthDay\\\",\\\"bd\\\",\\\"생년월일\\\",\\\"career\\\"]\",0]"
+ ],
+ "값2": [
+  "0:input:q_1 ¦ HONG GILDONG ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"q_1\\\",\\\"pn\\\",\\\"preferredname(ifapplicable)\\\",\\\"\\\"]\",0]",
+  "1:input:yr ¦ ✓ ¦ ok ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"yr\\\",\\\"\\\",\\\"\\\",\\\"career\\\"]\",0]",
+  "2:input:yr ¦  ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"yr\\\",\\\"\\\",\\\"\\\",\\\"career\\\"]\",0]",
+  "3:input:yr ¦  ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"yr\\\",\\\"\\\",\\\"\\\",\\\"career\\\"]\",0]",
+  "4:input:yr ¦  ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"yr\\\",\\\"\\\",\\\"\\\",\\\"career\\\"]\",0]",
+  "5:input:birthDay ¦ 1999.03.07 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"birthDay\\\",\\\"bd\\\",\\\"생년월일\\\",\\\"career\\\"]\",0]"
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "q_1",
+   "인식": "nameEn",
+   "근거": "preferred-name",
+   "결과": "채움",
+   "칸설명": "Preferred Name (if applicable)"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "yr",
+   "인식": "career.years",
+   "근거": "career-years-radio",
+   "결과": "채움",
+   "칸설명": "경력1년 미만 1~2년 2~5년 직접입력 | 경력"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "yr",
+   "인식": "career.years",
+   "근거": "career-years-radio",
+   "결과": "건드리지 않음",
+   "칸설명": "경력1년 미만 1~2년 2~5년 직접입력 | 경력"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "yr",
+   "인식": "career.years",
+   "근거": "career-years-radio",
+   "결과": "건드리지 않음",
+   "칸설명": "경력1년 미만 1~2년 2~5년 직접입력 | 경력"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "yr",
+   "인식": "career.years",
+   "근거": "career-years-radio",
+   "결과": "건드리지 않음",
+   "칸설명": "경력1년 미만 1~2년 2~5년 직접입력 | 경력사항"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "birthDay",
+   "인식": "birth",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "생년월일"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "q_1",
+   "인식": "nameEn",
+   "근거": "preferred-name",
+   "결과": "채움",
+   "칸설명": "Preferred Name (if applicable)"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "yr",
+   "인식": "career.years",
+   "근거": "career-years-radio",
+   "결과": "채움",
+   "칸설명": "경력1년 미만 1~2년 2~5년 직접입력 | 경력"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "yr",
+   "인식": "career.years",
+   "근거": "career-years-radio",
+   "결과": "건드리지 않음",
+   "칸설명": "경력1년 미만 1~2년 2~5년 직접입력 | 경력"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "yr",
+   "인식": "career.years",
+   "근거": "career-years-radio",
+   "결과": "건드리지 않음",
+   "칸설명": "경력1년 미만 1~2년 2~5년 직접입력 | 경력"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "yr",
+   "인식": "career.years",
+   "근거": "career-years-radio",
+   "결과": "건드리지 않음",
+   "칸설명": "경력1년 미만 1~2년 2~5년 직접입력 | 경력사항"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "birthDay",
+   "인식": "birth",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "생년월일"
+  }
+ ]
+}

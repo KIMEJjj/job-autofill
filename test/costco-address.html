@@ -25,7 +25,9 @@ if(OVL){const md=$('md');md.removeAttribute('placeholder');md.name='';const l=do
 md.addEventListener('focus',()=>{iv=setInterval(()=>{mdOk=md.value.trim().length>0;},100);});md.addEventListener('blur',()=>clearInterval(iv));}
 $('save').onclick=()=>{if(!picked){alert('주소를 선택하세요');return;}if(!mdOk){window.__alerts=(window.__alerts||[]).concat('상세주소를 입력하세요');return;}$('cf').classList.add('on');};
 $('cfNo').onclick=()=>$('cf').classList.remove('on');
-$('cfOk').onclick=()=>{$('cf').classList.remove('on');$('zipLayer').classList.remove('on');$('zipTxt').textContent=picked.zip;$('zipHidden').value=picked.zip;$('addr').value=picked.addr;$('det').value=$('md').value;};
+// ?danger=1: 확인 창 문구가 '최종 제출하시겠습니까?'면 확장은 그 '확인'을 누르면 안 됨(누르면 __cfClicked=true)
+if(/danger=1/.test(location.search))$('cf').querySelector('p').textContent='최종 제출하시겠습니까?';
+$('cfOk').onclick=()=>{window.__cfClicked=true;$('cf').classList.remove('on');$('zipLayer').classList.remove('on');$('zipTxt').textContent=picked.zip;$('zipHidden').value=picked.zip;$('addr').value=picked.addr;$('det').value=$('md').value;};
 $('cancel').onclick=()=>$('zipLayer').classList.remove('on');
 </script>
-<script src="../schema.js"></script><script src="../alias.js"></script><script src="../qnet.js"></script><script src="../fill.js"></script><script src="sample.js"></script>
+<script src="../schema.js"></script><script src="../alias.js"></script><script src="../qnet.js"></script><script src="engine.js"></script><script src="sample.js"></script>

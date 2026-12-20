@@ -1,0 +1,39 @@
+<!doctype html><meta charset=utf-8><title>화면 좌표 기반 이름표 인식 (임의 id·절대 위치 배치)</title><body>
+<!-- 처음 만나는 자체 지원서 재현:
+     - 모든 입력칸의 id/name이 f1~f7처럼 의미 없는 코드이고 label[for]·table도 없음
+     - DOM 순서는 뒤죽박죽(입력칸 앞에 엉뚱한 '비밀번호' 문구가 있고, 실제 이름표 div들은 DOM 맨 뒤에 위치)
+     - 화면 좌표(position:absolute)상으로는 각 이름표가 입력칸 바로 왼쪽 또는 바로 위쪽에 놓임 -->
+<style>
+#wrap{position:relative;width:900px;height:520px;font-family:sans-serif;font-size:13px}
+.box,.lbl{position:absolute}
+.box input,.box select{width:180px;height:24px;box-sizing:border-box}
+.lbl{height:24px;line-height:24px;white-space:nowrap}
+</style>
+<div id="wrap">
+  <!-- DOM 순서상 입력칸들 앞에 엉뚱한 안내 문구 -->
+  <div class="lbl" style="left:10px;top:460px">※ 비밀번호 변경은 마이페이지에서 가능합니다.</div>
+
+  <!-- 입력칸들: 의미 없는 id/name, label 없음 -->
+  <div class="box" style="left:110px;top:20px"><input id="f1" name="f1" type="text"></div>
+  <div class="box" style="left:430px;top:20px"><input id="f2" name="f2" type="text" placeholder="YYYY-MM-DD"></div>
+  <div class="box" style="left:110px;top:70px"><input id="f3" name="f3" type="text"></div>
+  <div class="box" style="left:430px;top:70px"><input id="f4" name="f4" type="text"></div>
+  <!-- 위쪽 이름표(세로 배치) -->
+  <div class="box" style="left:110px;top:150px"><input id="f5" name="f5" type="text"></div>
+  <div class="box" style="left:330px;top:150px"><input id="f6" name="f6" type="text"></div>
+  <div class="box" style="left:550px;top:150px"><input id="f7" name="f7" type="text"></div>
+  <!-- 진짜 비밀번호 칸: 반드시 비워야 함 -->
+  <div class="box" style="left:110px;top:220px"><input id="f8" name="f8" type="text"></div>
+
+  <!-- 실제 이름표들: DOM 맨 뒤에 있지만 화면 좌표상 각 칸 바로 왼쪽·위쪽 -->
+  <div class="lbl" style="left:20px;top:20px">성명</div>
+  <div class="lbl" style="left:340px;top:20px">생년월일</div>
+  <div class="lbl" style="left:20px;top:70px">휴대전화</div>
+  <div class="lbl" style="left:340px;top:70px">이메일</div>
+  <div class="lbl" style="left:110px;top:122px">우편번호</div>
+  <div class="lbl" style="left:330px;top:122px">기본주소</div>
+  <div class="lbl" style="left:550px;top:122px">상세주소</div>
+  <div class="lbl" style="left:20px;top:220px">비밀번호</div>
+</div>
+<script src="../schema.js"></script><script src="../alias.js"></script><script src="../qnet.js"></script><script src="engine.js"></script><script src="sample.js"></script>
+</body>

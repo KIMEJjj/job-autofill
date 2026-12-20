@@ -1,0 +1,1398 @@
+{
+ "first": {
+  "filled": 55,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": true,
+  "reason": "주소 검색 창이 열리지 않았습니다.",
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 0,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": true,
+  "reason": "주소 검색 창이 열리지 않았습니다.",
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:input:kor_nm ¦ 홍길동 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"kor_nm\\\",\\\"\\\",\\\"성명\\\",\\\"\\\"]\",0]",
+  "1:input:eng_nm ¦ HONG GILDONG ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"eng_nm\\\",\\\"\\\",\\\"영문성명\\\",\\\"\\\"]\",0]",
+  "2:input:birth ¦ 19990307 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"birth\\\",\\\"\\\",\\\"생년월일|예)19990101\\\",\\\"\\\"]\",0]",
+  "3:input:sex ¦ ✓ ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"sex\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "4:input:sex ¦  ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"sex\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "5:select:hp1 ¦ 010 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"hp1\\\",\\\"\\\",\\\"휴대폰\\\",\\\"\\\"]\",0]",
+  "6:input:hp2 ¦ 1234 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"hp2\\\",\\\"\\\",\\\"휴대폰|-\\\",\\\"\\\"]\",0]",
+  "7:input:hp3 ¦ 5678 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"hp3\\\",\\\"\\\",\\\"휴대폰|-\\\",\\\"\\\"]\",0]",
+  "8:input:emer ¦ 010-9876-5432 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"emer\\\",\\\"\\\",\\\"비상연락처|010-0000-0000\\\",\\\"\\\"]\",0]",
+  "9:input:mail_id ¦ testuser ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"mail_id\\\",\\\"\\\",\\\"e-mail\\\",\\\"\\\"]\",0]",
+  "10:input:mail_dom ¦ gmail.com ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"mail_dom\\\",\\\"\\\",\\\"e-mail|@\\\",\\\"\\\"]\",0]",
+  "11:select:mail_sel ¦ gmail.com ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"mail_sel\\\",\\\"\\\",\\\"e-mail\\\",\\\"\\\"]\",0]",
+  "12:input:mail_id2 ¦ testuser ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"mail_id2\\\",\\\"\\\",\\\"e-mail확인\\\",\\\"\\\"]\",0]",
+  "13:input:mail_dom2 ¦ gmail.com ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"mail_dom2\\\",\\\"\\\",\\\"e-mail확인|@\\\",\\\"\\\"]\",0]",
+  "14:select:mail_sel2 ¦ gmail.com ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"mail_sel2\\\",\\\"\\\",\\\"e-mail확인\\\",\\\"\\\"]\",0]",
+  "15:input:zip ¦ 04524 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"zip\\\",\\\"\\\",\\\"주소\\\",\\\"\\\"]\",0]",
+  "16:button: ¦ 우편번호 검색 ¦ check ¦ ",
+  "17:input:addr1 ¦ 서울특별시 중구 을지로 79 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"addr1\\\",\\\"\\\",\\\"주소\\\",\\\"\\\"]\",0]",
+  "18:input:addr2 ¦ 101동 1001호 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"addr2\\\",\\\"\\\",\\\"주소|상세주소\\\",\\\"\\\"]\",0]",
+  "19:input:jumin ¦ 991231-0123456 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"jumin\\\",\\\"\\\",\\\"주민등록번호\\\",\\\"\\\"]\",0]",
+  "20:input:auth ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"auth\\\",\\\"\\\",\\\"휴대폰인증번호\\\",\\\"\\\"]\",0]",
+  "21:select:mil ¦ 1 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"mil\\\",\\\"\\\",\\\"병역구분\\\",\\\"\\\"]\",0]",
+  "22:select:mil_kind ¦ 육군 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"mil_kind\\\",\\\"\\\",\\\"군별\\\",\\\"\\\"]\",0]",
+  "23:input:rank ¦ 병장 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"rank\\\",\\\"\\\",\\\"계급\\\",\\\"\\\"]\",0]",
+  "24:input:mil_s ¦ 2019-05-01 ¦ ok ¦ [\"[\\\"input\\\",\\\"date\\\",\\\"mil_s\\\",\\\"\\\",\\\"복무기간|입대일\\\",\\\"\\\"]\",0]",
+  "25:input:mil_e ¦ 2020-11-30 ¦ ok ¦ [\"[\\\"input\\\",\\\"date\\\",\\\"mil_e\\\",\\\"\\\",\\\"복무기간|전역일\\\",\\\"\\\"]\",0]",
+  "26:input:bohun ¦ ✓ ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"bohun\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "27:input:bohun ¦  ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"bohun\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "28:select:dis ¦ 비대상 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"dis\\\",\\\"\\\",\\\"장애여부\\\",\\\"\\\"]\",0]",
+  "29:select:e_lv1 ¦ 고등학교 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"e_lv1\\\",\\\"\\\",\\\"학교구분\\\",\\\"education\\\"]\",0]",
+  "30:input:e_sc1 ¦ 테스트고등학교 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"e_sc1\\\",\\\"\\\",\\\"학교명\\\",\\\"education\\\"]\",0]",
+  "31:input:e_mj1 ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"e_mj1\\\",\\\"\\\",\\\"전공\\\",\\\"education\\\"]\",0]",
+  "32:input:e_s1 ¦ 201503 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"e_s1\\\",\\\"\\\",\\\"입학년월|yyyymm\\\",\\\"education\\\"]\",0]",
+  "33:input:e_e1 ¦ 201802 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"e_e1\\\",\\\"\\\",\\\"졸업년월\\\",\\\"education\\\"]\",0]",
+  "34:select:e_st1 ¦ 졸업 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"e_st1\\\",\\\"\\\",\\\"졸업구분\\\",\\\"education\\\"]\",0]",
+  "35:input:e_g1 ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"e_g1\\\",\\\"\\\",\\\"평점\\\",\\\"education\\\"]\",0]",
+  "36:select:e_m1 ¦  ¦  ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"e_m1\\\",\\\"\\\",\\\"만점\\\",\\\"education\\\"]\",0]",
+  "37:select:e_lv2 ¦ 대학교 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"e_lv2\\\",\\\"\\\",\\\"학교구분\\\",\\\"education\\\"]\",0]",
+  "38:input:e_sc2 ¦ 테스트대학교 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"e_sc2\\\",\\\"\\\",\\\"학교명\\\",\\\"education\\\"]\",0]",
+  "39:input:e_mj2 ¦ 경영학과 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"e_mj2\\\",\\\"\\\",\\\"전공\\\",\\\"education\\\"]\",0]",
+  "40:input:e_s2 ¦ 201803 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"e_s2\\\",\\\"\\\",\\\"입학년월\\\",\\\"education\\\"]\",0]",
+  "41:input:e_e2 ¦ 202502 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"e_e2\\\",\\\"\\\",\\\"졸업년월\\\",\\\"education\\\"]\",0]",
+  "42:select:e_st2 ¦ 졸업 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"e_st2\\\",\\\"\\\",\\\"졸업구분\\\",\\\"education\\\"]\",0]",
+  "43:input:e_g2 ¦ 3.85 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"e_g2\\\",\\\"\\\",\\\"평점\\\",\\\"education\\\"]\",0]",
+  "44:select:e_m2 ¦ 4.5 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"e_m2\\\",\\\"\\\",\\\"만점\\\",\\\"education\\\"]\",0]",
+  "45:input:c_n1 ¦ 컴퓨터활용능력 1급 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"c_n1\\\",\\\"\\\",\\\"자격증명\\\",\\\"certificates\\\"]\",0]",
+  "46:input:c_i1 ¦ 대한상공회의소 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"c_i1\\\",\\\"\\\",\\\"발급기관\\\",\\\"certificates\\\"]\",0]",
+  "47:input:c_d1 ¦ 2023.08.11 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"c_d1\\\",\\\"\\\",\\\"취득일|yyyy.mm.dd\\\",\\\"certificates\\\"]\",0]",
+  "48:input:c_no1 ¦ 23-K9-012345 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"c_no1\\\",\\\"\\\",\\\"자격번호\\\",\\\"certificates\\\"]\",0]",
+  "49:input:c_n2 ¦ 한국사능력검정시험 1급 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"c_n2\\\",\\\"\\\",\\\"자격증명\\\",\\\"certificates\\\"]\",0]",
+  "50:input:c_i2 ¦ 국사편찬위원회 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"c_i2\\\",\\\"\\\",\\\"발급기관\\\",\\\"certificates\\\"]\",0]",
+  "51:input:c_d2 ¦ 2024.02.20 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"c_d2\\\",\\\"\\\",\\\"취득일|yyyy.mm.dd\\\",\\\"certificates\\\"]\",0]",
+  "52:input:c_no2 ¦ 2401-000123 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"c_no2\\\",\\\"\\\",\\\"자격번호\\\",\\\"certificates\\\"]\",0]",
+  "53:input:c_n3 ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"c_n3\\\",\\\"\\\",\\\"자격증명\\\",\\\"certificates\\\"]\",0]",
+  "54:input:c_i3 ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"c_i3\\\",\\\"\\\",\\\"발급기관\\\",\\\"certificates\\\"]\",0]",
+  "55:input:c_d3 ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"c_d3\\\",\\\"\\\",\\\"취득일|yyyy.mm.dd\\\",\\\"certificates\\\"]\",0]",
+  "56:input:c_no3 ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"c_no3\\\",\\\"\\\",\\\"자격번호\\\",\\\"certificates\\\"]\",0]",
+  "57:select:l_t1 ¦ TOEIC ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"l_t1\\\",\\\"\\\",\\\"시험명\\\",\\\"languages\\\"]\",0]",
+  "58:input:l_s1 ¦ 900 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"l_s1\\\",\\\"\\\",\\\"점수\\\",\\\"languages\\\"]\",0]",
+  "59:input:l_d1 ¦ 20240610 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"l_d1\\\",\\\"\\\",\\\"응시일\\\",\\\"languages\\\"]\",0]",
+  "60:input:w_c1 ¦ 테스트공사 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"w_c1\\\",\\\"\\\",\\\"회사명\\\",\\\"career\\\"]\",0]",
+  "61:input:w_d1 ¦ 경영지원팀 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"w_d1\\\",\\\"\\\",\\\"부서\\\",\\\"career\\\"]\",0]",
+  "62:input:w_p1 ¦ 인턴 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"w_p1\\\",\\\"\\\",\\\"직위\\\",\\\"career\\\"]\",0]",
+  "63:input:w_s1 ¦ 2025-01-02 ¦ ok ¦ [\"[\\\"input\\\",\\\"date\\\",\\\"w_s1\\\",\\\"\\\",\\\"근무시작\\\",\\\"career\\\"]\",0]",
+  "64:input:w_e1 ¦ 2025-06-30 ¦ ok ¦ [\"[\\\"input\\\",\\\"date\\\",\\\"w_e1\\\",\\\"\\\",\\\"근무종료\\\",\\\"career\\\"]\",0]",
+  "65:textarea:w_t1 ¦ 문서 관리 및 행정 지원 ¦ ok ¦ [\"[\\\"textarea\\\",\\\"textarea\\\",\\\"w_t1\\\",\\\"\\\",\\\"담당업무\\\",\\\"career\\\"]\",0]",
+  "66:textarea:q1 ¦  ¦  ¦ [\"[\\\"textarea\\\",\\\"textarea\\\",\\\"q1\\\",\\\"\\\",\\\"지원동기\\\",\\\"\\\"]\",0]"
+ ],
+ "값2": [
+  "0:input:kor_nm ¦ 홍길동 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"kor_nm\\\",\\\"\\\",\\\"성명\\\",\\\"\\\"]\",0]",
+  "1:input:eng_nm ¦ HONG GILDONG ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"eng_nm\\\",\\\"\\\",\\\"영문성명\\\",\\\"\\\"]\",0]",
+  "2:input:birth ¦ 19990307 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"birth\\\",\\\"\\\",\\\"생년월일|예)19990101\\\",\\\"\\\"]\",0]",
+  "3:input:sex ¦ ✓ ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"sex\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "4:input:sex ¦  ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"sex\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "5:select:hp1 ¦ 010 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"hp1\\\",\\\"\\\",\\\"휴대폰\\\",\\\"\\\"]\",0]",
+  "6:input:hp2 ¦ 1234 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"hp2\\\",\\\"\\\",\\\"휴대폰|-\\\",\\\"\\\"]\",0]",
+  "7:input:hp3 ¦ 5678 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"hp3\\\",\\\"\\\",\\\"휴대폰|-\\\",\\\"\\\"]\",0]",
+  "8:input:emer ¦ 010-9876-5432 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"emer\\\",\\\"\\\",\\\"비상연락처|010-0000-0000\\\",\\\"\\\"]\",0]",
+  "9:input:mail_id ¦ testuser ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"mail_id\\\",\\\"\\\",\\\"e-mail\\\",\\\"\\\"]\",0]",
+  "10:input:mail_dom ¦ gmail.com ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"mail_dom\\\",\\\"\\\",\\\"e-mail|@\\\",\\\"\\\"]\",0]",
+  "11:select:mail_sel ¦ gmail.com ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"mail_sel\\\",\\\"\\\",\\\"e-mail\\\",\\\"\\\"]\",0]",
+  "12:input:mail_id2 ¦ testuser ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"mail_id2\\\",\\\"\\\",\\\"e-mail확인\\\",\\\"\\\"]\",0]",
+  "13:input:mail_dom2 ¦ gmail.com ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"mail_dom2\\\",\\\"\\\",\\\"e-mail확인|@\\\",\\\"\\\"]\",0]",
+  "14:select:mail_sel2 ¦ gmail.com ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"mail_sel2\\\",\\\"\\\",\\\"e-mail확인\\\",\\\"\\\"]\",0]",
+  "15:input:zip ¦ 04524 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"zip\\\",\\\"\\\",\\\"주소\\\",\\\"\\\"]\",0]",
+  "16:button: ¦ 우편번호 검색 ¦ check ¦ ",
+  "17:input:addr1 ¦ 서울특별시 중구 을지로 79 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"addr1\\\",\\\"\\\",\\\"주소\\\",\\\"\\\"]\",0]",
+  "18:input:addr2 ¦ 101동 1001호 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"addr2\\\",\\\"\\\",\\\"주소|상세주소\\\",\\\"\\\"]\",0]",
+  "19:input:jumin ¦ 991231-0123456 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"jumin\\\",\\\"\\\",\\\"주민등록번호\\\",\\\"\\\"]\",0]",
+  "20:input:auth ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"auth\\\",\\\"\\\",\\\"휴대폰인증번호\\\",\\\"\\\"]\",0]",
+  "21:select:mil ¦ 1 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"mil\\\",\\\"\\\",\\\"병역구분\\\",\\\"\\\"]\",0]",
+  "22:select:mil_kind ¦ 육군 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"mil_kind\\\",\\\"\\\",\\\"군별\\\",\\\"\\\"]\",0]",
+  "23:input:rank ¦ 병장 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"rank\\\",\\\"\\\",\\\"계급\\\",\\\"\\\"]\",0]",
+  "24:input:mil_s ¦ 2019-05-01 ¦ ok ¦ [\"[\\\"input\\\",\\\"date\\\",\\\"mil_s\\\",\\\"\\\",\\\"복무기간|입대일\\\",\\\"\\\"]\",0]",
+  "25:input:mil_e ¦ 2020-11-30 ¦ ok ¦ [\"[\\\"input\\\",\\\"date\\\",\\\"mil_e\\\",\\\"\\\",\\\"복무기간|전역일\\\",\\\"\\\"]\",0]",
+  "26:input:bohun ¦ ✓ ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"bohun\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "27:input:bohun ¦  ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"bohun\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "28:select:dis ¦ 비대상 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"dis\\\",\\\"\\\",\\\"장애여부\\\",\\\"\\\"]\",0]",
+  "29:select:e_lv1 ¦ 고등학교 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"e_lv1\\\",\\\"\\\",\\\"학교구분\\\",\\\"education\\\"]\",0]",
+  "30:input:e_sc1 ¦ 테스트고등학교 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"e_sc1\\\",\\\"\\\",\\\"학교명\\\",\\\"education\\\"]\",0]",
+  "31:input:e_mj1 ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"e_mj1\\\",\\\"\\\",\\\"전공\\\",\\\"education\\\"]\",0]",
+  "32:input:e_s1 ¦ 201503 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"e_s1\\\",\\\"\\\",\\\"입학년월|yyyymm\\\",\\\"education\\\"]\",0]",
+  "33:input:e_e1 ¦ 201802 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"e_e1\\\",\\\"\\\",\\\"졸업년월\\\",\\\"education\\\"]\",0]",
+  "34:select:e_st1 ¦ 졸업 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"e_st1\\\",\\\"\\\",\\\"졸업구분\\\",\\\"education\\\"]\",0]",
+  "35:input:e_g1 ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"e_g1\\\",\\\"\\\",\\\"평점\\\",\\\"education\\\"]\",0]",
+  "36:select:e_m1 ¦  ¦  ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"e_m1\\\",\\\"\\\",\\\"만점\\\",\\\"education\\\"]\",0]",
+  "37:select:e_lv2 ¦ 대학교 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"e_lv2\\\",\\\"\\\",\\\"학교구분\\\",\\\"education\\\"]\",0]",
+  "38:input:e_sc2 ¦ 테스트대학교 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"e_sc2\\\",\\\"\\\",\\\"학교명\\\",\\\"education\\\"]\",0]",
+  "39:input:e_mj2 ¦ 경영학과 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"e_mj2\\\",\\\"\\\",\\\"전공\\\",\\\"education\\\"]\",0]",
+  "40:input:e_s2 ¦ 201803 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"e_s2\\\",\\\"\\\",\\\"입학년월\\\",\\\"education\\\"]\",0]",
+  "41:input:e_e2 ¦ 202502 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"e_e2\\\",\\\"\\\",\\\"졸업년월\\\",\\\"education\\\"]\",0]",
+  "42:select:e_st2 ¦ 졸업 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"e_st2\\\",\\\"\\\",\\\"졸업구분\\\",\\\"education\\\"]\",0]",
+  "43:input:e_g2 ¦ 3.85 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"e_g2\\\",\\\"\\\",\\\"평점\\\",\\\"education\\\"]\",0]",
+  "44:select:e_m2 ¦ 4.5 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"e_m2\\\",\\\"\\\",\\\"만점\\\",\\\"education\\\"]\",0]",
+  "45:input:c_n1 ¦ 컴퓨터활용능력 1급 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"c_n1\\\",\\\"\\\",\\\"자격증명\\\",\\\"certificates\\\"]\",0]",
+  "46:input:c_i1 ¦ 대한상공회의소 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"c_i1\\\",\\\"\\\",\\\"발급기관\\\",\\\"certificates\\\"]\",0]",
+  "47:input:c_d1 ¦ 2023.08.11 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"c_d1\\\",\\\"\\\",\\\"취득일|yyyy.mm.dd\\\",\\\"certificates\\\"]\",0]",
+  "48:input:c_no1 ¦ 23-K9-012345 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"c_no1\\\",\\\"\\\",\\\"자격번호\\\",\\\"certificates\\\"]\",0]",
+  "49:input:c_n2 ¦ 한국사능력검정시험 1급 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"c_n2\\\",\\\"\\\",\\\"자격증명\\\",\\\"certificates\\\"]\",0]",
+  "50:input:c_i2 ¦ 국사편찬위원회 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"c_i2\\\",\\\"\\\",\\\"발급기관\\\",\\\"certificates\\\"]\",0]",
+  "51:input:c_d2 ¦ 2024.02.20 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"c_d2\\\",\\\"\\\",\\\"취득일|yyyy.mm.dd\\\",\\\"certificates\\\"]\",0]",
+  "52:input:c_no2 ¦ 2401-000123 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"c_no2\\\",\\\"\\\",\\\"자격번호\\\",\\\"certificates\\\"]\",0]",
+  "53:input:c_n3 ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"c_n3\\\",\\\"\\\",\\\"자격증명\\\",\\\"certificates\\\"]\",0]",
+  "54:input:c_i3 ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"c_i3\\\",\\\"\\\",\\\"발급기관\\\",\\\"certificates\\\"]\",0]",
+  "55:input:c_d3 ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"c_d3\\\",\\\"\\\",\\\"취득일|yyyy.mm.dd\\\",\\\"certificates\\\"]\",0]",
+  "56:input:c_no3 ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"c_no3\\\",\\\"\\\",\\\"자격번호\\\",\\\"certificates\\\"]\",0]",
+  "57:select:l_t1 ¦ TOEIC ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"l_t1\\\",\\\"\\\",\\\"시험명\\\",\\\"languages\\\"]\",0]",
+  "58:input:l_s1 ¦ 900 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"l_s1\\\",\\\"\\\",\\\"점수\\\",\\\"languages\\\"]\",0]",
+  "59:input:l_d1 ¦ 20240610 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"l_d1\\\",\\\"\\\",\\\"응시일\\\",\\\"languages\\\"]\",0]",
+  "60:input:w_c1 ¦ 테스트공사 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"w_c1\\\",\\\"\\\",\\\"회사명\\\",\\\"career\\\"]\",0]",
+  "61:input:w_d1 ¦ 경영지원팀 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"w_d1\\\",\\\"\\\",\\\"부서\\\",\\\"career\\\"]\",0]",
+  "62:input:w_p1 ¦ 인턴 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"w_p1\\\",\\\"\\\",\\\"직위\\\",\\\"career\\\"]\",0]",
+  "63:input:w_s1 ¦ 2025-01-02 ¦ ok ¦ [\"[\\\"input\\\",\\\"date\\\",\\\"w_s1\\\",\\\"\\\",\\\"근무시작\\\",\\\"career\\\"]\",0]",
+  "64:input:w_e1 ¦ 2025-06-30 ¦ ok ¦ [\"[\\\"input\\\",\\\"date\\\",\\\"w_e1\\\",\\\"\\\",\\\"근무종료\\\",\\\"career\\\"]\",0]",
+  "65:textarea:w_t1 ¦ 문서 관리 및 행정 지원 ¦ ok ¦ [\"[\\\"textarea\\\",\\\"textarea\\\",\\\"w_t1\\\",\\\"\\\",\\\"담당업무\\\",\\\"career\\\"]\",0]",
+  "66:textarea:q1 ¦  ¦  ¦ [\"[\\\"textarea\\\",\\\"textarea\\\",\\\"q1\\\",\\\"\\\",\\\"지원동기\\\",\\\"\\\"]\",0]"
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "kor_nm",
+   "인식": "name",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "성명 *"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "eng_nm",
+   "인식": "nameEn",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "영문성명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "birth",
+   "인식": "birth",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "생년월일 | 예) 19990101"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "sex",
+   "인식": "gender",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "성별 | 성별"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "sex",
+   "인식": "gender",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "성별 | 성별"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "hp1",
+   "인식": "phone",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "휴대폰"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "hp2",
+   "인식": "phone",
+   "근거": "mobile-label",
+   "결과": "채움",
+   "칸설명": "휴대폰 | -"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "hp3",
+   "인식": "phone",
+   "근거": "mobile-label",
+   "결과": "채움",
+   "칸설명": "휴대폰 | -"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "emer",
+   "인식": "emergencyPhone",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "비상연락처 | 010-0000-0000"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "mail_id",
+   "인식": "email",
+   "근거": "name-hints",
+   "결과": "채움",
+   "칸설명": "E-mail"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "mail_dom",
+   "인식": "email",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "E-mail | @"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "mail_sel",
+   "인식": "email",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "E-mail"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "mail_id2",
+   "인식": "email",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "E-mail 확인"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "mail_dom2",
+   "인식": "email",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "E-mail 확인 | @"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "mail_sel2",
+   "인식": "email",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "E-mail 확인"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "zip",
+   "인식": "address1",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "주소"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "addr1",
+   "인식": "address1",
+   "근거": "name-hints",
+   "결과": "채움",
+   "칸설명": "주소"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "addr2",
+   "인식": "address2",
+   "근거": "name-hints",
+   "결과": "채움",
+   "칸설명": "주소 | 상세주소"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "jumin",
+   "인식": "rrn",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "주민등록번호"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "auth",
+   "인식": "(제외)",
+   "근거": "skip-words",
+   "결과": "제외",
+   "칸설명": "휴대폰 인증번호"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "mil",
+   "인식": "military",
+   "근거": "option-content",
+   "결과": "채움",
+   "칸설명": "병역구분"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "mil_kind",
+   "인식": "militaryBranch",
+   "근거": "option-content",
+   "결과": "채움",
+   "칸설명": "군별"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "rank",
+   "인식": "militaryRank",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "계급"
+  },
+  {
+   "모양": "input",
+   "종류": "input:date",
+   "name": "mil_s",
+   "인식": "militaryStart",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "복무기간 | 입대일"
+  },
+  {
+   "모양": "input",
+   "종류": "input:date",
+   "name": "mil_e",
+   "인식": "militaryEnd",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "복무기간 | 전역일"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "bohun",
+   "인식": "veteran",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "보훈대상 여부 | 보훈대상 여부"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "bohun",
+   "인식": "veteran",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "보훈대상 여부 | 보훈대상 여부"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "dis",
+   "인식": "disability",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "장애여부"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "e_lv1",
+   "인식": "education.level",
+   "근거": "option-content",
+   "결과": "채움",
+   "칸설명": "학교구분"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "e_sc1",
+   "인식": "education.school",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "학교명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "e_mj1",
+   "인식": "education.major",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "전공"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "e_s1",
+   "인식": "education.start",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "입학년월 | YYYYMM"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "e_e1",
+   "인식": "education.end",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "졸업년월"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "e_st1",
+   "인식": "education.status",
+   "근거": "option-content",
+   "결과": "채움",
+   "칸설명": "졸업구분"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "e_g1",
+   "인식": "education.gpa",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "평점"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "e_m1",
+   "인식": "education.gpaMax",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "만점"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "e_lv2",
+   "인식": "education.level",
+   "근거": "option-content",
+   "결과": "채움",
+   "칸설명": "학교구분"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "e_sc2",
+   "인식": "education.school",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "학교명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "e_mj2",
+   "인식": "education.major",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "전공"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "e_s2",
+   "인식": "education.start",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "입학년월"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "e_e2",
+   "인식": "education.end",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "졸업년월"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "e_st2",
+   "인식": "education.status",
+   "근거": "option-content",
+   "결과": "채움",
+   "칸설명": "졸업구분"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "e_g2",
+   "인식": "education.gpa",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "평점"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "e_m2",
+   "인식": "education.gpaMax",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "만점"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "c_n1",
+   "인식": "certificates.name",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "자격증명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "c_i1",
+   "인식": "certificates.issuer",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "발급기관"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "c_d1",
+   "인식": "certificates.date",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "취득일 | YYYY.MM.DD"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "c_no1",
+   "인식": "certificates.number",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "자격번호"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "c_n2",
+   "인식": "certificates.name",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "자격증명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "c_i2",
+   "인식": "certificates.issuer",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "발급기관"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "c_d2",
+   "인식": "certificates.date",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "취득일 | YYYY.MM.DD"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "c_no2",
+   "인식": "certificates.number",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "자격번호"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "c_n3",
+   "인식": "certificates.name",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "자격증명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "c_i3",
+   "인식": "certificates.issuer",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "발급기관"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "c_d3",
+   "인식": "certificates.date",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "취득일 | YYYY.MM.DD"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "c_no3",
+   "인식": "certificates.number",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "자격번호"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "l_t1",
+   "인식": "languages.test",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "시험명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "l_s1",
+   "인식": "languages.score",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "점수"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "l_d1",
+   "인식": "languages.date",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "응시일"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "w_c1",
+   "인식": "career.company",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "회사명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "w_d1",
+   "인식": "career.dept",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "부서"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "w_p1",
+   "인식": "career.position",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "직위"
+  },
+  {
+   "모양": "input",
+   "종류": "input:date",
+   "name": "w_s1",
+   "인식": "career.start",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "근무시작"
+  },
+  {
+   "모양": "input",
+   "종류": "input:date",
+   "name": "w_e1",
+   "인식": "career.end",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "근무종료"
+  },
+  {
+   "모양": "input",
+   "종류": "textarea:textarea",
+   "name": "w_t1",
+   "인식": "career.duty",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "담당업무"
+  },
+  {
+   "모양": "input",
+   "종류": "textarea:textarea",
+   "name": "q1",
+   "인식": "(제외)",
+   "근거": "skip-words",
+   "결과": "제외",
+   "칸설명": "지원동기"
+  },
+  {
+   "모양": "search-button",
+   "종류": "btn:search",
+   "name": "",
+   "인식": "검색버튼",
+   "근거": "",
+   "결과": "대상 아님",
+   "칸설명": "우편번호 검색"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "kor_nm",
+   "인식": "name",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "성명 *"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "eng_nm",
+   "인식": "nameEn",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "영문성명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "birth",
+   "인식": "birth",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "생년월일 | 예) 19990101"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "sex",
+   "인식": "gender",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "성별 | 성별"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "sex",
+   "인식": "gender",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "성별 | 성별"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "hp1",
+   "인식": "phone",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "휴대폰"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "hp2",
+   "인식": "phone",
+   "근거": "mobile-label",
+   "결과": "채움",
+   "칸설명": "휴대폰 | -"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "hp3",
+   "인식": "phone",
+   "근거": "mobile-label",
+   "결과": "채움",
+   "칸설명": "휴대폰 | -"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "emer",
+   "인식": "emergencyPhone",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "비상연락처 | 010-0000-0000"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "mail_id",
+   "인식": "email",
+   "근거": "name-hints",
+   "결과": "채움",
+   "칸설명": "E-mail"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "mail_dom",
+   "인식": "email",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "E-mail | @"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "mail_sel",
+   "인식": "email",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "E-mail"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "mail_id2",
+   "인식": "email",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "E-mail 확인"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "mail_dom2",
+   "인식": "email",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "E-mail 확인 | @"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "mail_sel2",
+   "인식": "email",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "E-mail 확인"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "zip",
+   "인식": "address1",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "주소"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "addr1",
+   "인식": "address1",
+   "근거": "name-hints",
+   "결과": "채움",
+   "칸설명": "주소"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "addr2",
+   "인식": "address2",
+   "근거": "name-hints",
+   "결과": "채움",
+   "칸설명": "주소 | 상세주소"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "jumin",
+   "인식": "rrn",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "주민등록번호"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "auth",
+   "인식": "(제외)",
+   "근거": "skip-words",
+   "결과": "제외",
+   "칸설명": "휴대폰 인증번호"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "mil",
+   "인식": "military",
+   "근거": "option-content",
+   "결과": "채움",
+   "칸설명": "병역구분"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "mil_kind",
+   "인식": "militaryBranch",
+   "근거": "option-content",
+   "결과": "채움",
+   "칸설명": "군별"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "rank",
+   "인식": "militaryRank",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "계급"
+  },
+  {
+   "모양": "input",
+   "종류": "input:date",
+   "name": "mil_s",
+   "인식": "militaryStart",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "복무기간 | 입대일"
+  },
+  {
+   "모양": "input",
+   "종류": "input:date",
+   "name": "mil_e",
+   "인식": "militaryEnd",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "복무기간 | 전역일"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "bohun",
+   "인식": "veteran",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "보훈대상 여부 | 보훈대상 여부"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "bohun",
+   "인식": "veteran",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "보훈대상 여부 | 보훈대상 여부"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "dis",
+   "인식": "disability",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "장애여부"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "e_lv1",
+   "인식": "education.level",
+   "근거": "option-content",
+   "결과": "채움",
+   "칸설명": "학교구분"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "e_sc1",
+   "인식": "education.school",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "학교명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "e_mj1",
+   "인식": "education.major",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "전공"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "e_s1",
+   "인식": "education.start",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "입학년월 | YYYYMM"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "e_e1",
+   "인식": "education.end",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "졸업년월"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "e_st1",
+   "인식": "education.status",
+   "근거": "option-content",
+   "결과": "채움",
+   "칸설명": "졸업구분"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "e_g1",
+   "인식": "education.gpa",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "평점"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "e_m1",
+   "인식": "education.gpaMax",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "만점"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "e_lv2",
+   "인식": "education.level",
+   "근거": "option-content",
+   "결과": "채움",
+   "칸설명": "학교구분"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "e_sc2",
+   "인식": "education.school",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "학교명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "e_mj2",
+   "인식": "education.major",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "전공"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "e_s2",
+   "인식": "education.start",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "입학년월"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "e_e2",
+   "인식": "education.end",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "졸업년월"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "e_st2",
+   "인식": "education.status",
+   "근거": "option-content",
+   "결과": "채움",
+   "칸설명": "졸업구분"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "e_g2",
+   "인식": "education.gpa",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "평점"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "e_m2",
+   "인식": "education.gpaMax",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "만점"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "c_n1",
+   "인식": "certificates.name",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "자격증명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "c_i1",
+   "인식": "certificates.issuer",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "발급기관"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "c_d1",
+   "인식": "certificates.date",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "취득일 | YYYY.MM.DD"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "c_no1",
+   "인식": "certificates.number",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "자격번호"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "c_n2",
+   "인식": "certificates.name",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "자격증명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "c_i2",
+   "인식": "certificates.issuer",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "발급기관"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "c_d2",
+   "인식": "certificates.date",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "취득일 | YYYY.MM.DD"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "c_no2",
+   "인식": "certificates.number",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "자격번호"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "c_n3",
+   "인식": "certificates.name",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "자격증명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "c_i3",
+   "인식": "certificates.issuer",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "발급기관"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "c_d3",
+   "인식": "certificates.date",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "취득일 | YYYY.MM.DD"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "c_no3",
+   "인식": "certificates.number",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "자격번호"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "l_t1",
+   "인식": "languages.test",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "시험명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "l_s1",
+   "인식": "languages.score",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "점수"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "l_d1",
+   "인식": "languages.date",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "응시일"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "w_c1",
+   "인식": "career.company",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "회사명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "w_d1",
+   "인식": "career.dept",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "부서"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "w_p1",
+   "인식": "career.position",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "직위"
+  },
+  {
+   "모양": "input",
+   "종류": "input:date",
+   "name": "w_s1",
+   "인식": "career.start",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "근무시작"
+  },
+  {
+   "모양": "input",
+   "종류": "input:date",
+   "name": "w_e1",
+   "인식": "career.end",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "근무종료"
+  },
+  {
+   "모양": "input",
+   "종류": "textarea:textarea",
+   "name": "w_t1",
+   "인식": "career.duty",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "담당업무"
+  },
+  {
+   "모양": "input",
+   "종류": "textarea:textarea",
+   "name": "q1",
+   "인식": "(제외)",
+   "근거": "skip-words",
+   "결과": "제외",
+   "칸설명": "지원동기"
+  },
+  {
+   "모양": "search-button",
+   "종류": "btn:search",
+   "name": "",
+   "인식": "검색버튼",
+   "근거": "",
+   "결과": "대상 아님",
+   "칸설명": "우편번호 검색"
+  }
+ ]
+}

@@ -1,0 +1,122 @@
+{
+ "first": {
+  "filled": 1,
+  "check": 2,
+  "missing": [
+   "성명(한자)",
+   "비수도권 지역인재"
+  ],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 0,
+  "check": 2,
+  "missing": [
+   "성명(한자)",
+   "비수도권 지역인재"
+  ],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:input:englishName ¦ HONG GILDONG ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"englishName\\\",\\\"\\\",\\\"영문이름|영문이름\\\",\\\"\\\"]\",0]",
+  "1:input:chineseName ¦  ¦ check ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"chineseName\\\",\\\"\\\",\\\"한문이름|한문이름\\\",\\\"\\\"]\",0]",
+  "2:select:personalInfo[1].selectedItem ¦  ¦ check ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"personalInfo[1].selectedItem\\\",\\\"\\\",\\\"[가점사항]국내비수도권지역인재여부[학사기준(대학교)]\\\",\\\"\\\"]\",0]"
+ ],
+ "값2": [
+  "0:input:englishName ¦ HONG GILDONG ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"englishName\\\",\\\"\\\",\\\"영문이름|영문이름\\\",\\\"\\\"]\",0]",
+  "1:input:chineseName ¦  ¦ check ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"chineseName\\\",\\\"\\\",\\\"한문이름|한문이름\\\",\\\"\\\"]\",0]",
+  "2:select:personalInfo[1].selectedItem ¦  ¦ check ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"personalInfo[1].selectedItem\\\",\\\"\\\",\\\"[가점사항]국내비수도권지역인재여부[학사기준(대학교)]\\\",\\\"\\\"]\",0]"
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "englishName",
+   "인식": "nameEn",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "영문이름 | 영문이름"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "chineseName",
+   "인식": "nameHanja",
+   "근거": "label-score",
+   "결과": "확인 필요",
+   "칸설명": "한문이름 | 한문이름"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "personalInfo[1].selectedItem",
+   "인식": "localTalent",
+   "근거": "local-talent",
+   "결과": "확인 필요",
+   "칸설명": "[가점사항] 국내 비수도권 지역인재 여부 [학사 기준(대학교)]"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "englishName",
+   "인식": "nameEn",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "영문이름 | 영문이름"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "chineseName",
+   "인식": "nameHanja",
+   "근거": "label-score",
+   "결과": "확인 필요",
+   "칸설명": "한문이름 | 한문이름"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "personalInfo[1].selectedItem",
+   "인식": "localTalent",
+   "근거": "local-talent",
+   "결과": "확인 필요",
+   "칸설명": "[가점사항] 국내 비수도권 지역인재 여부 [학사 기준(대학교)]"
+  }
+ ]
+}

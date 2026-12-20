@@ -1,15 +1,15 @@
 // 안내서 그림(새 기능): 설정 화면에 가짜 정보를 넣고 구역별로 찍어 guide/images/에 저장
-// 사용: node test/headless/guide-shots.mjs <확장폴더> [포트=9373]   (로컬 서버 8765 필요)
+// 사용: node test/headless/guide-shots.mjs <확장폴더> [포트=9373]   (로컬 서버 필요: 포트는 WEB, 기본 8765)
 import fs from 'fs'; import { spawn } from 'child_process';
 const [,, dir, port = '9373'] = process.argv; const sleep = ms => new Promise(r => setTimeout(r, ms));
-const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=/private/tmp/claude-501/cdpprof${Date.now()}`, '--window-size=1000,1400', '--force-device-scale-factor=2', 'about:blank'], { stdio: 'ignore' });
+const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=/private/tmp/claude-501/cdpprof${process.pid}-${Date.now()}`, '--window-size=1000,1400', '--force-device-scale-factor=2', 'about:blank'], { stdio: 'ignore' });
 let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${port}/json`)).json(); break; } catch { await sleep(250); } }
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
 let id = 0; const pend = {}; ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id && pend[m.id]) { pend[m.id](m); delete pend[m.id]; } };
 const send = (method, params = {}) => new Promise(r => { const i = ++id; pend[i] = r; ws.send(JSON.stringify({ id: i, method, params })); });
 const ev = async e => { const r = await send('Runtime.evaluate', { expression: e, awaitPromise: true, returnByValue: true }); return r.result.exceptionDetails ? { error: JSON.stringify(r.result.exceptionDetails).slice(0, 300) } : r.result.result.value; };
 await send('Emulation.setDeviceMetricsOverride', { width: 1000, height: 1400, deviceScaleFactor: 2, mobile: false });
-await send('Page.navigate', { url: 'http://127.0.0.1:8765/options.html' }); await sleep(1500);
+await send('Page.navigate', { url: `http://127.0.0.1:${process.env.WEB || 8765}/options.html` }); await sleep(1500);
 const prep = await ev(`(async () => {
   const s = document.createElement('script'); s.src = '/test/sample.js'; document.head.appendChild(s); await new Promise(z => s.onload = z);
   // 가짜 증명사진(회색 바탕 실루엣)

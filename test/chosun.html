@@ -1,0 +1,114 @@
+<!doctype html><meta charset=utf-8><title>조선대(eXbuilder6) 신규임용지원 재현</title><body>
+<!-- 2026-12-07 조선대 a.chosun.ac.kr 칸 목록·칸 구조 기반 재현(값 없음):
+     1) 성명 칸에 title="공백은 입력불가능합니다."가 붙어 visualLabel이 건너뛰어짐
+     2) 윗줄 aria:radio(성별: 남자/여자)가 아랫줄 나뉜 휴대폰 2·3번째 칸의 위쪽 이름표로 오인됨
+     3) 휴대폰 3칸이 각 cl-inputbox로 나뉘어 1번째 칸만 휴대전화번호로 인식됨
+     4) aria:radio 내외국인구분(내국인/외국인) 및 eXbuilder6 cl-radiobutton(mousedown/mouseup/click) -->
+<style>
+.cl-layout-content{position:relative;width:760px;height:360px;font-family:sans-serif;font-size:13px}
+.cl-control{position:absolute;box-sizing:border-box}
+.cl-output{line-height:26px}
+.cl-inputbox input{width:100%;height:26px;box-sizing:border-box}
+.cl-radiobutton{display:flex;gap:12px;align-items:center;height:26px}
+.cl-radiobutton [role="radio"]{cursor:pointer;padding:2px 6px;border:1px solid #ccc}
+.cl-radiobutton [role="radio"][aria-checked="true"]{background:#1f5eff;color:#fff}
+</style>
+<div class="cl-layout cl-scrollbar"><div class="cl-layout-content">
+  <!-- 성명 -->
+  <div class="cl-control cl-output" style="left:10px;top:10px;width:100px">성명</div>
+  <div id="uuid-6b" class="cl-control cl-inputbox cl-even-column" style="left:120px;top:10px;width:180px"><div><input id="in_name" class="cl-text" type="text" title="공백은 입력불가능합니다." tabindex="0"></div></div>
+
+  <!-- 생년월일 -->
+  <div class="cl-control cl-output" style="left:340px;top:10px;width:100px">생년월일</div>
+  <div id="uuid-6c" class="cl-control cl-inputbox" style="left:450px;top:10px;width:180px"><div><input id="in_birth" class="cl-text" type="text" tabindex="0"></div></div>
+
+  <!-- 내외국인구분 / 성별 (aria:radio, eXbuilder6처럼 data-value에 숫자 코드가 있는 경우) -->
+  <div class="cl-control cl-output" style="left:10px;top:52px;width:100px">내외국인구분</div>
+  <div id="rg_local" class="cl-control cl-radiobutton" role="radiogroup" aria-label="내외국인구분" style="left:120px;top:52px;width:180px">
+    <div role="radio" aria-checked="false" data-value="1">내국인</div>
+    <div role="radio" aria-checked="false" data-value="2">외국인</div>
+  </div>
+  <div class="cl-control cl-output" style="left:340px;top:52px;width:100px">성별</div>
+  <div id="rg_gender" class="cl-control cl-radiobutton" role="radiogroup" aria-label="성별" style="left:210px;top:52px;width:180px">
+    <div role="radio" aria-checked="false" data-value="1">남자</div>
+    <div role="radio" aria-checked="false" data-value="2">여자</div>
+  </div>
+
+  <!-- 휴대전화번호 3칸 (넓은 22컬럼 그리드: 각 칸 너비 280px + '-' 구분자 + 서로 다른 중첩 cl-layout-content) -->
+  <div class="cl-control cl-output" style="left:10px;top:94px;width:100px">휴대전화번호</div>
+  <div class="cl-layout" style="position:absolute;left:120px;top:94px;width:280px;height:26px"><div class="cl-layout-content" style="width:280px;height:26px"><div id="uuid-6i" class="cl-control cl-inputbox cl-first-column" style="left:0;top:0;width:280px"><div><input id="in_p1" class="cl-text" type="text" tabindex="0"></div></div></div></div>
+  <div class="cl-control cl-output" style="left:415px;top:94px;width:16px">-</div>
+  <div class="cl-layout" style="position:absolute;left:445px;top:94px;width:280px;height:26px"><div class="cl-layout-content" style="width:280px;height:26px"><div id="uuid-6k" class="cl-control cl-inputbox cl-first-row" style="left:0;top:0;width:280px"><div><input id="in_p2" class="cl-text" type="text" tabindex="0"></div></div></div></div>
+  <div class="cl-control cl-output" style="left:740px;top:94px;width:16px">-</div>
+  <div class="cl-layout" style="position:absolute;left:770px;top:94px;width:280px;height:26px"><div class="cl-layout-content" style="width:280px;height:26px"><div id="uuid-6m" class="cl-control cl-inputbox cl-first-row" style="left:0;top:0;width:280px"><div><input id="in_p3" class="cl-text" type="text" tabindex="0"></div></div></div></div>
+
+  <!-- 이메일 -->
+  <div class="cl-control cl-output" style="left:10px;top:136px;width:100px">이메일</div>
+  <div id="uuid-6p" class="cl-control cl-inputbox" style="left:120px;top:136px;width:240px"><div><input id="in_email" class="cl-text" type="text" tabindex="0"></div></div>
+
+  <!-- eXbuilder6 cl-combobox (병역구분·군별·계급·전역구분: 포커스 전 input 없음, 클릭 시 목록 열림) -->
+  <div class="cl-control cl-output" style="left:10px;top:180px;width:100px">병역구분</div>
+  <div id="cb_mil" class="cl-control cl-combobox" title="병역구분" style="left:120px;top:180px;width:160px;height:24px;border:1px solid #999;display:flex;align-items:center;justify-content:space-between;padding:0 6px"><span class="cb-val">--선택--</span><span class="cl-combobox-button">▼</span></div>
+  <div class="cl-control cl-output" style="left:310px;top:180px;width:80px">군별</div>
+  <div id="cb_branch" class="cl-control cl-combobox" title="군별" style="left:400px;top:180px;width:160px;height:24px;border:1px solid #999;display:flex;align-items:center;justify-content:space-between;padding:0 6px"><span class="cb-val">--선택--</span><span class="cl-combobox-button">▼</span></div>
+  <div class="cl-control cl-output" style="left:10px;top:220px;width:100px">계급</div>
+  <div id="cb_rank" class="cl-control cl-combobox" title="계급" style="left:120px;top:220px;width:160px;height:24px;border:1px solid #999;display:flex;align-items:center;justify-content:space-between;padding:0 6px"><span class="cb-val">--선택--</span><span class="cl-combobox-button">▼</span></div>
+  <div class="cl-control cl-output" style="left:310px;top:220px;width:80px">전역구분</div>
+  <div id="cb_dis" class="cl-control cl-combobox" title="전역구분" style="left:400px;top:220px;width:160px;height:24px;border:1px solid #999;display:flex;align-items:center;justify-content:space-between;padding:0 6px"><span class="cb-val">--선택--</span><span class="cl-combobox-button">▼</span></div>
+
+  <!-- 우편번호 검색 버튼(우편번호 input 없이 버튼으로 공통 우편번호 검색팝업을 여는 eXbuilder6 구조) -->
+  <div class="cl-control cl-output" style="left:10px;top:260px;width:100px">우편번호</div>
+  <div id="zip_disp" class="cl-control cl-output" style="left:120px;top:260px;width:80px"></div>
+  <div class="cl-control cl-button" style="left:210px;top:260px;width:28px;height:24px"><a id="btn_zip" class="cl-text-wrapper" role="button" title="우편번호 검색" tabindex="0" style="display:block;width:24px;height:22px;border:1px solid #999;text-align:center;cursor:pointer">🔍</a></div>
+</div></div>
+<script>
+// eXbuilder6 cl-radiobutton: mousedown에 선택 반응
+for (const rg of document.querySelectorAll('[role="radiogroup"]')) {
+  for (const r of rg.querySelectorAll('[role="radio"]')) {
+    r.addEventListener('mousedown', () => {
+      rg.querySelectorAll('[role="radio"]').forEach(x => x.setAttribute('aria-checked', x === r ? 'true' : 'false'));
+    });
+  }
+}
+// 1번째 휴대폰 칸에 전체 번호(4자리 초과)가 들어오면 거부해 비움
+document.getElementById('in_p1').addEventListener('input', e => { if (e.target.value.length > 4) e.target.value = ''; });
+// eXbuilder6 cl-combobox 동작 재현
+function bindCb(id, items) {
+  const el = document.getElementById(id), val = el.querySelector('.cb-val');
+  el.addEventListener('click', () => {
+    document.querySelectorAll('.cl-combobox-list').forEach(x => x.remove());
+    const r = el.getBoundingClientRect();
+    const list = document.createElement('div'); list.className = 'cl-combobox-list';
+    list.style.cssText = `position:fixed;left:${r.left}px;top:${r.bottom}px;width:${r.width}px;background:#fff;border:1px solid #333;z-index:99`;
+    for (const it of items) {
+      const row = document.createElement('div'); row.className = 'cl-combobox-item'; row.textContent = it; row.style.padding = '3px 6px';
+      row.addEventListener('click', ev => { ev.stopPropagation(); val.textContent = it; list.remove(); });
+      list.appendChild(row);
+    }
+    document.body.appendChild(list);
+  });
+}
+bindCb('cb_mil', ['--선택--', '군필', '미필', '면제']);
+bindCb('cb_branch', ['--선택--', '육군', '해군', '공군']);
+bindCb('cb_rank', ['--선택--', '이병', '일병', '상병', '병장']);
+bindCb('cb_dis', ['--선택--', '만기제대', '의병제대', '의가사제대']);
+// 공통 우편번호 검색팝업 (eXbuilder6 cl-dialog) 재현
+document.getElementById('btn_zip').addEventListener('click', () => {
+  if (document.getElementById('zip_dlg')) return;
+  const dlg = document.createElement('div'); dlg.id = 'zip_dlg'; dlg.className = 'cl-dialog'; dlg.setAttribute('role', 'dialog');
+  dlg.style.cssText = 'position:fixed;left:80px;top:40px;width:520px;background:#fff;border:2px solid #333;padding:12px;z-index:200';
+  dlg.innerHTML = '<div>공통 우편번호 검색팝업</div><div>주소 검색 <input id="zp_q" type="text"> <button type="button" id="zp_go">조회</button></div><div id="zp_rows"></div><div><button type="button" id="zp_ok">선택</button> <button type="button" id="zp_x">닫기</button></div>';
+  document.body.appendChild(dlg);
+  let picked = '';
+  dlg.querySelector('#zp_go').addEventListener('click', () => {
+    const q = dlg.querySelector('#zp_q').value;
+    if (!/을지로/.test(q)) return;
+    dlg.querySelector('#zp_rows').innerHTML = '<div class="cl-grid-row" role="row"><span role="gridcell">04524</span> <span role="gridcell">서울특별시 중구 을지로 79</span></div>';
+    dlg.querySelector('.cl-grid-row').addEventListener('click', () => { picked = '04524'; });
+  });
+  dlg.querySelector('#zp_ok').addEventListener('click', () => { if (picked) { document.getElementById('zip_disp').textContent = picked; dlg.remove(); } });
+  dlg.querySelector('#zp_x').addEventListener('click', () => dlg.remove());
+});
+</script>
+<script src="../schema.js"></script><script src="../alias.js"></script><script src="../qnet.js"></script><script src="engine.js"></script><script src="sample.js"></script>
+</body>

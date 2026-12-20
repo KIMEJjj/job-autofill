@@ -1,0 +1,276 @@
+{
+ "first": {
+  "filled": 9,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 0,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:input:military.militaryTypeCode ¦  ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"military.militaryTypeCode\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "1:input:military.militaryTypeCode ¦ ✓ ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"military.militaryTypeCode\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "2:input:military.militaryTypeCode ¦  ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"military.militaryTypeCode\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "3:select:military.militaryBranchCode ¦ 육군 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"military.militaryBranchCode\\\",\\\"\\\",\\\"군별\\\",\\\"\\\"]\",0]",
+  "4:input:military.militaryRole ¦ 보병 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"military.militaryRole\\\",\\\"\\\",\\\"병과|병과를입력하세요.\\\",\\\"\\\"]\",0]",
+  "5:select:military.militaryPositionCode ¦ 병장 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"military.militaryPositionCode\\\",\\\"\\\",\\\"계급\\\",\\\"\\\"]\",0]",
+  "6:input:military.militaryStartDate ¦ 2025.01.02 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"military.militaryStartDate\\\",\\\"\\\",\\\"복무기간|시작일\\\",\\\"\\\"]\",0]",
+  "7:input:military.militaryEndDate ¦ 2025.06.30 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"military.militaryEndDate\\\",\\\"\\\",\\\"복무기간|종료일\\\",\\\"\\\"]\",0]",
+  "8:select:military.militaryDischargeCode ¦ 만기제대 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"military.militaryDischargeCode\\\",\\\"\\\",\\\"제대구분\\\",\\\"\\\"]\",0]",
+  "9:select:nationality ¦ 대한민국 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"nationality\\\",\\\"\\\",\\\"국적\\\",\\\"\\\"]\",0]",
+  "10:select:pi0 ¦ 예 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"pi0\\\",\\\"\\\",\\\"1.청년(만15세이상만34세이하)여부\\\",\\\"\\\"]\",0]"
+ ],
+ "값2": [
+  "0:input:military.militaryTypeCode ¦  ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"military.militaryTypeCode\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "1:input:military.militaryTypeCode ¦ ✓ ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"military.militaryTypeCode\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "2:input:military.militaryTypeCode ¦  ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"military.militaryTypeCode\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "3:select:military.militaryBranchCode ¦ 육군 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"military.militaryBranchCode\\\",\\\"\\\",\\\"군별\\\",\\\"\\\"]\",0]",
+  "4:input:military.militaryRole ¦ 보병 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"military.militaryRole\\\",\\\"\\\",\\\"병과|병과를입력하세요.\\\",\\\"\\\"]\",0]",
+  "5:select:military.militaryPositionCode ¦ 병장 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"military.militaryPositionCode\\\",\\\"\\\",\\\"계급\\\",\\\"\\\"]\",0]",
+  "6:input:military.militaryStartDate ¦ 2025.01.02 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"military.militaryStartDate\\\",\\\"\\\",\\\"복무기간|시작일\\\",\\\"\\\"]\",0]",
+  "7:input:military.militaryEndDate ¦ 2025.06.30 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"military.militaryEndDate\\\",\\\"\\\",\\\"복무기간|종료일\\\",\\\"\\\"]\",0]",
+  "8:select:military.militaryDischargeCode ¦ 만기제대 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"military.militaryDischargeCode\\\",\\\"\\\",\\\"제대구분\\\",\\\"\\\"]\",0]",
+  "9:select:nationality ¦ 대한민국 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"nationality\\\",\\\"\\\",\\\"국적\\\",\\\"\\\"]\",0]",
+  "10:select:pi0 ¦ 예 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"pi0\\\",\\\"\\\",\\\"1.청년(만15세이상만34세이하)여부\\\",\\\"\\\"]\",0]"
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "military.militaryTypeCode",
+   "인식": "military",
+   "근거": "name-hints",
+   "결과": "채움",
+   "칸설명": "비대상군필미필 | 병역구분"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "military.militaryTypeCode",
+   "인식": "military",
+   "근거": "name-hints",
+   "결과": "채움",
+   "칸설명": "비대상군필미필 | 병역구분"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "military.militaryTypeCode",
+   "인식": "military",
+   "근거": "name-hints",
+   "결과": "채움",
+   "칸설명": "비대상군필미필 | 병역구분"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "military.militaryBranchCode",
+   "인식": "militaryBranch",
+   "근거": "option-content",
+   "결과": "채움",
+   "칸설명": "군별"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "military.militaryRole",
+   "인식": "militarySpecialty",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "병과 | 병과를 입력하세요."
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "military.militaryPositionCode",
+   "인식": "militaryRank",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "계급"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "military.militaryStartDate",
+   "인식": "career.start",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "복무기간 | 시작일"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "military.militaryEndDate",
+   "인식": "career.end",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "복무기간 | 종료일"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "military.militaryDischargeCode",
+   "인식": "militaryDischarge",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "제대구분"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "nationality",
+   "인식": "nationality",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "국적"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "pi0",
+   "인식": "youth",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "1. 청년(만 15세 이상 만 34세 이하) 여부"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "military.militaryTypeCode",
+   "인식": "military",
+   "근거": "name-hints",
+   "결과": "채움",
+   "칸설명": "비대상군필미필 | 병역구분"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "military.militaryTypeCode",
+   "인식": "military",
+   "근거": "name-hints",
+   "결과": "채움",
+   "칸설명": "비대상군필미필 | 병역구분"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "military.militaryTypeCode",
+   "인식": "military",
+   "근거": "name-hints",
+   "결과": "채움",
+   "칸설명": "비대상군필미필 | 병역구분"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "military.militaryBranchCode",
+   "인식": "militaryBranch",
+   "근거": "option-content",
+   "결과": "채움",
+   "칸설명": "군별"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "military.militaryRole",
+   "인식": "militarySpecialty",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "병과 | 병과를 입력하세요."
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "military.militaryPositionCode",
+   "인식": "militaryRank",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "계급"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "military.militaryStartDate",
+   "인식": "career.start",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "복무기간 | 시작일"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "military.militaryEndDate",
+   "인식": "career.end",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "복무기간 | 종료일"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "military.militaryDischargeCode",
+   "인식": "militaryDischarge",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "제대구분"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "nationality",
+   "인식": "nationality",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "국적"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "pi0",
+   "인식": "youth",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "1. 청년(만 15세 이상 만 34세 이하) 여부"
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "first": {
+  "filled": 3,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 0,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:input:candidate.name ¦ HONG GILDONG ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"candidate.name\\\",\\\"candidate-name\\\",\\\"fullname|fullname\\\",\\\"\\\"]\",0]",
+  "1:input:candidate.email ¦ testuser@gmail.com ¦ ok ¦ [\"[\\\"input\\\",\\\"email\\\",\\\"candidate.email\\\",\\\"candidate-email\\\",\\\"emailaddress|emailaddress\\\",\\\"\\\"]\",0]",
+  "2:input:candidate.phone ¦ 010-1234-5678 ¦ ok ¦ [\"[\\\"input\\\",\\\"tel\\\",\\\"candidate.phone\\\",\\\"candidate-phone\\\",\\\"phonenumber|phonenumber\\\",\\\"\\\"]\",0]"
+ ],
+ "값2": [
+  "0:input:candidate.name ¦ HONG GILDONG ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"candidate.name\\\",\\\"candidate-name\\\",\\\"fullname|fullname\\\",\\\"\\\"]\",0]",
+  "1:input:candidate.email ¦ testuser@gmail.com ¦ ok ¦ [\"[\\\"input\\\",\\\"email\\\",\\\"candidate.email\\\",\\\"candidate-email\\\",\\\"emailaddress|emailaddress\\\",\\\"\\\"]\",0]",
+  "2:input:candidate.phone ¦ 010-1234-5678 ¦ ok ¦ [\"[\\\"input\\\",\\\"tel\\\",\\\"candidate.phone\\\",\\\"candidate-phone\\\",\\\"phonenumber|phonenumber\\\",\\\"\\\"]\",0]"
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "candidate.name",
+   "인식": "nameEn",
+   "근거": "full-name-en",
+   "결과": "채움",
+   "칸설명": "Full name * | Full name *"
+  },
+  {
+   "모양": "input",
+   "종류": "input:email",
+   "name": "candidate.email",
+   "인식": "email",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "Email address * | Email address *"
+  },
+  {
+   "모양": "input",
+   "종류": "input:tel",
+   "name": "candidate.phone",
+   "인식": "phone",
+   "근거": "name-hints",
+   "결과": "채움",
+   "칸설명": "Phone number | Phone number"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "candidate.name",
+   "인식": "nameEn",
+   "근거": "full-name-en",
+   "결과": "채움",
+   "칸설명": "Full name * | Full name *"
+  },
+  {
+   "모양": "input",
+   "종류": "input:email",
+   "name": "candidate.email",
+   "인식": "email",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "Email address * | Email address *"
+  },
+  {
+   "모양": "input",
+   "종류": "input:tel",
+   "name": "candidate.phone",
+   "인식": "phone",
+   "근거": "name-hints",
+   "결과": "채움",
+   "칸설명": "Phone number | Phone number"
+  }
+ ]
+}

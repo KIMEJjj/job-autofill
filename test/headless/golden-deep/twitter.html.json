@@ -1,0 +1,176 @@
+{
+ "first": {
+  "filled": 4,
+  "check": 2,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 0,
+  "check": 2,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:input:urls[Twitter] ¦ https://x.com/test-user ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"urls[Twitter]\\\",\\\"twitter\\\",\\\"twitterurl|twitterurl\\\",\\\"\\\"]\",0]",
+  "1:input:urls[LinkedIn] ¦ https://www.linkedin.com/in/test-user ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"urls[LinkedIn]\\\",\\\"linkedin\\\",\\\"linkedinurl|linkedinurl\\\",\\\"\\\"]\",0]",
+  "2:input:urls[GitHub] ¦ https://github.com/test-user ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"urls[GitHub]\\\",\\\"github\\\",\\\"githuburl|githuburl\\\",\\\"\\\"]\",0]",
+  "3:input:urls[Portfolio] ¦ https://test-user.example.com ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"urls[Portfolio]\\\",\\\"portfolio\\\",\\\"portfoliourl|portfoliourl\\\",\\\"\\\"]\",0]",
+  "4:input:other_url ¦  ¦ check ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"other_url\\\",\\\"other-social\\\",\\\"companytwitterurl|companytwitterurl\\\",\\\"\\\"]\",0]",
+  "5:input:other_name ¦  ¦ check ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"other_name\\\",\\\"other-name\\\",\\\"twitterusername|twitterusername\\\",\\\"\\\"]\",0]"
+ ],
+ "값2": [
+  "0:input:urls[Twitter] ¦ https://x.com/test-user ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"urls[Twitter]\\\",\\\"twitter\\\",\\\"twitterurl|twitterurl\\\",\\\"\\\"]\",0]",
+  "1:input:urls[LinkedIn] ¦ https://www.linkedin.com/in/test-user ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"urls[LinkedIn]\\\",\\\"linkedin\\\",\\\"linkedinurl|linkedinurl\\\",\\\"\\\"]\",0]",
+  "2:input:urls[GitHub] ¦ https://github.com/test-user ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"urls[GitHub]\\\",\\\"github\\\",\\\"githuburl|githuburl\\\",\\\"\\\"]\",0]",
+  "3:input:urls[Portfolio] ¦ https://test-user.example.com ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"urls[Portfolio]\\\",\\\"portfolio\\\",\\\"portfoliourl|portfoliourl\\\",\\\"\\\"]\",0]",
+  "4:input:other_url ¦  ¦ check ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"other_url\\\",\\\"other-social\\\",\\\"companytwitterurl|companytwitterurl\\\",\\\"\\\"]\",0]",
+  "5:input:other_name ¦  ¦ check ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"other_name\\\",\\\"other-name\\\",\\\"twitterusername|twitterusername\\\",\\\"\\\"]\",0]"
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "urls[Twitter]",
+   "인식": "twitter",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "Twitter URL | Twitter URL"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "urls[LinkedIn]",
+   "인식": "linkedin",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "LinkedIn URL | LinkedIn URL"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "urls[GitHub]",
+   "인식": "github",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "GitHub URL | GitHub URL"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "urls[Portfolio]",
+   "인식": "portfolio",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "Portfolio URL | Portfolio URL"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "other_url",
+   "인식": "-",
+   "근거": "",
+   "결과": "확인 필요",
+   "칸설명": "Company Twitter URL | Company Twitter URL"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "other_name",
+   "인식": "-",
+   "근거": "",
+   "결과": "확인 필요",
+   "칸설명": "Twitter username | Twitter username"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "urls[Twitter]",
+   "인식": "twitter",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "Twitter URL | Twitter URL"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "urls[LinkedIn]",
+   "인식": "linkedin",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "LinkedIn URL | LinkedIn URL"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "urls[GitHub]",
+   "인식": "github",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "GitHub URL | GitHub URL"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "urls[Portfolio]",
+   "인식": "portfolio",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "Portfolio URL | Portfolio URL"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "other_url",
+   "인식": "-",
+   "근거": "",
+   "결과": "확인 필요",
+   "칸설명": "Company Twitter URL | Company Twitter URL"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "other_name",
+   "인식": "-",
+   "근거": "",
+   "결과": "확인 필요",
+   "칸설명": "Twitter username | Twitter username"
+  }
+ ]
+}

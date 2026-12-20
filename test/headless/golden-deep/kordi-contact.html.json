@@ -1,0 +1,136 @@
+{
+ "first": {
+  "filled": 7,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 3,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:input:input-384 ¦ 010 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"input-384\\\",\\\"emergency-prefix\\\",\\\"비상연락처|비상연락처\\\",\\\"\\\"]\",0]",
+  "1:input:emergency_number ¦ 98765432 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"emergency_number\\\",\\\"emergency-number\\\",\\\"전화번호|비상연락처|전화번호|전화번호\\\",\\\"\\\"]\",0]",
+  "2:input:input-394 ¦ 3 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"input-394\\\",\\\"birth-month\\\",\\\"월|생년월일|월|월\\\",\\\"\\\"]\",0]",
+  "3:input:input-397 ¦ 7 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"input-397\\\",\\\"birth-day\\\",\\\"일|생년월일|일|일\\\",\\\"\\\"]\",0]"
+ ],
+ "값2": [
+  "0:input:input-384 ¦ 010 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"input-384\\\",\\\"emergency-prefix\\\",\\\"비상연락처|비상연락처\\\",\\\"\\\"]\",0]",
+  "1:input:emergency_number ¦ 98765432 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"emergency_number\\\",\\\"emergency-number\\\",\\\"전화번호|비상연락처|전화번호|전화번호\\\",\\\"\\\"]\",0]",
+  "2:input:input-394 ¦ 3 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"input-394\\\",\\\"birth-month\\\",\\\"월|생년월일|월|월\\\",\\\"\\\"]\",0]",
+  "3:input:input-397 ¦ 7 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"input-397\\\",\\\"birth-day\\\",\\\"일|생년월일|일|일\\\",\\\"\\\"]\",0]"
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "input-384",
+   "인식": "emergencyPhone",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "비상연락처 | 비상연락처"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "emergency_number",
+   "인식": "emergencyPhone",
+   "근거": "emergency-number-attr",
+   "결과": "채움",
+   "칸설명": "전화번호 | 비상연락처 | 전화번호 | 전화번호"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "input-394",
+   "인식": "birth",
+   "근거": "birth-part",
+   "결과": "채움",
+   "칸설명": "월 | 생년월일 | 월 | 월"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "input-397",
+   "인식": "birth",
+   "근거": "birth-part",
+   "결과": "채움",
+   "칸설명": "일 | 생년월일 | 일 | 일"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "input-384",
+   "인식": "emergencyPhone",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "비상연락처 | 비상연락처"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "emergency_number",
+   "인식": "emergencyPhone",
+   "근거": "emergency-number-attr",
+   "결과": "채움",
+   "칸설명": "전화번호 | 비상연락처 | 전화번호 | 전화번호"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "input-394",
+   "인식": "birth",
+   "근거": "birth-part",
+   "결과": "채움",
+   "칸설명": "월 | 생년월일 | 월 | 월"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "input-397",
+   "인식": "birth",
+   "근거": "birth-part",
+   "결과": "채움",
+   "칸설명": "일 | 생년월일 | 일 | 일"
+  }
+ ]
+}

@@ -1,0 +1,176 @@
+{
+ "first": {
+  "filled": 6,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 0,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:input:eid ¦ testuser ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"eid\\\",\\\"\\\",\\\"이메일\\\",\\\"\\\"]\",0]",
+  "1:input:edom ¦ gmail.com ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"edom\\\",\\\"\\\",\\\"이메일|@\\\",\\\"\\\"]\",0]",
+  "2:select:esel ¦ gmail.com ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"esel\\\",\\\"\\\",\\\"이메일\\\",\\\"\\\"]\",0]",
+  "3:input:p1 ¦ 010 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"p1\\\",\\\"\\\",\\\"휴대폰\\\",\\\"\\\"]\",0]",
+  "4:input:p2 ¦ 1234 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"p2\\\",\\\"\\\",\\\"휴대폰|-\\\",\\\"\\\"]\",0]",
+  "5:input:p3 ¦ 5678 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"p3\\\",\\\"\\\",\\\"휴대폰|-\\\",\\\"\\\"]\",0]"
+ ],
+ "값2": [
+  "0:input:eid ¦ testuser ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"eid\\\",\\\"\\\",\\\"이메일\\\",\\\"\\\"]\",0]",
+  "1:input:edom ¦ gmail.com ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"edom\\\",\\\"\\\",\\\"이메일|@\\\",\\\"\\\"]\",0]",
+  "2:select:esel ¦ gmail.com ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"esel\\\",\\\"\\\",\\\"이메일\\\",\\\"\\\"]\",0]",
+  "3:input:p1 ¦ 010 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"p1\\\",\\\"\\\",\\\"휴대폰\\\",\\\"\\\"]\",0]",
+  "4:input:p2 ¦ 1234 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"p2\\\",\\\"\\\",\\\"휴대폰|-\\\",\\\"\\\"]\",0]",
+  "5:input:p3 ¦ 5678 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"p3\\\",\\\"\\\",\\\"휴대폰|-\\\",\\\"\\\"]\",0]"
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "eid",
+   "인식": "email",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "이메일"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "edom",
+   "인식": "email",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "이메일 | @"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "esel",
+   "인식": "email",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "이메일"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "p1",
+   "인식": "phone",
+   "근거": "mobile-label",
+   "결과": "채움",
+   "칸설명": "휴대폰"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "p2",
+   "인식": "phone",
+   "근거": "mobile-label",
+   "결과": "채움",
+   "칸설명": "휴대폰 | -"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "p3",
+   "인식": "phone",
+   "근거": "mobile-label",
+   "결과": "채움",
+   "칸설명": "휴대폰 | -"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "eid",
+   "인식": "email",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "이메일"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "edom",
+   "인식": "email",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "이메일 | @"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "esel",
+   "인식": "email",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "이메일"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "p1",
+   "인식": "phone",
+   "근거": "mobile-label",
+   "결과": "채움",
+   "칸설명": "휴대폰"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "p2",
+   "인식": "phone",
+   "근거": "mobile-label",
+   "결과": "채움",
+   "칸설명": "휴대폰 | -"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "p3",
+   "인식": "phone",
+   "근거": "mobile-label",
+   "결과": "채움",
+   "칸설명": "휴대폰 | -"
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "first": {
+  "filled": 3,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 0,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:input:zipEncpt ¦ 04524 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"zipEncpt\\\",\\\"zip\\\",\\\"현주소|우편번호|현주소|우편번호|우편번호\\\",\\\"certificates\\\"]\",0]",
+  "1:input:roadNmAddrEncpt1 ¦ 서울특별시 중구 을지로 79 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"roadNmAddrEncpt1\\\",\\\"road1\\\",\\\"현주소|도로명검색|시군구주소|현주소|도로명검색|시군구주소|시군구주소\\\",\\\"certificates\\\"]\",0]",
+  "2:input:roadNmAddrEncpt2 ¦ 101동 1001호 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"roadNmAddrEncpt2\\\",\\\"road2\\\",\\\"현주소|도로명검색|상세주소입력|현주소|도로명검색|상세주소입력|상세주소입력\\\",\\\"certificates\\\"]\",0]"
+ ],
+ "값2": [
+  "0:input:zipEncpt ¦ 04524 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"zipEncpt\\\",\\\"zip\\\",\\\"현주소|우편번호|현주소|우편번호|우편번호\\\",\\\"certificates\\\"]\",0]",
+  "1:input:roadNmAddrEncpt1 ¦ 서울특별시 중구 을지로 79 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"roadNmAddrEncpt1\\\",\\\"road1\\\",\\\"현주소|도로명검색|시군구주소|현주소|도로명검색|시군구주소|시군구주소\\\",\\\"certificates\\\"]\",0]",
+  "2:input:roadNmAddrEncpt2 ¦ 101동 1001호 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"roadNmAddrEncpt2\\\",\\\"road2\\\",\\\"현주소|도로명검색|상세주소입력|현주소|도로명검색|상세주소입력|상세주소입력\\\",\\\"certificates\\\"]\",0]"
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "zipEncpt",
+   "인식": "zip",
+   "근거": "zip-label",
+   "결과": "채움",
+   "칸설명": "*현주소 | 우편번호 | *현주소 | 우편번호 | 우편번호"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "roadNmAddrEncpt1",
+   "인식": "address1",
+   "근거": "road-address-name",
+   "결과": "채움",
+   "칸설명": "*현주소 | 도로명 검색 | 시군구 주소 | *현주소 | 도로명 검색 | 시군구 주소 | 시군구 주소"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "roadNmAddrEncpt2",
+   "인식": "address2",
+   "근거": "road-address-name",
+   "결과": "채움",
+   "칸설명": "*현주소 | 도로명 검색 | 상세주소 입력 | *현주소 | 도로명 검색 | 상세주소 입력 | 상세주소 입력"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "zipEncpt",
+   "인식": "zip",
+   "근거": "zip-label",
+   "결과": "채움",
+   "칸설명": "*현주소 | 우편번호 | *현주소 | 우편번호 | 우편번호"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "roadNmAddrEncpt1",
+   "인식": "address1",
+   "근거": "road-address-name",
+   "결과": "채움",
+   "칸설명": "*현주소 | 도로명 검색 | 시군구 주소 | *현주소 | 도로명 검색 | 시군구 주소 | 시군구 주소"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "roadNmAddrEncpt2",
+   "인식": "address2",
+   "근거": "road-address-name",
+   "결과": "채움",
+   "칸설명": "*현주소 | 도로명 검색 | 상세주소 입력 | *현주소 | 도로명 검색 | 상세주소 입력 | 상세주소 입력"
+  }
+ ]
+}

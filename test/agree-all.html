@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><title>전부 동의가 있는 동의 화면</title>
+<!-- ?all=none 전부 동의 없음 · ?all=lock 잠김 · ?all=long 긴 문장 속 '모두 동의'(개별 항목) -->
+<div id="top"></div>
+<div><label><input type="checkbox" class="i" id="c1"> 개인정보 수집 및 이용에 동의합니다.</label></div>
+<div><label><input type="checkbox" class="i" id="c2"> [선택] 채용 소식 수신에 동의합니다.</label></div>
+<div>제3자 제공 <label><input type="radio" name="r1" value="Y">동의함</label><label><input type="radio" name="r1" value="N">동의하지 않음</label></div>
+<div><label><input type="checkbox" class="i" id="c3"> [필수] 선택정보 처리에 동의합니다.</label></div>
+<div><b>[선택]</b> 인재풀 등록 <label><input type="radio" name="r2" value="Y2">동의함</label><label><input type="radio" name="r2" value="N2">동의하지 않음</label></div>
+<script>
+const M = new URLSearchParams(location.search).get('all');
+if (M !== 'none') top_().innerHTML = M === 'long' ? '<label><input type="checkbox" id="all"> 본인은 위 채용 절차 안내와 유의사항을 끝까지 읽었으며 그 내용에 모두 동의합니다.</label>' : `<label><input type="checkbox" id="all" ${M === 'lock' ? 'disabled' : ''}> 약관 전체 동의</label>`;
+function top_() { return document.getElementById('top'); }
+window.clicks = [];
+// 사이트처럼: 전체 동의를 누르면 조금 뒤 모두 체크됨
+const A = document.getElementById('all'); if (A && M !== 'long') A.addEventListener('change', () => setTimeout(() => { document.querySelectorAll('.i').forEach(i => i.checked = A.checked); document.querySelectorAll('[value^=Y]').forEach(i => i.checked = A.checked); }, 100));
+if (M === 'mine') document.getElementById('c2').checked = true; document.querySelectorAll('input').forEach(i => i.addEventListener('click', () => clicks.push(i.id || i.value)));
+</script>
+<script src="../schema.js"></script><script src="../alias.js"></script><script src="../qnet.js"></script><script src="engine.js"></script>

@@ -21,3 +21,6 @@ native/pubfill-keychain
 
 # 이 컴퓨터 전용 AI 작업 규칙(로컬 경로·개인 작업 기록). 공개용 안내는 AGENTS.md
 AGENTS.local.md
+
+# AI 작업 기록(비공개: 지원 이력 포함)
+기록/

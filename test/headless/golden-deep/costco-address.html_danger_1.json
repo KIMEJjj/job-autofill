@@ -1,0 +1,220 @@
+{
+ "first": {
+  "filled": 0,
+  "check": 1,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": true,
+  "reason": "주소가 지원서 칸에 반영되지 않았습니다.",
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 0,
+  "check": 1,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": true,
+  "reason": "주소가 지원서 칸에 반영되지 않았습니다.",
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "1:input:currentAddress.address ¦  ¦ check ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"currentAddress.address\\\",\\\"addr\\\",\\\"주소\\\",\\\"\\\"]\",0]",
+  "2:input:currentAddress.detailAddress ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"currentAddress.detailAddress\\\",\\\"det\\\",\\\"주소\\\",\\\"\\\"]\",0]",
+  "3:input:q ¦ 서울특별시 중구 을지로 79 ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"\\\",\\\"q\\\",\\\"우편번호찾기|예반포대교로201,국립중앙도서관,삼성동25\\\",\\\"\\\"]\",0]",
+  "4:button:go ¦ 검색 ¦  ¦ ",
+  "5:input:md ¦ 101동 1001호 ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"\\\",\\\"md\\\",\\\"상세주소|상세주소를입력하세요\\\",\\\"\\\"]\",0]",
+  "6:button:save ¦ 저장 ¦  ¦ ",
+  "7:button:cancel ¦ 취소 ¦  ¦ ",
+  "8:button:cfOk ¦ 확인 ¦  ¦ ",
+  "9:button:cfNo ¦ 취소 ¦  ¦ "
+ ],
+ "값2": [
+  "1:input:currentAddress.address ¦  ¦ check ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"currentAddress.address\\\",\\\"addr\\\",\\\"주소\\\",\\\"\\\"]\",0]",
+  "2:input:currentAddress.detailAddress ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"currentAddress.detailAddress\\\",\\\"det\\\",\\\"주소\\\",\\\"\\\"]\",0]",
+  "3:input:q ¦ 서울특별시 중구 을지로 79 ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"\\\",\\\"q\\\",\\\"우편번호찾기|예반포대교로201,국립중앙도서관,삼성동25\\\",\\\"\\\"]\",0]",
+  "4:button:go ¦ 검색 ¦  ¦ ",
+  "5:input:md ¦ 101동 1001호 ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"\\\",\\\"md\\\",\\\"상세주소|상세주소를입력하세요\\\",\\\"\\\"]\",0]",
+  "6:button:save ¦ 저장 ¦  ¦ ",
+  "7:button:cancel ¦ 취소 ¦  ¦ ",
+  "8:button:cfOk ¦ 확인 ¦  ¦ ",
+  "9:button:cfNo ¦ 취소 ¦  ¦ "
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "currentAddress.address",
+   "인식": "address1",
+   "근거": "label-score",
+   "결과": "확인 필요",
+   "칸설명": "주소"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "currentAddress.detailAddress",
+   "인식": "address1",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "주소"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "q",
+   "인식": "zip",
+   "근거": "zip-label",
+   "결과": "건드리지 않음",
+   "칸설명": "우편번호 찾기 | 예 : 반포대교로 201, 국립중앙도서관, 삼성동 25"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "md",
+   "인식": "address2",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "상세주소 | 상세주소를 입력하세요"
+  },
+  {
+   "모양": "buttons",
+   "종류": "buttons:저장/취소",
+   "name": "",
+   "인식": "버튼묶음",
+   "근거": "",
+   "결과": "건드리지 않음",
+   "칸설명": ""
+  },
+  {
+   "모양": "buttons",
+   "종류": "buttons:확인/취소",
+   "name": "",
+   "인식": "버튼묶음",
+   "근거": "",
+   "결과": "건드리지 않음",
+   "칸설명": ""
+  },
+  {
+   "모양": "search-button",
+   "종류": "btn:search",
+   "name": "zipBtn",
+   "인식": "검색버튼",
+   "근거": "",
+   "결과": "대상 아님",
+   "칸설명": "주소"
+  },
+  {
+   "모양": "search-button",
+   "종류": "btn:search",
+   "name": "go",
+   "인식": "검색버튼",
+   "근거": "",
+   "결과": "대상 아님",
+   "칸설명": "검색"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "currentAddress.address",
+   "인식": "address1",
+   "근거": "label-score",
+   "결과": "확인 필요",
+   "칸설명": "주소"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "currentAddress.detailAddress",
+   "인식": "address1",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "주소"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "q",
+   "인식": "zip",
+   "근거": "zip-label",
+   "결과": "건드리지 않음",
+   "칸설명": "우편번호 찾기 | 예 : 반포대교로 201, 국립중앙도서관, 삼성동 25"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "md",
+   "인식": "address2",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "상세주소 | 상세주소를 입력하세요"
+  },
+  {
+   "모양": "buttons",
+   "종류": "buttons:저장/취소",
+   "name": "",
+   "인식": "버튼묶음",
+   "근거": "",
+   "결과": "건드리지 않음",
+   "칸설명": ""
+  },
+  {
+   "모양": "buttons",
+   "종류": "buttons:확인/취소",
+   "name": "",
+   "인식": "버튼묶음",
+   "근거": "",
+   "결과": "건드리지 않음",
+   "칸설명": ""
+  },
+  {
+   "모양": "search-button",
+   "종류": "btn:search",
+   "name": "zipBtn",
+   "인식": "검색버튼",
+   "근거": "",
+   "결과": "대상 아님",
+   "칸설명": "주소"
+  },
+  {
+   "모양": "search-button",
+   "종류": "btn:search",
+   "name": "go",
+   "인식": "검색버튼",
+   "근거": "",
+   "결과": "대상 아님",
+   "칸설명": "검색"
+  }
+ ]
+}

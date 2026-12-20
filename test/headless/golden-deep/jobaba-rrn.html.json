@@ -1,0 +1,136 @@
+{
+ "first": {
+  "filled": 3,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 0,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:input:V2_01_0001 ¦ 홍길동 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"V2_01_0001\\\",\\\"\\\",\\\"이름\\\",\\\"\\\"]\",0]",
+  "1:input:V2_01_0004_01 ¦ 991231 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"V2_01_0004_01\\\",\\\"\\\",\\\"주민등록번호\\\",\\\"\\\"]\",0]",
+  "2:input:V2_01_0004_02 ¦ 0123456 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"V2_01_0004_02\\\",\\\"\\\",\\\"-\\\",\\\"\\\"]\",0]",
+  "3:input:V2_01_0099 ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"V2_01_0099\\\",\\\"\\\",\\\"주민등록상주소\\\",\\\"\\\"]\",0]"
+ ],
+ "값2": [
+  "0:input:V2_01_0001 ¦ 홍길동 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"V2_01_0001\\\",\\\"\\\",\\\"이름\\\",\\\"\\\"]\",0]",
+  "1:input:V2_01_0004_01 ¦ 991231 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"V2_01_0004_01\\\",\\\"\\\",\\\"주민등록번호\\\",\\\"\\\"]\",0]",
+  "2:input:V2_01_0004_02 ¦ 0123456 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"V2_01_0004_02\\\",\\\"\\\",\\\"-\\\",\\\"\\\"]\",0]",
+  "3:input:V2_01_0099 ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"V2_01_0099\\\",\\\"\\\",\\\"주민등록상주소\\\",\\\"\\\"]\",0]"
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "V2_01_0001",
+   "인식": "name",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "이름"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "V2_01_0004_01",
+   "인식": "rrn",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "주민등록번호"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "V2_01_0004_02",
+   "인식": "rrn",
+   "근거": "layout-split",
+   "결과": "채움",
+   "칸설명": "-"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "V2_01_0099",
+   "인식": "(제외)",
+   "근거": "registered-address",
+   "결과": "제외",
+   "칸설명": "주민등록상 주소"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "V2_01_0001",
+   "인식": "name",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "이름"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "V2_01_0004_01",
+   "인식": "rrn",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "주민등록번호"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "V2_01_0004_02",
+   "인식": "rrn",
+   "근거": "layout-split",
+   "결과": "채움",
+   "칸설명": "-"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "V2_01_0099",
+   "인식": "(제외)",
+   "근거": "registered-address",
+   "결과": "제외",
+   "칸설명": "주민등록상 주소"
+  }
+ ]
+}

@@ -1,0 +1,240 @@
+{
+ "first": {
+  "filled": 7,
+  "check": 1,
+  "missing": [
+   "국적"
+  ],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 0,
+  "check": 1,
+  "missing": [
+   "국적"
+  ],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:input:email ¦ testuser@gmail.com ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"email\\\",\\\"\\\",\\\"이메일e-mail\\\",\\\"\\\"]\",0]",
+  "1:input:nameKor ¦ 홍길동 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"nameKor\\\",\\\"\\\",\\\"성명(국문)name\\\",\\\"\\\"]\",0]",
+  "2:input:nameEng ¦ HONG GILDONG ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"nameEng\\\",\\\"\\\",\\\"성명(영문)name(english)\\\",\\\"\\\"]\",0]",
+  "3:input:sex ¦ ✓ ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"sex\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "4:input:sex ¦  ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"sex\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "5:input:birthDay ¦ 1999-03-07 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"birthDay\\\",\\\"\\\",\\\"주민등록상생년월일dateofbirth(1900-01-01)\\\",\\\"\\\"]\",0]",
+  "6:input:mobile ¦ 010-1234-5678 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"mobile\\\",\\\"\\\",\\\"휴대폰번호mobilephone\\\",\\\"\\\"]\",0]",
+  "7:select:nation ¦  ¦ check ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"nation\\\",\\\"\\\",\\\"국가\\\",\\\"\\\"]\",0]",
+  "8:input:juminBack ¦ 0123456 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"juminBack\\\",\\\"\\\",\\\"주민등록번호뒷자리\\\",\\\"\\\"]\",0]"
+ ],
+ "값2": [
+  "0:input:email ¦ testuser@gmail.com ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"email\\\",\\\"\\\",\\\"이메일e-mail\\\",\\\"\\\"]\",0]",
+  "1:input:nameKor ¦ 홍길동 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"nameKor\\\",\\\"\\\",\\\"성명(국문)name\\\",\\\"\\\"]\",0]",
+  "2:input:nameEng ¦ HONG GILDONG ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"nameEng\\\",\\\"\\\",\\\"성명(영문)name(english)\\\",\\\"\\\"]\",0]",
+  "3:input:sex ¦ ✓ ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"sex\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "4:input:sex ¦  ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"sex\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "5:input:birthDay ¦ 1999-03-07 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"birthDay\\\",\\\"\\\",\\\"주민등록상생년월일dateofbirth(1900-01-01)\\\",\\\"\\\"]\",0]",
+  "6:input:mobile ¦ 010-1234-5678 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"mobile\\\",\\\"\\\",\\\"휴대폰번호mobilephone\\\",\\\"\\\"]\",0]",
+  "7:select:nation ¦  ¦ check ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"nation\\\",\\\"\\\",\\\"국가\\\",\\\"\\\"]\",0]",
+  "8:input:juminBack ¦ 0123456 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"juminBack\\\",\\\"\\\",\\\"주민등록번호뒷자리\\\",\\\"\\\"]\",0]"
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "email",
+   "인식": "email",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "* 이메일E-mail"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "nameKor",
+   "인식": "name",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "* 성명 (국문)Name"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "nameEng",
+   "인식": "nameEn",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "*성명 (영문)Name (English)"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "sex",
+   "인식": "gender",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "* 성별 | * 성별"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "sex",
+   "인식": "gender",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "* 성별 | * 성별"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "birthDay",
+   "인식": "birth",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "* 주민등록 상 생년월일Date of birth(1900-01-01)"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "mobile",
+   "인식": "phone",
+   "근거": "mobile-label",
+   "결과": "채움",
+   "칸설명": "* 휴대폰번호Mobile Phone"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "nation",
+   "인식": "nationality",
+   "근거": "country-options",
+   "결과": "확인 필요",
+   "칸설명": "* 국가"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "juminBack",
+   "인식": "rrn",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "주민등록번호 뒷자리"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "email",
+   "인식": "email",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "* 이메일E-mail"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "nameKor",
+   "인식": "name",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "* 성명 (국문)Name"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "nameEng",
+   "인식": "nameEn",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "*성명 (영문)Name (English)"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "sex",
+   "인식": "gender",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "* 성별 | * 성별"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "sex",
+   "인식": "gender",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "* 성별 | * 성별"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "birthDay",
+   "인식": "birth",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "* 주민등록 상 생년월일Date of birth(1900-01-01)"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "mobile",
+   "인식": "phone",
+   "근거": "mobile-label",
+   "결과": "채움",
+   "칸설명": "* 휴대폰번호Mobile Phone"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "nation",
+   "인식": "nationality",
+   "근거": "country-options",
+   "결과": "확인 필요",
+   "칸설명": "* 국가"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "juminBack",
+   "인식": "rrn",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "주민등록번호 뒷자리"
+  }
+ ]
+}

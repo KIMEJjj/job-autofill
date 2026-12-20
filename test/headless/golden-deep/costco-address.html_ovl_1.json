@@ -1,0 +1,131 @@
+{
+ "first": {
+  "filled": 1,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": true,
+  "done": true,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 0,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:input:currentAddress.zipCode ¦ 04524 ¦  ¦ ",
+  "1:input:currentAddress.address ¦ 서울특별시 중구 을지로 79 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"currentAddress.address\\\",\\\"addr\\\",\\\"주소\\\",\\\"\\\"]\",0]",
+  "2:input:currentAddress.detailAddress ¦ 101동 1001호 ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"currentAddress.detailAddress\\\",\\\"det\\\",\\\"주소\\\",\\\"\\\"]\",0]",
+  "3:input:q ¦ 서울특별시 중구 을지로 79 ¦  ¦ ",
+  "4:button:go ¦ 검색 ¦  ¦ ",
+  "6:input:md ¦ 101동 1001호 ¦  ¦ ",
+  "7:button:save ¦ 저장 ¦  ¦ ",
+  "8:button:cancel ¦ 취소 ¦  ¦ ",
+  "9:button:cfOk ¦ 확인 ¦  ¦ ",
+  "10:button:cfNo ¦ 취소 ¦  ¦ "
+ ],
+ "값2": [
+  "0:input:currentAddress.zipCode ¦ 04524 ¦  ¦ ",
+  "1:input:currentAddress.address ¦ 서울특별시 중구 을지로 79 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"currentAddress.address\\\",\\\"addr\\\",\\\"주소\\\",\\\"\\\"]\",0]",
+  "2:input:currentAddress.detailAddress ¦ 101동 1001호 ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"currentAddress.detailAddress\\\",\\\"det\\\",\\\"주소\\\",\\\"\\\"]\",0]",
+  "3:input:q ¦ 서울특별시 중구 을지로 79 ¦  ¦ ",
+  "4:button:go ¦ 검색 ¦  ¦ ",
+  "6:input:md ¦ 101동 1001호 ¦  ¦ ",
+  "7:button:save ¦ 저장 ¦  ¦ ",
+  "8:button:cancel ¦ 취소 ¦  ¦ ",
+  "9:button:cfOk ¦ 확인 ¦  ¦ ",
+  "10:button:cfNo ¦ 취소 ¦  ¦ "
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "currentAddress.address",
+   "인식": "address1",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "주소"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "currentAddress.detailAddress",
+   "인식": "address1",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "주소"
+  },
+  {
+   "모양": "search-button",
+   "종류": "btn:search",
+   "name": "zipBtn",
+   "인식": "검색버튼",
+   "근거": "",
+   "결과": "대상 아님",
+   "칸설명": "주소"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "currentAddress.address",
+   "인식": "address1",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "주소"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "currentAddress.detailAddress",
+   "인식": "address1",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "주소"
+  },
+  {
+   "모양": "search-button",
+   "종류": "btn:search",
+   "name": "zipBtn",
+   "인식": "검색버튼",
+   "근거": "",
+   "결과": "대상 아님",
+   "칸설명": "주소"
+  }
+ ]
+}

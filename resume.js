@@ -115,7 +115,8 @@
   const today = () => { const d = new Date(); return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일`; };
 
   // ---------- Word(.docx) ----------
-  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  // XML·HTML에 넣을 글자: & < > 바꾸기 + Word가 거부하는 제어 문자(탭·줄바꿈 제외) 지우기
+  const esc = s => String(s).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const W = 9638; // A4 본문 폭(twip, 좌우 여백 2cm)
   function run(text, opt = {}) { return `<w:r><w:rPr>${opt.b ? '<w:b/>' : ''}${opt.sz ? `<w:sz w:val="${opt.sz}"/><w:szCs w:val="${opt.sz}"/>` : ''}</w:rPr><w:t xml:space="preserve">${esc(text)}</w:t></w:r>`; }
   function para(text, opt = {}) { return `<w:p><w:pPr>${opt.jc ? `<w:jc w:val="${opt.jc}"/>` : ''}<w:spacing w:before="${opt.before || 0}" w:after="${opt.after || 0}"/></w:pPr>${text ? run(text, opt) : ''}</w:p>`; }
@@ -170,7 +171,7 @@
   }
 
   // ---------- 인쇄 화면(PDF로 저장) ----------
-  const h = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const h = esc;
   function toHtml(profile, sel) {
     const m = model(profile, sel);
     const pairs = []; for (let i = 0; i < m.personal.length; i += 2) pairs.push(m.personal.slice(i, i + 2));

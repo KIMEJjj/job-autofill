@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>잡바바(apply.jobaba.net) 사업 신청서 재현: 주민등록번호 앞 6자리·뒤 7자리 두 칸</title>
+<style>/* 실제 화면 좌표(앞 칸 180,338 204x46 · 뒤 칸 421,338 192x46)처럼 두 칸 사이를 37px 정도로 */ li{list-style:none;margin:8px 0} li>label{display:inline-block;width:150px} .w50p{display:inline-block;vertical-align:middle} .bf_input input{width:192px;height:40px;box-sizing:border-box} span.dash{display:inline-block;width:30px;text-align:center}</style></head><body>
+<!-- 사용자가 준 칸 목록 복사(값 제외) 구조 그대로: 뒤 칸 이름표는 '-'뿐 -->
+<fieldset id="fieldset_54546" class="m-fieldset"><ul id="group_ul_54546_0">
+<li><label>이름</label><div class="bf_input"><input name="V2_01_0001" type="text" class="form-control"></div></li>
+<li><label>주민등록번호</label>
+  <div class="bf_mail w50p"><div class="bf_input"><input name="V2_01_0004_01" type="text" class="form-control jumin" autocomplete="off" maxlength="6" data-item-kind-cd="USER_INFO" data-item-s-kind-cd="JUMIN" data-basic-yn="Y" data-item-encryp-yn="Y" data-req-yn="Y" data-validation-type="JUMIN_NUM" data-group-sort="0"></div></div>
+  <span class="dash">-</span>
+  <div class="bf_mail w50p"><div class="bf_input"><input name="V2_01_0004_02" type="text" class="form-control jumin" autocomplete="off" maxlength="7" data-req-yn="Y" data-validation-type="JUMIN_NUM" data-group-sort="0"></div></div>
+</li>
+<li><label>주민등록상 주소</label><div class="bf_input"><input name="V2_01_0099" type="text" class="form-control"></div></li>
+</ul></fieldset>
+<script src="../schema.js"></script><script src="../alias.js"></script><script src="../qnet.js"></script><script src="engine.js"></script><script src="sample.js"></script>
+</body></html>

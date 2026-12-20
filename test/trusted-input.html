@@ -1,0 +1,18 @@
+<!doctype html><meta charset=utf-8><title>신뢰 입력(isTrusted) 전용 폼 재현</title><body>
+<!-- JS 합성 이벤트(isTrusted:false)를 거부하고 브라우저 실제 입력(isTrusted:true)만 받는 까다로운 폼 재현 -->
+<form style="font-family:sans-serif;padding:20px;display:grid;gap:12px;max-width:420px">
+  <label>성명 <input id="ti_name" type="text" autocomplete="off"></label>
+  <label>우편번호 <input id="ti_zip" type="text" autocomplete="off"></label>
+  <label>이메일 <input id="ti_email" type="text" autocomplete="off"></label>
+  <label>비밀번호 <input id="ti_pw" type="password" autocomplete="off"></label>
+</form>
+<script>
+for (const id of ['ti_name', 'ti_zip', 'ti_email']) {
+  const el = document.getElementById(id);
+  el.addEventListener('input', e => {
+    if (!e.isTrusted) { el.value = ''; return; }
+    el.dataset.trusted = el.value;
+  });
+}
+</script>
+</body>

@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>쓰기·누르기 통로(engine/io.js)가 거부하는 것</title>
+<form onsubmit="window.submits++;return false">
+<button type="button" class="no">최종제출</button><button type="button" class="no">지원서 제출</button><button type="button" class="no">접수하기</button><button type="button" class="no"><span>결제하기</span></button><a href="#" class="no">로그아웃</a><input type="submit" class="no" value="제출"><button class="no">Submit application</button>
+<button type="button" class="yes">최종학력을 선택해주세요.</button><button type="button" class="yes">제출서류</button><button type="button" class="yes">확인</button><button type="button" class="yes">다음</button>
+</form>
+<div id="c1"><p>지원서를 제출하시겠습니까?</p><div><button type="button">확인</button></div></div><div id="c2"><p>주소를 저장하시겠습니까?</p><div><button type="button">확인</button></div></div>
+<input id="pw" type="password"><input id="otp" name="authNo"><input id="nm" name="nm">
+<script>window.submits=0;document.querySelectorAll('button,a,input[type=submit]').forEach(b=>b.addEventListener('click',()=>b.dataset.n=+(b.dataset.n||0)+1));</script>
+<script src="../schema.js"></script><script src="../alias.js"></script><script src="../qnet.js"></script><script src="sample.js"></script><script src="engine.js"></script>

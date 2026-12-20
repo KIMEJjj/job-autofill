@@ -7,7 +7,7 @@
 
 - [ ] `test/`에 가짜 정보로 만든 재현 페이지와 `test/headless/`의 확인 스크립트를 추가했고, `test/headless/all.sh`에 기대값을 넣었습니다.
 - [ ] `test/headless/all.sh`를 돌려 **전체 통과**했습니다. (마지막 줄을 아래에 붙여 주세요)
-- [ ] `manifest.json`의 version과 `fill.js`의 `ENGINE`을 같은 값으로 올렸습니다.
+- [ ] `manifest.json`의 version과 `engine/base.js`의 `ENGINE`을 같은 값으로 올렸습니다.
 - [ ] 실제 개인정보(이름·연락처·주소·캡처)를 넣지 않았습니다.
 - [ ] 외부로 보내는 코드, 제출·로그인 버튼을 누르는 코드, 권한 추가, 암호화 변경이 **없습니다**. (있다면 이유를 아래에 적어 주세요)
 

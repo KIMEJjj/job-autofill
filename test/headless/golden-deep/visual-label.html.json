@@ -1,0 +1,216 @@
+{
+ "first": {
+  "filled": 7,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 0,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:input:f1 ¦ 홍길동 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"f1\\\",\\\"f1\\\",\\\"성명\\\",\\\"\\\"]\",0]",
+  "1:input:f2 ¦ 1999-03-07 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"f2\\\",\\\"f2\\\",\\\"생년월일|yyyy-mm-dd\\\",\\\"\\\"]\",0]",
+  "2:input:f3 ¦ 010-1234-5678 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"f3\\\",\\\"f3\\\",\\\"휴대전화\\\",\\\"\\\"]\",0]",
+  "3:input:f4 ¦ testuser@gmail.com ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"f4\\\",\\\"f4\\\",\\\"이메일\\\",\\\"\\\"]\",0]",
+  "4:input:f5 ¦ 04524 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"f5\\\",\\\"f5\\\",\\\"우편번호\\\",\\\"\\\"]\",0]",
+  "5:input:f6 ¦ 서울특별시 중구 을지로 79 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"f6\\\",\\\"f6\\\",\\\"기본주소\\\",\\\"\\\"]\",0]",
+  "6:input:f7 ¦ 101동 1001호 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"f7\\\",\\\"f7\\\",\\\"상세주소\\\",\\\"\\\"]\",0]",
+  "7:input:f8 ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"f8\\\",\\\"f8\\\",\\\"비밀번호\\\",\\\"\\\"]\",0]"
+ ],
+ "값2": [
+  "0:input:f1 ¦ 홍길동 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"f1\\\",\\\"f1\\\",\\\"성명\\\",\\\"\\\"]\",0]",
+  "1:input:f2 ¦ 1999-03-07 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"f2\\\",\\\"f2\\\",\\\"생년월일|yyyy-mm-dd\\\",\\\"\\\"]\",0]",
+  "2:input:f3 ¦ 010-1234-5678 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"f3\\\",\\\"f3\\\",\\\"휴대전화\\\",\\\"\\\"]\",0]",
+  "3:input:f4 ¦ testuser@gmail.com ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"f4\\\",\\\"f4\\\",\\\"이메일\\\",\\\"\\\"]\",0]",
+  "4:input:f5 ¦ 04524 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"f5\\\",\\\"f5\\\",\\\"우편번호\\\",\\\"\\\"]\",0]",
+  "5:input:f6 ¦ 서울특별시 중구 을지로 79 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"f6\\\",\\\"f6\\\",\\\"기본주소\\\",\\\"\\\"]\",0]",
+  "6:input:f7 ¦ 101동 1001호 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"f7\\\",\\\"f7\\\",\\\"상세주소\\\",\\\"\\\"]\",0]",
+  "7:input:f8 ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"f8\\\",\\\"f8\\\",\\\"비밀번호\\\",\\\"\\\"]\",0]"
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "f1",
+   "인식": "name",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "성명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "f2",
+   "인식": "birth",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "생년월일 | YYYY-MM-DD"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "f3",
+   "인식": "phone",
+   "근거": "mobile-label",
+   "결과": "채움",
+   "칸설명": "휴대전화"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "f4",
+   "인식": "email",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "이메일"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "f5",
+   "인식": "zip",
+   "근거": "zip-label",
+   "결과": "채움",
+   "칸설명": "우편번호"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "f6",
+   "인식": "address1",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "기본주소"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "f7",
+   "인식": "address2",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "상세주소"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "f8",
+   "인식": "(제외)",
+   "근거": "skip-words",
+   "결과": "제외",
+   "칸설명": "비밀번호"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "f1",
+   "인식": "name",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "성명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "f2",
+   "인식": "birth",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "생년월일 | YYYY-MM-DD"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "f3",
+   "인식": "phone",
+   "근거": "mobile-label",
+   "결과": "채움",
+   "칸설명": "휴대전화"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "f4",
+   "인식": "email",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "이메일"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "f5",
+   "인식": "zip",
+   "근거": "zip-label",
+   "결과": "채움",
+   "칸설명": "우편번호"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "f6",
+   "인식": "address1",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "기본주소"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "f7",
+   "인식": "address2",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "상세주소"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "f8",
+   "인식": "(제외)",
+   "근거": "skip-words",
+   "결과": "제외",
+   "칸설명": "비밀번호"
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "first": {
+  "filled": 0,
+  "check": 1,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 0,
+  "check": 1,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:input:custom-field ¦  ¦ check ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"custom-field\\\",\\\"custom-field\\\",\\\"추가항목|추가항목\\\",\\\"\\\"]\",0]",
+  "1:input:custom-choice ¦  ¦ check ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"custom-choice\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "2:input:custom-choice ¦  ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"custom-choice\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]"
+ ],
+ "값2": [
+  "0:input:custom-field ¦  ¦ check ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"custom-field\\\",\\\"custom-field\\\",\\\"추가항목|추가항목\\\",\\\"\\\"]\",0]",
+  "1:input:custom-choice ¦  ¦ check ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"custom-choice\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "2:input:custom-choice ¦  ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"custom-choice\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]"
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "custom-field",
+   "인식": "-",
+   "근거": "",
+   "결과": "확인 필요",
+   "칸설명": "추가 항목 | 추가 항목"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "custom-choice",
+   "인식": "-",
+   "근거": "",
+   "결과": "확인 필요",
+   "칸설명": "추가 선택 | 추가 선택"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "custom-choice",
+   "인식": "-",
+   "근거": "",
+   "결과": "못 알아봄",
+   "칸설명": "추가 선택 | 추가 선택"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "custom-field",
+   "인식": "-",
+   "근거": "",
+   "결과": "확인 필요",
+   "칸설명": "추가 항목 | 추가 항목"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "custom-choice",
+   "인식": "-",
+   "근거": "",
+   "결과": "확인 필요",
+   "칸설명": "추가 선택 | 추가 선택"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "custom-choice",
+   "인식": "-",
+   "근거": "",
+   "결과": "못 알아봄",
+   "칸설명": "추가 선택 | 추가 선택"
+  }
+ ]
+}

@@ -1,6 +1,8 @@
 // 시험용 가짜 정보 (실제 개인정보 아님)
 window.SAMPLE = {
   name: '홍길동', nameEn: 'HONG GILDONG', birth: '1999-03-07', gender: '남', applySource: '채용사이트',
+  // 가짜 주민등록번호: 뒷자리 첫 숫자를 0으로 해 실제 번호 형식(guard.py 검사)과 겹치지 않게 함. 앞뒤 나눔 확인용으로 숫자를 모두 다르게
+  rrn: '991231-0123456',
   phone: '010-1234-5678', emergencyPhone: '010-9876-5432', email: 'testuser@gmail.com',
   linkedin: 'https://www.linkedin.com/in/test-user', twitter: 'https://x.com/test-user', github: 'https://github.com/test-user', portfolio: 'https://test-user.example.com', currentCompany: '테스트공사', tel: '02-123-4567',
   zip: '04524', address1: '서울특별시 중구 을지로 79', address2: '101동 1001호', city: 'Seoul',

@@ -255,7 +255,8 @@
       const re = /([가-힣A-Za-z][가-힣A-Za-z()\- ]{0,16}?)\s*[:：]([ 　]*_{3,}|[ 　]{4,})/g; let m;
       while ((m = re.exec(vis))) {
         const words = m[1].trim().split(/\s+/); let f = null;
-        for (let k = 1; !f && k <= Math.min(words.length, 4); k++) { const cand = words.slice(-k).join(' '); f = taught(map, cand) || matchScalar(cand); }
+        // 긴 이름부터('영문 성명' → '성명' 순서): 짧은 꼬리말부터 보면 '영문 성명'이 '성명'(한글 이름)으로 잡힘
+        for (let k = Math.min(words.length, 4); !f && k >= 1; k--) { const cand = words.slice(-k).join(' '); f = taught(map, cand) || matchScalar(cand); }
         if (!f || f.key === 'name' && /지원자|신청인|동의인|작성자|서약자/.test(m[1])) continue;
         let v = valueOf(f, profile);
         if (f.key === 'address1' && v && profile.address2) v += ' ' + profile.address2;
@@ -282,7 +283,7 @@
         let pi = i - 1; while (pi >= 0 && !(recs[pi].tag === T_PARA && recs[pi].level === r.level - 1)) pi--;
         if (pi < 0) break;
         const delta = e.text.length - n;
-        const out = units.slice(0, start).concat([...e.text].map(ch => ch.charCodeAt(0)), units.slice(start + n));
+        const out = units.slice(0, start).concat(Array.from({ length: e.text.length }, (_, i) => e.text.charCodeAt(i)), units.slice(start + n)); // UTF-16 단위 그대로(드문 한자·이모지가 반쪽으로 잘리지 않게)
         const u8 = new Uint8Array(out.length * 2); out.forEach((c, k) => { u8[k * 2] = c & 255; u8[k * 2 + 1] = c >> 8; });
         r.data = u8;
         // 문단 머리 글자 수와 글자 모양·줄 배치·범위 태그 위치를 바뀐 길이만큼 옮김
@@ -825,7 +826,11 @@
   const newAcc = () => ({ filled: [], unknown: [], missing: [], left: [], preview: [] });
   const addAcc = (a, r) => { for (const k of ['filled', 'unknown', 'missing', 'left', 'preview']) a[k].push(...(r[k] || [])); };
   const doneAcc = a => ({ ...a, unknown: [...new Set(a.unknown)], missing: [...new Set(a.missing)], left: [...new Set(a.left)] });
+  // 양식에 쓸 값 정리: 탭은 빈칸으로, 그 밖의 제어 문자는 지움(HWP는 탭 한 글자를 8칸짜리 조판 부호로 읽어 문단이 깨지고, Word는 제어 문자가 있으면 파일을 열지 않음)
+  const cleanText = v => typeof v === 'string' && !/^data:/.test(v) ? v.replace(/\t/g, ' ').replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '') : v;
+  const cleanProfile = p => Array.isArray(p) ? p.map(cleanProfile) : p && typeof p === 'object' ? Object.fromEntries(Object.entries(p).map(([k, v]) => [k, cleanProfile(v)])) : cleanText(p);
   async function fillFile(file, profile, opts) {
+    profile = cleanProfile(profile);
     const map = (opts && opts.map) || {};
     const kind = (((file.name || '').match(/\.([^.]+)$/) || [])[1] || '').toLowerCase();
     if (MSG[kind]) throw new Error(MSG[kind]);

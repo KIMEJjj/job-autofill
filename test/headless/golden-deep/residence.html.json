@@ -1,0 +1,260 @@
+{
+ "first": {
+  "filled": 6,
+  "check": 2,
+  "missing": [],
+  "nochoice": [
+   "거주 도시(영문)"
+  ],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 0,
+  "check": 2,
+  "missing": [],
+  "nochoice": [
+   "거주 도시(영문)"
+  ],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:select:question_1 ¦ South Korea ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"question_1\\\",\\\"q1\\\",\\\"inwhichcountry/regionareyoucurrentlybased?\\\",\\\"\\\"]\",0]",
+  "1:select:cards[abc][field0] ¦ Korea, Republic of ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"cards[abc][field0]\\\",\\\"q2\\\",\\\"whatisyourlocation?|whatisyourlocation?\\\",\\\"\\\"]\",0]",
+  "2:input:residence ¦ 대한민국 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"residence\\\",\\\"q3\\\",\\\"countryofresidence|countryofresidence\\\",\\\"\\\"]\",0]",
+  "3:input:location ¦ Seoul ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"location\\\",\\\"city\\\",\\\"location(city)|location(city)\\\",\\\"\\\"]\",0]",
+  "4:input:seoul ¦  ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"seoul\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "5:input:seoul ¦  ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"seoul\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "6:select:question_5 ¦  ¦ check ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"question_5\\\",\\\"q5\\\",\\\"emailmeaboutotherjobopeningswithinthegroupandrecruitment-relatedupdates\\\",\\\"\\\"]\",0]",
+  "7:input:q6 ¦  ¦ check ¦ [\"[\\\"combobox\\\",\\\"text\\\",\\\"\\\",\\\"q6\\\",\\\"emailmeaboutotherjobopenings(react목록)\\\",\\\"\\\"]\",0]",
+  "8:input:email ¦ testuser@gmail.com ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"email\\\",\\\"mail\\\",\\\"email|email\\\",\\\"\\\"]\",0]",
+  "9:input:emailAddressCombo ¦  ¦ ok ¦ [\"[\\\"combobox\\\",\\\"text\\\",\\\"\\\",\\\"emailAddressCombo\\\",\\\"emailaddress|emailaddress\\\",\\\"\\\"]\",0]"
+ ],
+ "값2": [
+  "0:select:question_1 ¦ South Korea ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"question_1\\\",\\\"q1\\\",\\\"inwhichcountry/regionareyoucurrentlybased?\\\",\\\"\\\"]\",0]",
+  "1:select:cards[abc][field0] ¦ Korea, Republic of ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"cards[abc][field0]\\\",\\\"q2\\\",\\\"whatisyourlocation?|whatisyourlocation?\\\",\\\"\\\"]\",0]",
+  "2:input:residence ¦ 대한민국 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"residence\\\",\\\"q3\\\",\\\"countryofresidence|countryofresidence\\\",\\\"\\\"]\",0]",
+  "3:input:location ¦ Seoul ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"location\\\",\\\"city\\\",\\\"location(city)|location(city)\\\",\\\"\\\"]\",0]",
+  "4:input:seoul ¦  ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"seoul\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "5:input:seoul ¦  ¦  ¦ [\"[\\\"radio-group\\\",\\\"radio\\\",\\\"seoul\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "6:select:question_5 ¦  ¦ check ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"question_5\\\",\\\"q5\\\",\\\"emailmeaboutotherjobopeningswithinthegroupandrecruitment-relatedupdates\\\",\\\"\\\"]\",0]",
+  "7:input:q6 ¦  ¦ check ¦ [\"[\\\"combobox\\\",\\\"text\\\",\\\"\\\",\\\"q6\\\",\\\"emailmeaboutotherjobopenings(react목록)\\\",\\\"\\\"]\",0]",
+  "8:input:email ¦ testuser@gmail.com ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"email\\\",\\\"mail\\\",\\\"email|email\\\",\\\"\\\"]\",0]",
+  "9:input:emailAddressCombo ¦  ¦ ok ¦ [\"[\\\"combobox\\\",\\\"text\\\",\\\"\\\",\\\"emailAddressCombo\\\",\\\"emailaddress|emailaddress\\\",\\\"\\\"]\",0]"
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "question_1",
+   "인식": "residenceCountry",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "In which country/region are you currently based?*"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "cards[abc][field0]",
+   "인식": "residenceCountry",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "What is your location? | What is your location?"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "residence",
+   "인식": "residenceCountry",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "Country of residence | Country of residence"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "location",
+   "인식": "city",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "Location (City)* | Location (City)*"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "seoul",
+   "인식": "city",
+   "근거": "label-score",
+   "결과": "확인 필요",
+   "칸설명": "Location (City)*"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "seoul",
+   "인식": "-",
+   "근거": "",
+   "결과": "확인 필요",
+   "칸설명": "Yes"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "question_5",
+   "인식": "-",
+   "근거": "",
+   "결과": "확인 필요",
+   "칸설명": "Email me about other job openings within the group and recruitment-related updat"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "q6",
+   "인식": "-",
+   "근거": "",
+   "결과": "확인 필요",
+   "칸설명": "Email me about other job openings (React 목록)"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "email",
+   "인식": "email",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "Email* | Email*"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "emailAddressCombo",
+   "인식": "email",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "Email Address | Email Address"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "question_1",
+   "인식": "residenceCountry",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "In which country/region are you currently based?*"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "cards[abc][field0]",
+   "인식": "residenceCountry",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "What is your location? | What is your location?"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "residence",
+   "인식": "residenceCountry",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "Country of residence | Country of residence"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "location",
+   "인식": "city",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "Location (City)* | Location (City)*"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "seoul",
+   "인식": "city",
+   "근거": "label-score",
+   "결과": "확인 필요",
+   "칸설명": "Location (City)*"
+  },
+  {
+   "모양": "input",
+   "종류": "input:radio",
+   "name": "seoul",
+   "인식": "-",
+   "근거": "",
+   "결과": "확인 필요",
+   "칸설명": "Yes"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "question_5",
+   "인식": "-",
+   "근거": "",
+   "결과": "확인 필요",
+   "칸설명": "Email me about other job openings within the group and recruitment-related updat"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "q6",
+   "인식": "-",
+   "근거": "",
+   "결과": "확인 필요",
+   "칸설명": "Email me about other job openings (React 목록)"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "email",
+   "인식": "email",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "Email* | Email*"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "emailAddressCombo",
+   "인식": "email",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "Email Address | Email Address"
+  }
+ ]
+}

@@ -1,0 +1,260 @@
+{
+ "first": {
+  "filled": 4,
+  "check": 2,
+  "missing": [
+   "취미",
+   "특기",
+   "제대구분",
+   "국적"
+  ],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 1,
+  "check": 2,
+  "missing": [
+   "취미",
+   "특기",
+   "제대구분",
+   "국적"
+  ],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:input:military-start ¦ 2019.05.01 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"\\\",\\\"military-start\\\",\\\"병역|입대일\\\",\\\"\\\"]\",0]",
+  "1:input:military-end ¦ 2020.11.30 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"\\\",\\\"military-end\\\",\\\"병역|제대일\\\",\\\"\\\"]\",0]",
+  "2:button: ¦ 비대상 ¦  ¦ ",
+  "3:button: ¦ 군필 ¦ ok ¦ ",
+  "4:button: ¦ 미필 ¦  ¦ ",
+  "5:button: ¦ 면제 ¦  ¦ ",
+  "6:button: ¦ 복무중 ¦  ¦ ",
+  "7:button: ¦ 18 개월 ¦  ¦ ",
+  "8:button: ¦ 21 개월 ¦  ¦ ",
+  "9:button: ¦ 24 개월 ¦  ¦ ",
+  "10:button:discharge ¦ 제대구분을 선택해주세요. ¦  ¦ [\"dropdown\",\"제대구분을선택해주세요.\",\"제대구분\"]",
+  "11:button:nationality ¦ 국적을 선택해주세요. ¦  ¦ [\"dropdown\",\"국적을선택해주세요.\",\"국적\"]",
+  "12:input:etcGroupResumeItemAnswers.hobby ¦  ¦ check ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"etcGroupResumeItemAnswers.hobby\\\",\\\"hobby\\\",\\\"취미|취미\\\",\\\"\\\"]\",0]",
+  "13:input:etcGroupResumeItemAnswers.specialAbility ¦  ¦ check ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"etcGroupResumeItemAnswers.specialAbility\\\",\\\"talent\\\",\\\"특기|특기\\\",\\\"\\\"]\",0]",
+  "14:input:available-date ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"\\\",\\\"available-date\\\",\\\"입사가능일자\\\",\\\"\\\"]\",0]",
+  "15:button:apply-source ¦ 채용사이트 ¦ ok ¦ [\"dropdown\",\"지원경로를선택해주세요.\",\"지원경로\"]"
+ ],
+ "값2": [
+  "0:input:military-start ¦ 2019.05.01 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"\\\",\\\"military-start\\\",\\\"병역|입대일\\\",\\\"\\\"]\",0]",
+  "1:input:military-end ¦ 2020.11.30 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"\\\",\\\"military-end\\\",\\\"병역|제대일\\\",\\\"\\\"]\",0]",
+  "2:button: ¦ 비대상 ¦  ¦ ",
+  "3:button: ¦ 군필 ¦ ok ¦ ",
+  "4:button: ¦ 미필 ¦  ¦ ",
+  "5:button: ¦ 면제 ¦  ¦ ",
+  "6:button: ¦ 복무중 ¦  ¦ ",
+  "7:button: ¦ 18 개월 ¦  ¦ ",
+  "8:button: ¦ 21 개월 ¦  ¦ ",
+  "9:button: ¦ 24 개월 ¦  ¦ ",
+  "10:button:discharge ¦ 제대구분을 선택해주세요. ¦  ¦ [\"dropdown\",\"제대구분을선택해주세요.\",\"제대구분\"]",
+  "11:button:nationality ¦ 국적을 선택해주세요. ¦  ¦ [\"dropdown\",\"국적을선택해주세요.\",\"국적\"]",
+  "12:input:etcGroupResumeItemAnswers.hobby ¦  ¦ check ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"etcGroupResumeItemAnswers.hobby\\\",\\\"hobby\\\",\\\"취미|취미\\\",\\\"\\\"]\",0]",
+  "13:input:etcGroupResumeItemAnswers.specialAbility ¦  ¦ check ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"etcGroupResumeItemAnswers.specialAbility\\\",\\\"talent\\\",\\\"특기|특기\\\",\\\"\\\"]\",0]",
+  "14:input:available-date ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"\\\",\\\"available-date\\\",\\\"입사가능일자\\\",\\\"\\\"]\",0]",
+  "15:button:apply-source ¦ 채용사이트 ¦ ok ¦ [\"dropdown\",\"지원경로를선택해주세요.\",\"지원경로\"]"
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "military-start",
+   "인식": "militaryStart",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "병역 | 입대일"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "military-end",
+   "인식": "militaryEnd",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "병역 | 제대일"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "etcGroupResumeItemAnswers.hobby",
+   "인식": "hobby",
+   "근거": "name-hints",
+   "결과": "확인 필요",
+   "칸설명": "취미 | 취미"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "etcGroupResumeItemAnswers.specialAbility",
+   "인식": "talent",
+   "근거": "name-hints",
+   "결과": "확인 필요",
+   "칸설명": "특기 | 특기"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "available-date",
+   "인식": "(제외)",
+   "근거": "available-date",
+   "결과": "제외",
+   "칸설명": "입사가능일자"
+  },
+  {
+   "모양": "buttons",
+   "종류": "buttons:비대상/군필/미필/면제/복무중",
+   "name": "",
+   "인식": "버튼묶음",
+   "근거": "",
+   "결과": "채움",
+   "칸설명": "병역"
+  },
+  {
+   "모양": "buttons",
+   "종류": "buttons:18 개월/21 개월/24 개월",
+   "name": "",
+   "인식": "버튼묶음",
+   "근거": "",
+   "결과": "건드리지 않음",
+   "칸설명": "병역"
+  },
+  {
+   "모양": "dropdown",
+   "종류": "dropdown",
+   "name": "",
+   "인식": "militaryDischarge",
+   "근거": "",
+   "결과": "건드리지 않음",
+   "칸설명": "제대구분을 선택해주세요. | 제대구분"
+  },
+  {
+   "모양": "dropdown",
+   "종류": "dropdown",
+   "name": "",
+   "인식": "nationality",
+   "근거": "",
+   "결과": "건드리지 않음",
+   "칸설명": "국적을 선택해주세요. | 국적*"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "military-start",
+   "인식": "militaryStart",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "병역 | 입대일"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "military-end",
+   "인식": "militaryEnd",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "병역 | 제대일"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "etcGroupResumeItemAnswers.hobby",
+   "인식": "hobby",
+   "근거": "name-hints",
+   "결과": "확인 필요",
+   "칸설명": "취미 | 취미"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "etcGroupResumeItemAnswers.specialAbility",
+   "인식": "talent",
+   "근거": "name-hints",
+   "결과": "확인 필요",
+   "칸설명": "특기 | 특기"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "available-date",
+   "인식": "(제외)",
+   "근거": "available-date",
+   "결과": "제외",
+   "칸설명": "입사가능일자"
+  },
+  {
+   "모양": "buttons",
+   "종류": "buttons:비대상/군필/미필/면제/복무중",
+   "name": "",
+   "인식": "버튼묶음",
+   "근거": "",
+   "결과": "채움",
+   "칸설명": "병역"
+  },
+  {
+   "모양": "buttons",
+   "종류": "buttons:18 개월/21 개월/24 개월",
+   "name": "",
+   "인식": "버튼묶음",
+   "근거": "",
+   "결과": "건드리지 않음",
+   "칸설명": "병역"
+  },
+  {
+   "모양": "dropdown",
+   "종류": "dropdown",
+   "name": "",
+   "인식": "militaryDischarge",
+   "근거": "",
+   "결과": "건드리지 않음",
+   "칸설명": "제대구분을 선택해주세요. | 제대구분"
+  },
+  {
+   "모양": "dropdown",
+   "종류": "dropdown",
+   "name": "",
+   "인식": "nationality",
+   "근거": "",
+   "결과": "건드리지 않음",
+   "칸설명": "국적을 선택해주세요. | 국적*"
+  }
+ ]
+}

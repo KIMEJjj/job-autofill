@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>국립중앙의료원 recruiter 지원서 작성 첫 화면 재현: 휴대전화 세 칸에 autocomplete=one-time-code</title></head><body>
+<!-- 사용자가 준 칸 목록 복사(값 제외) 구조 그대로. 사이트가 브라우저 자동완성을 막으려고 휴대전화 칸에 one-time-code를 붙임 -->
+<form id="frm"><div id="wrap"><section id="loginForm" class="writeResume">
+<div class="subject"><label for="name">성명</label><input type="text" id="name" name="name" title="성명"><span>※ 공백 없이 입력하세요.</span></div>
+<div class="subject"><label>휴대전화</label>
+  <div class="row in-span no-margin"><div>
+    <div class="span per10 mobile"><input maxlength="3" type="text" id="mobile1" class="text" title="휴대전화 첫번째 자리" autocomplete="one-time-code" required></div>
+    <div class="span per10 mobile"><input maxlength="4" type="text" id="mobile2" class="text" title="휴대전화 두번째 자리" autocomplete="one-time-code" required></div>
+    <div class="span per10 mobile"><input maxlength="4" type="text" id="mobile3" class="text" title="휴대전화 세번째 자리" autocomplete="one-time-code" required></div>
+    <input type="hidden" id="mobileCombined" name="mobile">
+    <div class="span per60 text error" id="phoneRegMsg"></div>
+  </div></div>
+  <span>※ 전형결과 알림에 사용되오니, 반드시 연결가능한 번호를 입력하세요.</span></div>
+<div class="subject"><label for="email">이메일</label><input type="email" id="email" name="email" placeholder="이메일을 입력해주세요."><input type="email" id="emailConfirm" name="emailConfirm" placeholder="이메일 확인을 위해 다시 한번 입력해주세요."></div>
+<div class="subject"><label for="pw">비밀번호</label><input type="password" id="pw" placeholder="비밀번호를 입력해주세요."><input type="password" id="pw2" placeholder="비밀번호 확인을 위해 다시 한번 입력해주세요."></div>
+<input id="certificated" class="hidden" style="width:1px"><button type="button">이메일 인증</button>
+</section></div></form>
+<script src="../schema.js"></script><script src="../alias.js"></script><script src="../qnet.js"></script><script src="engine.js"></script><script src="sample.js"></script>
+</body></html>

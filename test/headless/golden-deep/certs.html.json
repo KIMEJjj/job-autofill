@@ -1,0 +1,176 @@
+{
+ "first": {
+  "filled": 6,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 0,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:select:a_n1 ¦ 12 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"a_n1\\\",\\\"\\\",\\\"자격증명\\\",\\\"certificates\\\"]\",0]",
+  "1:input:a_d1 ¦ 2023.08.11 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"a_d1\\\",\\\"\\\",\\\"취득일\\\",\\\"certificates\\\"]\",0]",
+  "2:select:a_n2 ¦ 22 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"a_n2\\\",\\\"\\\",\\\"자격증명\\\",\\\"certificates\\\"]\",0]",
+  "3:input:a_d2 ¦ 2024.02.20 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"a_d2\\\",\\\"\\\",\\\"취득일\\\",\\\"certificates\\\"]\",0]",
+  "4:select:l1 ¦ 토익 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"l1\\\",\\\"\\\",\\\"시험명\\\",\\\"languages\\\"]\",0]",
+  "5:input:ls1 ¦ 900 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"ls1\\\",\\\"\\\",\\\"점수\\\",\\\"languages\\\"]\",0]"
+ ],
+ "값2": [
+  "0:select:a_n1 ¦ 12 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"a_n1\\\",\\\"\\\",\\\"자격증명\\\",\\\"certificates\\\"]\",0]",
+  "1:input:a_d1 ¦ 2023.08.11 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"a_d1\\\",\\\"\\\",\\\"취득일\\\",\\\"certificates\\\"]\",0]",
+  "2:select:a_n2 ¦ 22 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"a_n2\\\",\\\"\\\",\\\"자격증명\\\",\\\"certificates\\\"]\",0]",
+  "3:input:a_d2 ¦ 2024.02.20 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"a_d2\\\",\\\"\\\",\\\"취득일\\\",\\\"certificates\\\"]\",0]",
+  "4:select:l1 ¦ 토익 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"l1\\\",\\\"\\\",\\\"시험명\\\",\\\"languages\\\"]\",0]",
+  "5:input:ls1 ¦ 900 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"ls1\\\",\\\"\\\",\\\"점수\\\",\\\"languages\\\"]\",0]"
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "a_n1",
+   "인식": "certificates.name",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "자격증명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "a_d1",
+   "인식": "certificates.date",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "취득일"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "a_n2",
+   "인식": "certificates.name",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "자격증명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "a_d2",
+   "인식": "certificates.date",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "취득일"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "l1",
+   "인식": "languages.test",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "시험명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "ls1",
+   "인식": "languages.score",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "점수"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "a_n1",
+   "인식": "certificates.name",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "자격증명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "a_d1",
+   "인식": "certificates.date",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "취득일"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "a_n2",
+   "인식": "certificates.name",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "자격증명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "a_d2",
+   "인식": "certificates.date",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "취득일"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "l1",
+   "인식": "languages.test",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "시험명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "ls1",
+   "인식": "languages.score",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "점수"
+  }
+ ]
+}

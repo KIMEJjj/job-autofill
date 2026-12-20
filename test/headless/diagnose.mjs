@@ -3,19 +3,20 @@
 // NEXT=1이면 저장 요청을 모두 막은 채 '다음' 버튼만 눌러, 사이트가 띄우는 빈 칸 안내를 보고서에 적습니다.
 // 사용: node test/headless/diagnose.mjs <확장폴더> <사이트목록.txt> <결과폴더> [회사당 공고 수=1]
 //   사이트목록: 줄마다 그리팅 하위 주소(예: cesco) 또는 지원서 전체 주소(https://...)
+import { engineFiles } from './engine-files.mjs';
 import fs from 'fs'; import { spawn } from 'child_process';
 const [,, dir, listFile, outDir, perSite = '1'] = process.argv;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const port = +(process.env.PORT || 9350); // 동시에 여러 진단을 돌릴 때는 PORT를 다르게(같은 크롬을 나눠 쓰면 send-timeout·0/0이 남)
-const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=/private/tmp/claude-501/diagprof${Date.now()}`, '--window-size=1280,2000', 'about:blank'], { stdio: 'ignore' });
-let tabs; for (let i = 0; i < 40; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${port}/json`)).json(); break; } catch { await sleep(250); } }
+const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=/private/tmp/claude-501/diagprof${process.pid}-${Date.now()}`, '--window-size=1280,2000', 'about:blank'], { stdio: 'ignore' });
+let tabs; for (let i = 0; i < 160; i++) { try { tabs = await (await fetch(`http://127.0.0.1:${port}/json`)).json(); break; } catch { await sleep(250); } }
 const ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
 let id = 0; const pend = {}; const handlers = {};
 ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id && pend[m.id]) { pend[m.id](m); delete pend[m.id]; } else if (m.method && handlers[m.method]) handlers[m.method](m.params); };
 const send = (method, params = {}, ms = 30000) => Promise.race([new Promise(r => { const i = ++id; pend[i] = r; ws.send(JSON.stringify({ id: i, method, params })); }), sleep(ms).then(() => ({ result: { exceptionDetails: { text: 'send-timeout ' + method } } }))]);
 const ev = async (e, ms = 60000) => { const r = await send('Runtime.evaluate', { expression: e, awaitPromise: true, returnByValue: true }, ms); return r.result && r.result.exceptionDetails ? { error: JSON.stringify(r.result.exceptionDetails).slice(0, 200) } : r.result.result.value; };
 const go = async (url, wait = 5000) => { await send('Page.navigate', { url }); await sleep(wait); };
-const files = ['schema.js', 'alias.js', 'qnet.js', 'test/sample.js', 'fill.js'].map(f => fs.readFileSync(dir + '/' + f, 'utf8'));
+const files = engineFiles(dir, { profile: true }).map(f => fs.readFileSync(dir + '/' + f, 'utf8'));
 
 const lines = fs.readFileSync(listFile, 'utf8').split('\n').map(s => s.trim()).filter(s => s && !s.startsWith('#'));
 const results = [];
@@ -197,4 +198,4 @@ for (const line of lines) {
   console.log(line, results.slice(before).map(r => r.status).join(','));
 }
 console.log(fs.readFileSync(outDir + '/diagnose.md', 'utf8').slice(0, 6000));
-ws.close(); chrome.kill();
+ws.close(); chrome.kill(); process.exit(0); // 남은 시간 제한 타이머(240초)가 끝나기를 기다리지 않음

@@ -44,5 +44,5 @@ function getAge(){}
 // 역종을 고르면 아래 칸이 열림(현역·보충역: 군별·계급·복무기간, 면제: 면제사유)
 function f_check(){ const f=document.myform, v=f.byungyuk_gb1.value; const on=v==='01'||v==='02'; f.byungyuk_gb2.disabled=!on; f.byungyuk_grade.disabled=!on; f.byungyuk_from.disabled=!on; f.byungyuk_to.disabled=!on; f.byungyuk_sayu.disabled=v!=='03'; }
 </script>
-<script src="../schema.js"></script><script src="../alias.js"></script><script src="../qnet.js"></script><script src="../fill.js"></script><script src="sample.js"></script>
+<script src="../schema.js"></script><script src="../alias.js"></script><script src="../qnet.js"></script><script src="engine.js"></script><script src="sample.js"></script>
 </body>

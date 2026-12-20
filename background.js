@@ -1,6 +1,96 @@
 // 백그라운드: 키체인 잠금 해제를 여기서 처리 (Touch ID 창이 뜨면 팝업이 닫혀도 끝까지 진행되도록)
 importScripts('vault.js');
 importScripts('schema.js');
+importScripts('engine/files.js'); // 채우기 엔진 파일 목록
+importScripts('result-message.js'); // 결과 문구
+importScripts('debugger-fill.js'); // 크롬 디버거로 하는 실제 키 입력·선택 목록
+importScripts('fillflow.js'); // 채우기 흐름(팝업과 단축키가 함께 씀)
+
+// ---------- 단축키(manifest commands) ----------
+// 옵션(Alt)+1 키체인(Touch ID) 잠금 해제 · 옵션+2 지금 탭 채우기(팝업 없이, 빈 칸만) · 옵션+3 동의 항목 모두 체크 · 옵션+Shift+A 팝업 열기.
+// 단축키는 chrome://extensions/shortcuts 에서 바꿀 수 있음.
+// 결과는 확장 아이콘의 배지(채운 칸 수, 확인할 칸이 있으면 노란색)와 아이콘에 마우스를 올리면 보이는 글로 알림. 단축키를 누르면 크롬이 그 탭에만 activeTab을 줌(아이콘을 누른 것과 같음)
+chrome.commands.onCommand.addListener((command, tab) => {
+  if (command === 'unlock-keychain') shortcutUnlock(tab);
+  else if (command === 'fill-page') shortcutFill(tab);
+  else if (command === 'agree-all') shortcutAgree(tab);
+});
+async function currentTab(tab) {
+  if (tab && tab.id) return tab;
+  const [t] = await chrome.tabs.query({ active: true, currentWindow: true });
+  return t;
+}
+// 옵션+1: 팝업의 'Touch ID · 키체인으로 잠금 해제'와 같은 일. 키체인에 열쇠가 없으면 팝업을 열어 잠금 암호를 받음
+async function shortcutUnlock(tab) {
+  tab = await currentTab(tab); const tabId = tab && tab.id;
+  const st = await PubVault.state();
+  if (st === 'unlocked') { if (tabId) await badge(tabId, '열림', '#22a35a', '지원서 자동입력: 이미 잠금이 풀려 있습니다.'); return { ok: true, already: true }; }
+  if (st !== 'locked') { if (tabId) await badge(tabId, '설정', '#f2b705', '지원서 자동입력: 먼저 내 정보 설정에서 정보를 저장해 주세요.'); return { ok: false, reason: st }; }
+  const ks = await PubVault.keychainStatus().catch(() => ({}));
+  if (!(ks && ks.ok && ks.hasKey)) {
+    if (tabId) await badge(tabId, '잠김', '#f2b705', '지원서 자동입력: 키체인에 저장된 열쇠가 없습니다. 팝업에서 잠금 암호를 입력해 주세요.');
+    try { await chrome.action.openPopup(); } catch {}
+    return { ok: false, reason: 'no-keychain' };
+  }
+  if (tabId) await badge(tabId, '…', '#59636e', '지원서 자동입력: Touch ID 확인 중');
+  const r = await PubVault.keychainUnlock().catch(e => ({ ok: false, error: e.message }));
+  if (tabId) await badge(tabId, r && r.ok ? '열림' : '실패', r && r.ok ? '#22a35a' : '#c0392b', r && r.ok ? '지원서 자동입력: 잠금이 풀렸습니다. 옵션+2로 채우세요.' : '지원서 자동입력: 키체인 잠금 해제 실패 ' + ((r && r.error) || ''));
+  return r;
+}
+// 옵션+3: 동의 항목 모두 체크(팝업 버튼과 같음). 내용은 직접 읽어 주세요
+async function shortcutAgree(tab) {
+  tab = await currentTab(tab); if (!tab || !tab.id) return { ok: false };
+  try {
+    const r = await PubFillFlow.agreeAll(tab.id);
+    await badge(tab.id, '✓' + r.checked, r.disabled || !(r.checked + r.already) ? '#f2b705' : '#22a35a', '지원서 자동입력 (옵션+3)\n' + r.msg);
+    return { ok: true, ...r };
+  } catch (e) { await badge(tab.id, '×', '#c0392b', '지원서 자동입력: 이 페이지에서는 실행할 수 없습니다. (' + e.message + ')'); return { ok: false, error: e.message }; }
+}
+async function badge(tabId, text, color, title) {
+  try {
+    await chrome.action.setBadgeText({ tabId, text });
+    await chrome.action.setBadgeBackgroundColor({ tabId, color });
+    await chrome.action.setTitle({ tabId, title: title || '지원서 자동입력' });
+  } catch {}
+}
+// 백그라운드 안에서 부르는 디버거 일(팝업에서는 메시지로 부름)
+function backgroundCall(msg) {
+  if (msg.type === 'reactSelect') return reactSelectFill(msg.tabId, msg.targets.slice(0, 20));
+  if (msg.type === 'trustedInput') return trustedInputFill(msg.tabId, msg.targets.slice(0, 25), typeof msg.origin === 'string' ? msg.origin : '');
+  return Promise.resolve({ ok: false });
+}
+async function shortcutFill(tab) {
+  tab = await currentTab(tab);
+  if (!tab || !tab.id) return { ok: false, reason: 'no-tab' };
+  try {
+    let st = await PubVault.state();
+    // 잠겨 있으면 키체인(Touch ID)이 설정된 경우 그걸로 풀고, 아니면 팝업을 열어 잠금 암호를 받음
+    if (st === 'locked') {
+      const ks = await PubVault.keychainStatus().catch(() => ({}));
+      if (ks && ks.ok && ks.hasKey) {
+        await badge(tab.id, '…', '#59636e', '지원서 자동입력: Touch ID 확인 중');
+        const r = await PubVault.keychainUnlock().catch(() => null);
+        if (r && r.ok) st = 'unlocked';
+      }
+    }
+    if (st !== 'unlocked') {
+      await badge(tab.id, st === 'locked' ? '잠김' : '설정', '#f2b705', st === 'locked' ? '지원서 자동입력: 잠겨 있어 채우지 못했습니다. 아이콘을 눌러 잠금을 풀어 주세요.' : '지원서 자동입력: 먼저 내 정보 설정에서 정보를 저장해 주세요.');
+      try { await chrome.action.openPopup(); } catch {}
+      return { ok: false, reason: st };
+    }
+    const profile = await PubVault.load();
+    if (!profile || !Object.keys(profile).length) { await badge(tab.id, '설정', '#f2b705', '지원서 자동입력: 먼저 내 정보 설정에서 정보를 저장해 주세요.'); return { ok: false, reason: 'empty' }; }
+    await badge(tab.id, '…', '#59636e', '지원서 자동입력: 채우는 중');
+    const { fieldMappings = {} } = await chrome.storage.local.get('fieldMappings');
+    const r = await PubFillFlow.run({ tab, profile, fieldMappings, overwrite: false, call: backgroundCall });
+    await badge(tab.id, String(r.filled), r.check ? '#f2b705' : '#22a35a', '지원서 자동입력 (단축키)\n' + r.msg);
+    return { ok: true, filled: r.filled, check: r.check };
+  } catch (e) {
+    await badge(tab.id, '×', '#c0392b', '지원서 자동입력: 이 페이지에서는 실행할 수 없습니다. (' + e.message + ')');
+    return { ok: false, error: e.message };
+  }
+}
+self.__pubShortcutFill = shortcutFill; self.__pubShortcutAgree = shortcutAgree; self.__pubShortcutUnlock = shortcutUnlock; // 시험(real-ext.mjs)에서 단축키 동작을 부를 때만 씀
 
 const FIELD_PATHS = new Set([
   ...globalThis.PUBFILL_SCHEMA.SCALAR.flatMap(g => g.fields.map(f => f.key)),
@@ -37,59 +127,12 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
       if (sender.id !== chrome.runtime.id || sender.tab || !Number.isInteger(msg.tabId) || !Array.isArray(msg.targets)) { reply({ ok: false }); return; }
       reply(await reactSelectFill(msg.tabId, msg.targets.slice(0, 20)));
     }
+    else if (msg && msg.type === 'trustedInput') {
+      // JS 입력이 거부된 일반 입력칸을 크롬 디버거 실제 키 입력(isTrusted:true)으로 재시도. 팝업 요청만 수락
+      if (sender.id !== chrome.runtime.id || sender.tab || !Number.isInteger(msg.tabId) || !Array.isArray(msg.targets)) { reply({ ok: false }); return; }
+      reply(await trustedInputFill(msg.tabId, msg.targets.slice(0, 25), typeof msg.origin === 'string' ? msg.origin : ''));
+    }
     else reply({ ok: false, error: '알 수 없는 요청' });
   })().catch(() => reply({ ok: false, error: '요청 처리 실패' }));
   return true; // 비동기 응답
 });
-
-// React 선택 목록(Greenhouse 등) 고르기: 합성 이벤트로는 목록이 열리지 않아, 크롬 디버거로 실제 키 입력을 보냄.
-// 붙어 있는 동안 크롬 위에 '디버깅 중' 띠가 뜨고, 끝나면 바로 뗌. 제출 버튼은 누르지 않음.
-async function reactSelectFill(tabId, targets) {
-  const sleep = ms => new Promise(r => setTimeout(r, ms));
-  const t = { tabId };
-  const cmd = (method, params = {}) => chrome.debugger.sendCommand(t, method, params);
-  const ev = async expr => { const r = await cmd('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: true }); return r && r.result ? r.result.value : undefined; };
-  const key = async (k, code, vk) => { await cmd('Input.dispatchKeyEvent', { type: 'rawKeyDown', key: k, code, windowsVirtualKeyCode: vk }); await cmd('Input.dispatchKeyEvent', { type: 'keyUp', key: k, code, windowsVirtualKeyCode: vk }); };
-  const done = [], failed = [];
-  try { await chrome.debugger.attach(t, '1.3'); } catch (e) { return { ok: false, error: '디버거 연결 실패: ' + e.message }; }
-  try {
-    await cmd('Emulation.setFocusEmulationEnabled', { enabled: true }).catch(() => {});
-    for (const x of targets) {
-      if (!x || typeof x.key !== 'string' || !/^rs\d+$/.test(x.key) || typeof x.value !== 'string') continue;
-      const sel = JSON.stringify(`[data-pubfill-rs="${x.key}"]`);
-      const words = [...new Set([x.value, ...(Array.isArray(x.alts) ? x.alts : [])].filter(w => typeof w === 'string' && w).slice(0, 6))];
-      const wantJ = JSON.stringify(words.map(w => w.toLowerCase().replace(/\s+/g, '')));
-      // 후보 고르기: 내 값(동의어)으로 시작 → 포함 → 내 값이 '비대상·없음' 같은 부정이면 '않음·아니·없음' 후보
-      const pick = `(() => {
-        const want = ${wantJ}; const n = s => (s || '').toLowerCase().replace(/\\s+/g, '');
-        const neg = /^(비|미|무|불|해당없|아니|없|no$|n$)/.test(want[0]);
-        const i = document.querySelector(${sel}); const lb = i && i.getAttribute('aria-controls') && document.getElementById(i.getAttribute('aria-controls'));
-        const opts = [...(lb || document).querySelectorAll('[id*="-option-"], [role="option"]')].filter(o => !o.closest('.iti__country-list'));
-        const t = o => n(o.textContent);
-        const o = opts.find(o => want.some(w => t(o) === w)) || opts.find(o => want.some(w => t(o).startsWith(w))) || opts.find(o => want.some(w => w.length > 1 && t(o).includes(w)))
-          || (neg ? (opts.find(o => /않|아니|없음|비해당|미해당/.test(t(o))) || opts.find(o => /^no\\b|notapplicable/.test(t(o)) && !/foreign/.test(t(o)))) : null);
-        if (!o) return opts.length ? 'none' : 'empty'; o.click(); return 'ok';
-      })()`;
-      const focus = () => ev(`(() => { const i = document.querySelector(${sel}); if (!i) return false; i.scrollIntoView({ block: 'center' }); i.focus(); return document.activeElement === i; })()`);
-      let ok = false;
-      if (await focus()) {
-        // 1) 목록을 열어 보이는 후보 중에서 고르기 (고정 목록)
-        await key('ArrowDown', 'ArrowDown', 40); await sleep(500);
-        ok = (await ev(pick)) === 'ok';
-        // 2) 못 찾으면 글자를 입력해 후보를 불러온 뒤 고르기 (도시처럼 검색해야 나오는 목록)
-        for (const w of ok ? [] : words) {
-          await focus();
-          await cmd('Input.insertText', { text: w });
-          for (let k = 0; k < 24 && !ok; k++) { await sleep(250); const pr = await ev(pick); ok = pr === 'ok'; if (globalThis.__rsDebug) console.log('pick', w, k, pr, await ev(`(() => { const i = document.querySelector(${sel}); return i && (i.value + '|' + i.getAttribute('aria-expanded') + '|' + (document.activeElement === i)); })()`)); }
-          if (ok) break;
-          for (let k = 0; k < w.length; k++) await key('Backspace', 'Backspace', 8);
-        }
-        if (!ok) await key('Escape', 'Escape', 27);
-      }
-      const color = ok ? '#2e7d32' : '#f9a825';
-      await ev(`(() => { const i = document.querySelector(${sel}); if (i) { i.removeAttribute('data-pubfill-rs'); const c = i.closest('[class*="control"]'); if (c) c.style.outline = '2px solid ${color}'; } })()`);
-      (ok ? done : failed).push(x.value);
-    }
-  } finally { await chrome.debugger.detach(t).catch(() => {}); }
-  return { ok: true, done: done.length, failed };
-}

@@ -1,0 +1,216 @@
+{
+ "first": {
+  "filled": 8,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 0,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:select:mil ¦ 군필 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"mil\\\",\\\"\\\",\\\"병역구분\\\",\\\"\\\"]\",0]",
+  "1:input:spec ¦ 보병 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"spec\\\",\\\"\\\",\\\"병과|병과를입력하세요.\\\",\\\"\\\"]\",0]",
+  "2:input:ms ¦ 2019.05.01 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"ms\\\",\\\"\\\",\\\"복무기간\\\",\\\"\\\"]\",0]",
+  "3:input:me ¦ 2020.11.30 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"me\\\",\\\"\\\",\\\"복무기간\\\",\\\"\\\"]\",0]",
+  "4:input:c1 ¦ 테스트공사 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"c1\\\",\\\"\\\",\\\"회사명\\\",\\\"career\\\"]\",0]",
+  "5:input:cs1 ¦ 2025.01.02 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"cs1\\\",\\\"\\\",\\\"근무기간|yyyy.mm.dd\\\",\\\"career\\\"]\",0]",
+  "6:input:ce1 ¦ 2025.06.30 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"ce1\\\",\\\"\\\",\\\"근무기간|yyyy.mm.dd\\\",\\\"career\\\"]\",0]",
+  "7:input:cd1 ¦ 문서 관리 및 행정 지원 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"cd1\\\",\\\"\\\",\\\"담당업무\\\",\\\"career\\\"]\",0]"
+ ],
+ "값2": [
+  "0:select:mil ¦ 군필 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"mil\\\",\\\"\\\",\\\"병역구분\\\",\\\"\\\"]\",0]",
+  "1:input:spec ¦ 보병 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"spec\\\",\\\"\\\",\\\"병과|병과를입력하세요.\\\",\\\"\\\"]\",0]",
+  "2:input:ms ¦ 2019.05.01 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"ms\\\",\\\"\\\",\\\"복무기간\\\",\\\"\\\"]\",0]",
+  "3:input:me ¦ 2020.11.30 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"me\\\",\\\"\\\",\\\"복무기간\\\",\\\"\\\"]\",0]",
+  "4:input:c1 ¦ 테스트공사 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"c1\\\",\\\"\\\",\\\"회사명\\\",\\\"career\\\"]\",0]",
+  "5:input:cs1 ¦ 2025.01.02 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"cs1\\\",\\\"\\\",\\\"근무기간|yyyy.mm.dd\\\",\\\"career\\\"]\",0]",
+  "6:input:ce1 ¦ 2025.06.30 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"ce1\\\",\\\"\\\",\\\"근무기간|yyyy.mm.dd\\\",\\\"career\\\"]\",0]",
+  "7:input:cd1 ¦ 문서 관리 및 행정 지원 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"cd1\\\",\\\"\\\",\\\"담당업무\\\",\\\"career\\\"]\",0]"
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "mil",
+   "인식": "military",
+   "근거": "option-content",
+   "결과": "채움",
+   "칸설명": "병역구분"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "spec",
+   "인식": "militarySpecialty",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "병과 | 병과를 입력하세요."
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "ms",
+   "인식": "militaryPeriod",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "* 복무기간"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "me",
+   "인식": "militaryPeriod",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "* 복무기간"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "c1",
+   "인식": "career.company",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "회사명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "cs1",
+   "인식": "career.period",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "근무기간 | YYYY.MM.DD"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "ce1",
+   "인식": "career.period",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "근무기간 | YYYY.MM.DD"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "cd1",
+   "인식": "career.duty",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "담당업무"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "mil",
+   "인식": "military",
+   "근거": "option-content",
+   "결과": "채움",
+   "칸설명": "병역구분"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "spec",
+   "인식": "militarySpecialty",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "병과 | 병과를 입력하세요."
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "ms",
+   "인식": "militaryPeriod",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "* 복무기간"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "me",
+   "인식": "militaryPeriod",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "* 복무기간"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "c1",
+   "인식": "career.company",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "회사명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "cs1",
+   "인식": "career.period",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "근무기간 | YYYY.MM.DD"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "ce1",
+   "인식": "career.period",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "근무기간 | YYYY.MM.DD"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "cd1",
+   "인식": "career.duty",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "담당업무"
+  }
+ ]
+}

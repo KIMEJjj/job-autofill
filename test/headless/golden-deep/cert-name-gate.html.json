@@ -1,0 +1,216 @@
+{
+ "first": {
+  "filled": 7,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 0,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:input:certificateName1 ¦ 컴퓨터활용능력 1급 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"certificateName1\\\",\\\"cert-name-1\\\",\\\"자격증명|자격증명\\\",\\\"certificates\\\"]\",0]",
+  "1:input:certificateNumber1 ¦ 23-K9-012345 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"certificateNumber1\\\",\\\"cert-number-1\\\",\\\"등록번호|등록번호\\\",\\\"certificates\\\"]\",0]",
+  "2:input:certificateIssuer1 ¦ 대한상공회의소 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"certificateIssuer1\\\",\\\"cert-issuer-1\\\",\\\"발급기관|발급기관\\\",\\\"certificates\\\"]\",0]",
+  "3:input:certificateDate1 ¦ 2023-08-11 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"certificateDate1\\\",\\\"cert-date-1\\\",\\\"취득일자|취득일자|yyyy-mm-dd\\\",\\\"certificates\\\"]\",0]",
+  "4:input:certificateName2 ¦ 한국사능력검정시험 1급 ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"certificateName2\\\",\\\"cert-name-2\\\",\\\"자격증명|자격증명\\\",\\\"certificates\\\"]\",0]",
+  "5:input:certificateNumber2 ¦ 2401-000123 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"certificateNumber2\\\",\\\"cert-number-2\\\",\\\"등록번호|등록번호\\\",\\\"certificates\\\"]\",0]",
+  "6:input:certificateIssuer2 ¦ 국사편찬위원회 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"certificateIssuer2\\\",\\\"cert-issuer-2\\\",\\\"발급기관|발급기관\\\",\\\"certificates\\\"]\",0]",
+  "7:input:certificateDate2 ¦ 2024-02-20 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"certificateDate2\\\",\\\"cert-date-2\\\",\\\"취득일자|취득일자|yyyy-mm-dd\\\",\\\"certificates\\\"]\",0]"
+ ],
+ "값2": [
+  "0:input:certificateName1 ¦ 컴퓨터활용능력 1급 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"certificateName1\\\",\\\"cert-name-1\\\",\\\"자격증명|자격증명\\\",\\\"certificates\\\"]\",0]",
+  "1:input:certificateNumber1 ¦ 23-K9-012345 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"certificateNumber1\\\",\\\"cert-number-1\\\",\\\"등록번호|등록번호\\\",\\\"certificates\\\"]\",0]",
+  "2:input:certificateIssuer1 ¦ 대한상공회의소 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"certificateIssuer1\\\",\\\"cert-issuer-1\\\",\\\"발급기관|발급기관\\\",\\\"certificates\\\"]\",0]",
+  "3:input:certificateDate1 ¦ 2023-08-11 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"certificateDate1\\\",\\\"cert-date-1\\\",\\\"취득일자|취득일자|yyyy-mm-dd\\\",\\\"certificates\\\"]\",0]",
+  "4:input:certificateName2 ¦ 한국사능력검정시험 1급 ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"certificateName2\\\",\\\"cert-name-2\\\",\\\"자격증명|자격증명\\\",\\\"certificates\\\"]\",0]",
+  "5:input:certificateNumber2 ¦ 2401-000123 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"certificateNumber2\\\",\\\"cert-number-2\\\",\\\"등록번호|등록번호\\\",\\\"certificates\\\"]\",0]",
+  "6:input:certificateIssuer2 ¦ 국사편찬위원회 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"certificateIssuer2\\\",\\\"cert-issuer-2\\\",\\\"발급기관|발급기관\\\",\\\"certificates\\\"]\",0]",
+  "7:input:certificateDate2 ¦ 2024-02-20 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"certificateDate2\\\",\\\"cert-date-2\\\",\\\"취득일자|취득일자|yyyy-mm-dd\\\",\\\"certificates\\\"]\",0]"
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "certificateName1",
+   "인식": "certificates.name",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "자격증명 | 자격증명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "certificateNumber1",
+   "인식": "certificates.number",
+   "근거": "attr-list",
+   "결과": "채움",
+   "칸설명": "등록번호 | 등록번호"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "certificateIssuer1",
+   "인식": "certificates.issuer",
+   "근거": "attr-list",
+   "결과": "채움",
+   "칸설명": "발급기관 | 발급기관"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "certificateDate1",
+   "인식": "certificates.date",
+   "근거": "attr-list",
+   "결과": "채움",
+   "칸설명": "취득일자 | 취득일자 | YYYY-MM-DD"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "certificateName2",
+   "인식": "certificates.name",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "자격증명 | 자격증명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "certificateNumber2",
+   "인식": "certificates.number",
+   "근거": "attr-list",
+   "결과": "채움",
+   "칸설명": "등록번호 | 등록번호"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "certificateIssuer2",
+   "인식": "certificates.issuer",
+   "근거": "attr-list",
+   "결과": "채움",
+   "칸설명": "발급기관 | 발급기관"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "certificateDate2",
+   "인식": "certificates.date",
+   "근거": "attr-list",
+   "결과": "채움",
+   "칸설명": "취득일자 | 취득일자 | YYYY-MM-DD"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "certificateName1",
+   "인식": "certificates.name",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "자격증명 | 자격증명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "certificateNumber1",
+   "인식": "certificates.number",
+   "근거": "attr-list",
+   "결과": "채움",
+   "칸설명": "등록번호 | 등록번호"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "certificateIssuer1",
+   "인식": "certificates.issuer",
+   "근거": "attr-list",
+   "결과": "채움",
+   "칸설명": "발급기관 | 발급기관"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "certificateDate1",
+   "인식": "certificates.date",
+   "근거": "attr-list",
+   "결과": "채움",
+   "칸설명": "취득일자 | 취득일자 | YYYY-MM-DD"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "certificateName2",
+   "인식": "certificates.name",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "자격증명 | 자격증명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "certificateNumber2",
+   "인식": "certificates.number",
+   "근거": "attr-list",
+   "결과": "채움",
+   "칸설명": "등록번호 | 등록번호"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "certificateIssuer2",
+   "인식": "certificates.issuer",
+   "근거": "attr-list",
+   "결과": "채움",
+   "칸설명": "발급기관 | 발급기관"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "certificateDate2",
+   "인식": "certificates.date",
+   "근거": "attr-list",
+   "결과": "채움",
+   "칸설명": "취득일자 | 취득일자 | YYYY-MM-DD"
+  }
+ ]
+}

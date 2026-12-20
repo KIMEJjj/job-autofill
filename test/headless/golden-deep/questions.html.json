@@ -1,0 +1,196 @@
+{
+ "first": {
+  "filled": 5,
+  "check": 1,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 0,
+  "check": 1,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:select:q1 ¦ 2 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"q1\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "1:select:q2 ¦ 2 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"q2\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "2:select:q3 ¦ 1 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"q3\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "3:select:q4 ¦ 2 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"q4\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "4:select:q6 ¦ 비해당 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"q6\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "5:select:q7 ¦  ¦ check ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"q7\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "6:select:q5 ¦  ¦  ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"q5\\\",\\\"\\\",\\\"지원경로를선택하세요.\\\",\\\"\\\"]\",0]"
+ ],
+ "값2": [
+  "0:select:q1 ¦ 2 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"q1\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "1:select:q2 ¦ 2 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"q2\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "2:select:q3 ¦ 1 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"q3\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "3:select:q4 ¦ 2 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"q4\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "4:select:q6 ¦ 비해당 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"q6\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "5:select:q7 ¦  ¦ check ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"q7\\\",\\\"\\\",\\\"\\\",\\\"\\\"]\",0]",
+  "6:select:q5 ¦  ¦  ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"q5\\\",\\\"\\\",\\\"지원경로를선택하세요.\\\",\\\"\\\"]\",0]"
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "q1",
+   "인식": "basicLiving",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "[질문] 기초생활 수급자 여부(기초생활보장 수급자 및 차상위계층에 속한 자(본인 또는 대상가구의 구성원)로서 2년 이상 수급자의 경우에 해당됩니"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "q2",
+   "인식": "singleParent",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "[질문] 한부모가족 여부(「한부모가족지원법」 제5조 및 제5조의2에 따른 보호대상자의 경우에 해당됩니다.)"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "q3",
+   "인식": "localTalent",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "[질문] 비수도권 지역인재 여부(최종학력 기준 비수도권 소재 학교 졸업(예정)자)"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "q4",
+   "인식": "relocatedTalent",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "[질문] 이전지역인재 여부(대전·세종·충남·충북 소재 학교 졸업(예정)자)"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "q6",
+   "인식": "defector",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "[질문] 북한이탈 주민 여부(북한이탈주민 보호 대상자의 경우에 해당됩니다.)"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "q7",
+   "인식": "-",
+   "근거": "",
+   "결과": "확인 필요",
+   "칸설명": "[질문] 행정지원 지원부문의 필수 자격요건에 해당되는 사항을 선택하세요."
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "q5",
+   "인식": "applySource",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "지원 경로를 선택하세요."
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "q1",
+   "인식": "basicLiving",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "[질문] 기초생활 수급자 여부(기초생활보장 수급자 및 차상위계층에 속한 자(본인 또는 대상가구의 구성원)로서 2년 이상 수급자의 경우에 해당됩니"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "q2",
+   "인식": "singleParent",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "[질문] 한부모가족 여부(「한부모가족지원법」 제5조 및 제5조의2에 따른 보호대상자의 경우에 해당됩니다.)"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "q3",
+   "인식": "localTalent",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "[질문] 비수도권 지역인재 여부(최종학력 기준 비수도권 소재 학교 졸업(예정)자)"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "q4",
+   "인식": "relocatedTalent",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "[질문] 이전지역인재 여부(대전·세종·충남·충북 소재 학교 졸업(예정)자)"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "q6",
+   "인식": "defector",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "[질문] 북한이탈 주민 여부(북한이탈주민 보호 대상자의 경우에 해당됩니다.)"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "q7",
+   "인식": "-",
+   "근거": "",
+   "결과": "확인 필요",
+   "칸설명": "[질문] 행정지원 지원부문의 필수 자격요건에 해당되는 사항을 선택하세요."
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "q5",
+   "인식": "applySource",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "지원 경로를 선택하세요."
+  }
+ ]
+}
