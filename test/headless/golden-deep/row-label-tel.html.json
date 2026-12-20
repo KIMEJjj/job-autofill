@@ -1,0 +1,216 @@
+{
+ "first": {
+  "filled": 5,
+  "check": 3,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 0,
+  "check": 3,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:input:NAME_E ¦ HONG GILDONG ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"NAME_E\\\",\\\"NAME_E\\\",\\\"성명(영어)\\\",\\\"\\\"]\",0]",
+  "1:input:TEL ¦ 02 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"TEL\\\",\\\"TEL1\\\",\\\"--\\\",\\\"\\\"]\",0]",
+  "2:input:TEL ¦ 123 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"TEL\\\",\\\"TEL2\\\",\\\"-\\\",\\\"\\\"]\",0]",
+  "3:input:TEL ¦ 4567 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"TEL\\\",\\\"TEL3\\\",\\\"-\\\",\\\"\\\"]\",0]",
+  "4:select:BENEFIT_YN ¦ N ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"BENEFIT_YN\\\",\\\"BENEFIT_YN\\\",\\\"보훈(취업지원대상자)\\\",\\\"\\\"]\",0]",
+  "5:select:InTern_YN ¦  ¦ check ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"InTern_YN\\\",\\\"InTern_YN\\\",\\\"체험형인턴수료자(가점대상자)\\\",\\\"\\\"]\",0]",
+  "6:select:HANDYCAP_AREA1 ¦  ¦ check ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"HANDYCAP_AREA1\\\",\\\"H1\\\",\\\"편의지원신청여부\\\",\\\"\\\"]\",0]",
+  "7:select:etc1 ¦  ¦ check ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"etc1\\\",\\\"etc1\\\",\\\"1지망\\\",\\\"\\\"]\",0]"
+ ],
+ "값2": [
+  "0:input:NAME_E ¦ HONG GILDONG ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"NAME_E\\\",\\\"NAME_E\\\",\\\"성명(영어)\\\",\\\"\\\"]\",0]",
+  "1:input:TEL ¦ 02 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"TEL\\\",\\\"TEL1\\\",\\\"--\\\",\\\"\\\"]\",0]",
+  "2:input:TEL ¦ 123 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"TEL\\\",\\\"TEL2\\\",\\\"-\\\",\\\"\\\"]\",0]",
+  "3:input:TEL ¦ 4567 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"TEL\\\",\\\"TEL3\\\",\\\"-\\\",\\\"\\\"]\",0]",
+  "4:select:BENEFIT_YN ¦ N ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"BENEFIT_YN\\\",\\\"BENEFIT_YN\\\",\\\"보훈(취업지원대상자)\\\",\\\"\\\"]\",0]",
+  "5:select:InTern_YN ¦  ¦ check ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"InTern_YN\\\",\\\"InTern_YN\\\",\\\"체험형인턴수료자(가점대상자)\\\",\\\"\\\"]\",0]",
+  "6:select:HANDYCAP_AREA1 ¦  ¦ check ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"HANDYCAP_AREA1\\\",\\\"H1\\\",\\\"편의지원신청여부\\\",\\\"\\\"]\",0]",
+  "7:select:etc1 ¦  ¦ check ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"etc1\\\",\\\"etc1\\\",\\\"1지망\\\",\\\"\\\"]\",0]"
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "NAME_E",
+   "인식": "nameEn",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "성명(영어)"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "TEL",
+   "인식": "anyPhone",
+   "근거": "phone-trio",
+   "결과": "채움",
+   "칸설명": "전화번호 | - -"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "TEL",
+   "인식": "anyPhone",
+   "근거": "phone-trio",
+   "결과": "채움",
+   "칸설명": "전화번호 | -"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "TEL",
+   "인식": "anyPhone",
+   "근거": "phone-trio",
+   "결과": "채움",
+   "칸설명": "전화번호 | -"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "BENEFIT_YN",
+   "인식": "veteran",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "보훈(취업지원대상자)"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "InTern_YN",
+   "인식": "-",
+   "근거": "",
+   "결과": "확인 필요",
+   "칸설명": "체험형인턴 수료자(가점 대상자)"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "HANDYCAP_AREA1",
+   "인식": "-",
+   "근거": "",
+   "결과": "확인 필요",
+   "칸설명": "편의지원 신청 여부"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "etc1",
+   "인식": "-",
+   "근거": "",
+   "결과": "확인 필요",
+   "칸설명": "1지망"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "NAME_E",
+   "인식": "nameEn",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "성명(영어)"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "TEL",
+   "인식": "anyPhone",
+   "근거": "phone-trio",
+   "결과": "채움",
+   "칸설명": "전화번호 | - -"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "TEL",
+   "인식": "anyPhone",
+   "근거": "phone-trio",
+   "결과": "채움",
+   "칸설명": "전화번호 | -"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "TEL",
+   "인식": "anyPhone",
+   "근거": "phone-trio",
+   "결과": "채움",
+   "칸설명": "전화번호 | -"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "BENEFIT_YN",
+   "인식": "veteran",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "보훈(취업지원대상자)"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "InTern_YN",
+   "인식": "-",
+   "근거": "",
+   "결과": "확인 필요",
+   "칸설명": "체험형인턴 수료자(가점 대상자)"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "HANDYCAP_AREA1",
+   "인식": "-",
+   "근거": "",
+   "결과": "확인 필요",
+   "칸설명": "편의지원 신청 여부"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "etc1",
+   "인식": "-",
+   "근거": "",
+   "결과": "확인 필요",
+   "칸설명": "1지망"
+  }
+ ]
+}

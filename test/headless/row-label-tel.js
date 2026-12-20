@@ -1,0 +1,2 @@
+(async () => { const r = await window.__pubFill(window.SAMPLE, {}); const v = id => document.getElementById(id).value; const s = id => { const e = document.getElementById(id); return e.options[e.selectedIndex].text; };
+  return `en=${v('NAME_E')} tel=${v('TEL1')}-${v('TEL2')}-${v('TEL3')} veteran=${s('BENEFIT_YN')} judge=${s('InTern_YN')}/${s('H1')}/${s('etc1')} result=${r.filled}/${r.check}`; })()

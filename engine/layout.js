@@ -3,7 +3,8 @@
   if (PF.has('layout')) return;
   const {
     state, visible, scalarField, norm, n2, textOf, LEVEL_OF, canonOf, splitGrade, radioLabelEl, sectionMap, describe, fingerprintIndex, isUserSkip,
-    mappingFor, isHardSkip, isSensitiveEl, match
+    mappingFor, isHardSkip, isSensitiveEl, match,
+    groupTitle
   } = PF;
 
   // 뒤 단계에서 여러 줄 항목 칸의 값: 본 단계가 정한 줄을 그대로 쓰고, 본 단계가 다루지 않은 칸만 화면 순서로 셈
@@ -80,6 +81,20 @@
         const above = out.find(y => y !== x && (a1.includes(y) && y.m.field.key === 'address1' || (y.el.readOnly && !y.m)) && R(y.el).width >= r.width * 0.5 && R(y.el).bottom <= r.top + 2 && r.top - R(y.el).bottom < 40 && R(y.el).left < r.right && R(y.el).right > r.left);
         if (above) { x.m = { list: null, field: F('address2'), score: 100 }; x.rule = 'layout-address'; }
       }
+    }
+    // ③-0 이름표가 다른 칸에 있는 전화 3칸: 칸 사이 '-'만 이름표로 읽힌 경우(3·4·4자리 글자 칸 셋이 한 상자에 있음) 줄 제목으로 판단.
+    //     줄 제목에 전화·연락처라는 말이 없으면 채우지 않고 제목만 남김(칸 목록 복사에서 보이게)
+    let telRow = 0;
+    for (const x of out) {
+      if (x.m || x.skip || mapped(x) || !textIn(x.el) || /[가-힣a-z]/i.test(x.desc)) continue;
+      const cells = [...x.el.parentElement.querySelectorAll('input')].filter(i => textIn(i) && visible(i));
+      if (cells.length !== 3 || cells[0] !== x.el || ![3, 4].includes(cells[0].maxLength) || cells[1].maxLength !== 4 || cells[2].maxLength !== 4) continue;
+      const items = cells.map(c => out.find(y => y.el === c)); if (items.some(y => !y || y.m || y.skip || mapped(y))) continue;
+      const title = groupTitle(x.el.parentElement, 30), t = norm(title); if (!t) continue;
+      items.forEach(y => { y.desc = title + ' | ' + y.desc; });
+      const field = isHardSkip(t) || /추천|보호자|회사|직장|팩스|fax/.test(t) ? null : /비상|긴급/.test(t) ? F('emergencyPhone') : /휴대|핸드폰|이동전화|mobile/.test(t) ? F('phone') : /자택|집전화|유선|일반전화/.test(t) ? F('tel')
+        : /전화|연락처|^tel/.test(t) ? { key: 'anyPhone', label: '전화번호', type: 'phone', derived: true } : null;
+      if (field) { const gid = 'telrow' + (++telRow); items.forEach(y => { y.m = { list: null, field, score: 95 }; y.rule = 'phone-trio'; y.layoutGroup = gid; }); }
     }
     // ③ 나뉜 전화번호 3칸: 같은 줄 오른쪽에 이어지는 미인식 칸(이름표 없거나 '-' 구분자) 1-2개를 같은 phone/tel 항목·같은 그룹으로 묶음(넓은 그리드·중첩 컨테이너 모두 대응)
     let pgSeq = 0;

@@ -96,6 +96,8 @@
   function deriveProfile(profile) {
     // 계산해서 쓰는 값(저장 안 함): 주소가 한국 주소(한글)면 거주 국가 = 대한민국. 사용자가 값을 넣었다면 그대로
     if (profile && !profile.residenceCountry && /[가-힣]/.test(profile.address1 || '')) profile = { ...profile, residenceCountry: '대한민국' };
+    // 이름표가 '전화번호'뿐인 칸(저장 안 함): 자택전화가 있으면 자택전화, 없으면 휴대폰
+    if (profile && (profile.tel || profile.phone)) profile = { ...profile, anyPhone: profile.tel || profile.phone };
     // 병역 역종(현역/보충역/면제) 목록용 계산 값(저장 안 함): 복무형태로 정할 수 있을 때만
     if (profile && !profile.militaryClass) {
       const t = profile.militaryType || '';

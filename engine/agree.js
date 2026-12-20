@@ -6,6 +6,31 @@
     press, setChecked
   } = PF;
 
+  // ---------- 내용 창 안에서 동의하는 항목 ----------
+  // 체크박스가 없고, 줄마다 '상세보기' 버튼과 글자 없는 체크 그림이 있는 화면. 그림을 누르면 내용 창이 뜨고, 창 안의 '…동의합니다·확인했습니다' 버튼을 눌러야 체크됨
+  const isOn = el => /(^|[\s_-])(checked|active|on|selected)($|\s)/i.test(el.className) || el.getAttribute('aria-checked') === 'true';
+  function detailRows() {
+    const marks = [...document.querySelectorAll('span,i,em,button,a,div')].filter(e => /check|chk|agree/i.test(typeof e.className === 'string' ? e.className : '') && !e.children.length && !textOf(e) && visible(e));
+    return marks.map(check => {
+      const row = check.closest('li,tr,dl') || check.parentElement.parentElement; if (!row || row.querySelector('input[type=checkbox],input[type=radio]')) return null;
+      const detail = [...row.querySelectorAll('button,a')].some(b => /^(상세|내용|전문|약관|자세히)?(보기|확인)$/.test(norm(textOf(b))));
+      const title = textOf(row);
+      return detail && title.length <= 120 && /동의|개인정보|약관|수칙|유의사항/.test(title) ? { check, row, optional: /^\W*선택/.test(title) || /[\[(]선택[\])]/.test(title) } : null;
+    }).filter(Boolean);
+  }
+  async function agreeInDetail(d) {
+    const layers = () => [...document.querySelectorAll('[role="dialog"],[class*="modal" i],[class*="popup" i],[class*="layer" i]')].filter(visible);
+    const before = new Set(layers());
+    press(d.check);
+    let layer = null;
+    for (let t = 0; t < 10 && !layer; t++) { await sleep(150); layer = layers().find(e => !before.has(e)) || null; }
+    if (!layer) return isOn(d.check); // 창 없이 바로 체크되는 화면
+    const yes = [...layer.querySelectorAll('button,a,label,[role="button"],[role="checkbox"]')].filter(visible).find(b => { const t = norm(textOf(b)); return t.length <= 80 && /(동의합니다|동의함|동의하기|확인했습니다|확인하였습니다)[.]?$|^동의$/.test(t) && !/하지않|거부|미동의/.test(t); });
+    if (yes) { press(yes); for (let t = 0; t < 8 && !isOn(d.check); t++) await sleep(100); }
+    if (layer.isConnected && visible(layer)) { const close = [...layer.querySelectorAll('button,a,[role="button"]')].find(b => /close|닫기/i.test([b.className, b.title, b.getAttribute('aria-label'), textOf(b)].join(' '))); if (close) press(close); await sleep(150); }
+    return isOn(d.check);
+  }
+
   // 동의 항목 모두 체크 (사용자가 팝업에서 직접 누를 때만 실행)
   window.__pubAgreeAll = async function () {
     const lab = el => {
@@ -52,7 +77,14 @@
       for (const c of optionalChoices) if (c.yes.checked && !before.has(c.yes) && !c.no.disabled) { press(clickable(c.no)); r.optional++; }
       return r;
     }
-    // 2) 필수 동의를 하나씩. 선택 동의는 누르지 않음
+    // 2) 내용 창 안에서 동의하는 항목. 창이 겹치지 않게 하나씩
+    for (const d of detailRows()) {
+      if (isOn(d.check)) { r.already++; mark(d.check, true); continue; }
+      if (d.optional) { r.optional++; continue; }
+      const ok = await agreeInDetail(d); mark(d.check, ok);
+      if (ok) r.checked++; else r.disabled++;
+    }
+    // 3) 필수 동의를 하나씩. 선택 동의는 누르지 않음
     for (const b of items) if (optionalBoxes.includes(b)) { if (!b.checked) r.optional++; } else tick(b);
     for (const c of choices) if (optionalChoices.includes(c)) { if (!c.yes.checked) r.optional++; } else tick(c.yes);
     return r;

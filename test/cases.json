@@ -540,6 +540,48 @@
    "page": "/test/agree-all.html?all=mine",
    "probe": "test/headless/agree-all.js",
    "want": "on=all,c1,c2,Y,c3,N2 clicks=all,N2 checked=1 already=0 disabled=0 optional=1 only=true"
+  },
+  {
+   "id": "agree-detail.html",
+   "page": "/test/agree-detail.html",
+   "probe": "test/headless/agree-detail.js",
+   "want": "set=1110 opened=123 left=0 auth=0 checked=3 already=0 disabled=0 optional=1"
+  },
+  {
+   "id": "agree-detail.html?mine=1",
+   "page": "/test/agree-detail.html?mine=1",
+   "probe": "test/headless/agree-detail.js",
+   "want": "set=1110 opened=23 left=0 auth=0 checked=2 already=1 disabled=0 optional=1"
+  },
+  {
+   "id": "agree-detail.html?nobtn=1",
+   "page": "/test/agree-detail.html?nobtn=1",
+   "probe": "test/headless/agree-detail.js",
+   "want": "set=0000 opened=123 left=0 auth=0 checked=0 already=0 disabled=3 optional=1"
+  },
+  {
+   "id": "row-label-tel.html",
+   "page": "/test/row-label-tel.html",
+   "probe": "test/headless/row-label-tel.js",
+   "want": "en=HONG GILDONG tel=02-123-4567 veteran=비대상 judge=선택/선택/선택 result=5/3"
+  },
+  {
+   "id": "row-label-tel.html?l=비상연락처",
+   "page": "/test/row-label-tel.html?l=비상연락처",
+   "probe": "test/headless/row-label-tel.js",
+   "want": "en=HONG GILDONG tel=010-9876-5432 veteran=비대상 judge=선택/선택/선택 result=5/3"
+  },
+  {
+   "id": "row-label-tel.html?l=휴대전화",
+   "page": "/test/row-label-tel.html?l=휴대전화",
+   "probe": "test/headless/row-label-tel.js",
+   "want": "en=HONG GILDONG tel=010-1234-5678 veteran=비대상 judge=선택/선택/선택 result=5/3"
+  },
+  {
+   "id": "row-label-tel.html?l=추천인",
+   "page": "/test/row-label-tel.html?l=추천인",
+   "probe": "test/headless/row-label-tel.js",
+   "want": "en=HONG GILDONG tel=-- veteran=비대상 judge=선택/선택/선택 result=2/6"
   }
  ],
  "deep": [
@@ -610,6 +652,7 @@
   "/test/recruiter-birth.html?nocal=1",
   "/test/recruiter.html",
   "/test/residence.html",
+  "/test/row-label-tel.html",
   "/test/rule-postcodify.html",
   "/test/rule-rest.html",
   "/test/school-search.html",

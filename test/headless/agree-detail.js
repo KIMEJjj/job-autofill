@@ -1,0 +1,1 @@
+(async () => { const r = await window.__pubAgreeAll(); return `set=${window.agreeSet.map(Number).join('')} opened=${window.opened.map(x => x.replace(/\D/g, '')).join('')} left=${document.querySelectorAll('.csModal').length} auth=${window.auth} checked=${r.checked} already=${r.already} disabled=${r.disabled} optional=${r.optional}`; })()

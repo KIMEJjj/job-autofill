@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><title>내용 창을 열어 그 안에서 동의하는 화면</title>
+<!-- 실제 구조: 체크박스가 없고 span.fCheck 그림. 누르면 내용 창이 뜨고, 창 안의 button(빈 span + 문장)을 눌러야 체크되고 창이 닫힘.
+     ?nobtn=1 창에 동의 버튼이 없음 · ?mine=1 첫 항목은 이미 동의함 -->
+<style>.fCheck{display:inline-block;width:24px;height:24px;border:1px solid #999}.fCheck.checked{background:green}.csModalItems{display:none}.csModal{position:fixed;inset:0}.csModal--bg{position:absolute;inset:0;background:#0006}.csModal--body{position:relative;margin:40px;background:#fff}.csModal--close{width:20px;height:20px}</style>
+<div class="csAgree"><h2>지원서 작성 전 개인정보 수집 및 이용에 대해<br>다음과 같이 안내 및 동의를 구합니다.</h2><h6>상세보기를 통해 내용을 확인하셔야 동의할 수 있습니다.</h6><ul class="csAgree--list" id="list"></ul>
+<div class="csAgree--buttons"><button id="MobileBtn" type="button">모바일 인증</button><button id="IPINBtn" type="button">I-PIN 인증</button></div></div>
+<div class="csModalItems" id="items"></div>
+<script>
+const Q = new URLSearchParams(location.search);
+const ROWS = [['필수', '개인정보 수집 및 이용수칙', '을 확인했습니다.'], ['필수', '개인정보 수집 및 이용 동의', '를 잘 읽어보았으며, 동의합니다.'], ['필수', '민감정보 수집 및 이용 동의', '를 잘 읽어보았으며, 동의합니다.'], ['선택', '채용 소식 수신 동의', '를 잘 읽어보았으며, 동의합니다.']];
+list.innerHTML = ROWS.map(([k, t], i) => `<li class="csAgree--item" id="agree${i + 1}"><div><span>${k}</span><h5>${t}</h5></div><div><button type="button" class="fDetail">상세보기</button><span class="fCheck"></span></div></li>`).join('');
+items.innerHTML = ROWS.map(([k, t, m], i) => `<div class="csAgreeDetail" id="agree${i + 1}Detail"><div class="csAgreeDetail--field"><p>동의를 거부할 권리가 있습니다. 동의하지 않는 경우 지원이 제한될 수 있습니다.</p></div>${Q.get('nobtn') ? '' : `<div class="csAgreeDetail--checkbox"><button type="button"><span></span><p>[${t}]${m}</p></button></div>`}</div>`).join('');
+window.auth = 0; window.opened = []; MobileBtn.onclick = IPINBtn.onclick = () => window.auth++;
+function openModal(id, title) { const m = document.createElement('div'); m.className = 'csModal'; m.tabIndex = 0; m.innerHTML = `<div class="csModal--bg"></div><div class="csModal--body"><div class="csModal--header"><h4>${title}</h4><button type="button" class="csModal--close"></button></div><div class="csModal--main"></div></div>`; m.querySelector('.csModal--main').append(document.getElementById(id).cloneNode(true)); document.body.prepend(m); const close = () => m.remove(); m.querySelector('.csModal--close').onclick = close; m.querySelector('.csModal--bg').onclick = close; window.opened.push(id); return { m, close }; }
+const set = ROWS.map((r, i) => !!Q.get('mine') && i === 0);
+document.querySelectorAll('.csAgree--item').forEach((it, i) => { const c = it.querySelector('.fCheck'); c.classList.toggle('checked', set[i]);
+  const open = () => { const { m, close } = openModal(it.id + 'Detail', it.querySelector('h5').innerText); const b = m.querySelector('.csAgreeDetail--checkbox > button'); if (b) b.onclick = () => { set[i] = !set[i]; c.classList.toggle('checked', set[i]); close(); }; };
+  it.querySelector('.fDetail').onclick = open; c.onclick = open; });
+window.agreeSet = set;
+</script>
+<script src="../schema.js"></script><script src="../alias.js"></script><script src="../qnet.js"></script><script src="engine.js"></script>

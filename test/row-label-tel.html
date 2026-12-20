@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>이름표가 왼쪽 칸에 따로 있는 전화 세 칸</title>
+<!-- 실제 구조(값 없는 칸 목록): div.form-group > 이름표 칸 + div.col-md-9 > div.phone-number > input - input - input (name·id가 TEL, TEL1~3)
+     왼쪽 이름표의 글자는 목록에 나오지 않아 ?l= 로 여러 경우를 시험 -->
+<style>.form-group{display:flex;margin:8px}.col-md-3{width:180px}.phone-number input{width:70px}</style>
+<div id="root"></div>
+<script>
+const L = new URLSearchParams(location.search).get('l') || '전화번호', YN = '<option value="">선택</option><option value="Y">대상</option><option value="N">비대상</option>';
+const row = (t, h) => `<div class="col-md-12 p_lr_0"><div class="form-group col-md-12"><div class="col-md-3 lbg"><span>${t}</span></div><div class="col-md-9 lbb"><div>${h}</div></div></div></div>`;
+const tel = '<div class="phone-number">' + [[1, 3], [2, 4], [3, 4]].map(([i, n]) => `<input type="text" class="txt form-control" name="TEL" id="TEL${i}" size="${n}" maxlength="${n}">`).join(' - ') + '</div>';
+root.innerHTML = row('성명(영어)', '<input type="text" class="txt" id="NAME_E" name="NAME_E" maxlength="30">') + row(L, tel)
+  + row('보훈(취업지원대상자)', `<select id="BENEFIT_YN" name="BENEFIT_YN">${YN}</select>`) + row('체험형인턴 수료자(가점 대상자)', '<select id="InTern_YN" name="InTern_YN"><option>선택</option><option>우수</option><option>일반</option><option>비대상</option></select>')
+  + row('편의지원 신청 여부', '<select id="H1" name="HANDYCAP_AREA1"><option>선택</option><option>미신청</option><option>신청</option></select>') + row('1지망', '<select id="etc1" name="etc1"><option>선택</option><option>서울</option><option>원주</option><option>대구</option></select>');
+</script>
+<script src="../schema.js"></script><script src="../alias.js"></script><script src="../qnet.js"></script><script src="sample.js"></script><script src="engine.js"></script>
