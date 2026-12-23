@@ -1,0 +1,212 @@
+{
+ "first": {
+  "filled": 0,
+  "check": 2,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 0,
+  "check": 2,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:input:rnaFlngLcnsDTO.lcnsObtnDTOList[0].lcnsNm ¦  ¦ check ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"rnaFlngLcnsDTO.lcnsObtnDTOList[0].lcnsNm\\\",\\\"certi-name0\\\",\\\"자격증|1번째자격증|1번째자격증\\\",\\\"certificates\\\"]\",0]",
+  "2:input:certi-date0 ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"\\\",\\\"certi-date0\\\",\\\"취득일|연도-월-일\\\",\\\"certificates\\\"]\",0]",
+  "4:input:rnaFlngLcnsDTO.lcnsObtnDTOList[0].issuIstnNm ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"rnaFlngLcnsDTO.lcnsObtnDTOList[0].issuIstnNm\\\",\\\"certi-insti0\\\",\\\"발급기관|1번째자격증발급기관|1번째자격증발급기관\\\",\\\"certificates\\\"]\",0]",
+  "5:input:rnaFlngLcnsDTO.lcnsObtnDTOList[1].lcnsNm ¦  ¦ check ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"rnaFlngLcnsDTO.lcnsObtnDTOList[1].lcnsNm\\\",\\\"certi-name1\\\",\\\"자격증|2번째자격증|2번째자격증\\\",\\\"certificates\\\"]\",0]",
+  "7:input:certi-date1 ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"\\\",\\\"certi-date1\\\",\\\"취득일|연도-월-일\\\",\\\"certificates\\\"]\",0]",
+  "9:input:rnaFlngLcnsDTO.lcnsObtnDTOList[1].issuIstnNm ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"rnaFlngLcnsDTO.lcnsObtnDTOList[1].issuIstnNm\\\",\\\"certi-insti1\\\",\\\"발급기관|2번째자격증발급기관|2번째자격증발급기관\\\",\\\"certificates\\\"]\",0]"
+ ],
+ "값2": [
+  "0:input:rnaFlngLcnsDTO.lcnsObtnDTOList[0].lcnsNm ¦  ¦ check ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"rnaFlngLcnsDTO.lcnsObtnDTOList[0].lcnsNm\\\",\\\"certi-name0\\\",\\\"자격증|1번째자격증|1번째자격증\\\",\\\"certificates\\\"]\",0]",
+  "2:input:certi-date0 ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"\\\",\\\"certi-date0\\\",\\\"취득일|연도-월-일\\\",\\\"certificates\\\"]\",0]",
+  "4:input:rnaFlngLcnsDTO.lcnsObtnDTOList[0].issuIstnNm ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"rnaFlngLcnsDTO.lcnsObtnDTOList[0].issuIstnNm\\\",\\\"certi-insti0\\\",\\\"발급기관|1번째자격증발급기관|1번째자격증발급기관\\\",\\\"certificates\\\"]\",0]",
+  "5:input:rnaFlngLcnsDTO.lcnsObtnDTOList[1].lcnsNm ¦  ¦ check ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"rnaFlngLcnsDTO.lcnsObtnDTOList[1].lcnsNm\\\",\\\"certi-name1\\\",\\\"자격증|2번째자격증|2번째자격증\\\",\\\"certificates\\\"]\",0]",
+  "7:input:certi-date1 ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"\\\",\\\"certi-date1\\\",\\\"취득일|연도-월-일\\\",\\\"certificates\\\"]\",0]",
+  "9:input:rnaFlngLcnsDTO.lcnsObtnDTOList[1].issuIstnNm ¦  ¦  ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"rnaFlngLcnsDTO.lcnsObtnDTOList[1].issuIstnNm\\\",\\\"certi-insti1\\\",\\\"발급기관|2번째자격증발급기관|2번째자격증발급기관\\\",\\\"certificates\\\"]\",0]"
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "rnaFlngLcnsDTO.lcnsObtnDTOList[0].lcnsNm",
+   "인식": "certificates.name",
+   "근거": "label-score",
+   "결과": "확인 필요",
+   "칸설명": "자격증 | 1번째 자격증 | 1번째 자격증"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "certi-date0",
+   "인식": "certificates.date",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "취득일 | 연도-월-일"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "rnaFlngLcnsDTO.lcnsObtnDTOList[0].issuIstnNm",
+   "인식": "certificates.issuer",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "발급기관 | 1번째 자격증 발급기관 | 1번째 자격증 발급기관"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "rnaFlngLcnsDTO.lcnsObtnDTOList[1].lcnsNm",
+   "인식": "certificates.name",
+   "근거": "label-score",
+   "결과": "확인 필요",
+   "칸설명": "자격증 | 2번째 자격증 | 2번째 자격증"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "certi-date1",
+   "인식": "certificates.date",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "취득일 | 연도-월-일"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "rnaFlngLcnsDTO.lcnsObtnDTOList[1].issuIstnNm",
+   "인식": "certificates.issuer",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "발급기관 | 2번째 자격증 발급기관 | 2번째 자격증 발급기관"
+  },
+  {
+   "모양": "search-button",
+   "종류": "btn:search",
+   "name": "",
+   "인식": "검색버튼",
+   "근거": "",
+   "결과": "대상 아님",
+   "칸설명": "자격증 검색 레이어 팝업 열기"
+  },
+  {
+   "모양": "search-button",
+   "종류": "btn:search",
+   "name": "",
+   "인식": "검색버튼",
+   "근거": "",
+   "결과": "대상 아님",
+   "칸설명": "자격증 검색 레이어 팝업 열기"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "rnaFlngLcnsDTO.lcnsObtnDTOList[0].lcnsNm",
+   "인식": "certificates.name",
+   "근거": "label-score",
+   "결과": "확인 필요",
+   "칸설명": "자격증 | 1번째 자격증 | 1번째 자격증"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "certi-date0",
+   "인식": "certificates.date",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "취득일 | 연도-월-일"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "rnaFlngLcnsDTO.lcnsObtnDTOList[0].issuIstnNm",
+   "인식": "certificates.issuer",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "발급기관 | 1번째 자격증 발급기관 | 1번째 자격증 발급기관"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "rnaFlngLcnsDTO.lcnsObtnDTOList[1].lcnsNm",
+   "인식": "certificates.name",
+   "근거": "label-score",
+   "결과": "확인 필요",
+   "칸설명": "자격증 | 2번째 자격증 | 2번째 자격증"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "certi-date1",
+   "인식": "certificates.date",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "취득일 | 연도-월-일"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "rnaFlngLcnsDTO.lcnsObtnDTOList[1].issuIstnNm",
+   "인식": "certificates.issuer",
+   "근거": "label-score",
+   "결과": "건드리지 않음",
+   "칸설명": "발급기관 | 2번째 자격증 발급기관 | 2번째 자격증 발급기관"
+  },
+  {
+   "모양": "search-button",
+   "종류": "btn:search",
+   "name": "",
+   "인식": "검색버튼",
+   "근거": "",
+   "결과": "대상 아님",
+   "칸설명": "자격증 검색 레이어 팝업 열기"
+  },
+  {
+   "모양": "search-button",
+   "종류": "btn:search",
+   "name": "",
+   "인식": "검색버튼",
+   "근거": "",
+   "결과": "대상 아님",
+   "칸설명": "자격증 검색 레이어 팝업 열기"
+  }
+ ]
+}

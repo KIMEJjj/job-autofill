@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>학교를 검색 팝업에서만 고르는 학력 화면</title>
+<style>.layer-popup{display:none;position:fixed;inset:0;background:#0006;z-index:99}.pop-wrap{background:#fff;width:500px;margin:60px auto;padding:20px}.hide{position:absolute;width:1px;height:1px;overflow:hidden}.pop-input a{display:inline-block;width:20px;height:20px;background:#ccc}</style></head>
+<body>
+<!-- 본문 칸은 recruit.ehyundai.com 칸 목록 그대로. 팝업 안은 로그인해야 보여 확인하지 못함(공용 스크립트에 나온 layer-popup > pop-wrap > pop-cont > scrl-area > list만 반영).
+     결과 줄 모양은 ?opt=li(버튼)·tr(표+선택 버튼)·div(글자만)·radio(고르고 확인) 네 가지로 시험. ?same=1 이름 같은 학교 둘
+     ?opt=a 는 공개 스타일(common.css .layer-popup.school-name)에 나온 모양: list > div > a, 고르면 on, 창 아래 버튼 줄. 글자와 버튼 이름은 확인하지 못함
+     ?late=1 창이 뜬 뒤 안의 내용을 새로 갈아 끼움, ?text=1 결과 줄에 지역이 이어 적힘, ?ok=버튼 이름
+     ?js=void 버튼이 모두 href="javascript:" 링크(이 사이트 공개 화면과 같음), ?js=code 검색·확인이 href="javascript:함수()". 진짜 확장에서만 막히므로 real-ext.mjs가 씀 -->
+<h2>학력정보</h2>
+<div class="form-div"><h3>고등학교</h3>
+  <div class="form-input school-name essen"><label for="school-name"><span>학교명</span></label>
+    <div class="input-area"><div class="pop-input has-search">
+      <input type="text" name="rnaLeduDTO.highSchlLeduDTOList[0].schlNm" id="school-name" class="schlNm hsSchl" readonly title="고등학교 학교명">
+      <a class="search searchBtn_schl search-pop-open" title="고등학교 검색 레이어 팝업 열기"></a></div>
+      <input type="hidden" name="rnaLeduDTO.highSchlLeduDTOList[0].schlCd" class="schlCd notRequired"></div></div>
+  <div class="form-input school-area essen"><label for="school-area"><span>소재지</span></label>
+    <div class="input-area"><input type="text" name="rnaLeduDTO.highSchlLeduDTOList[0].schlLctnNm" id="school-area" class="schlLctnNm" maxlength="30" readonly title="고등학교 소재지"></div></div>
+</div>
+<div class="layer-popup" id="schlPop"><div class="pop-wrap"><div class="pop-head"><strong>학교 검색</strong><button type="button" class="btn-close"><span class="hide">닫기</span></button></div>
+  <div class="pop-cont"><div class="form-input"><input type="text" id="schlKeyword" placeholder="학교명을 입력해 주세요."><button type="button" id="schlSearch">검색</button></div>
+  <div class="scrl-area"><div class="list"><p class="before-srch">학교명을 검색해 주세요.</p></div></div><div class="foot"></div></div></div></div>
+<button type="button" id="submitBtn_apply">지원서 제출</button>
+<script>
+const Q = new URLSearchParams(location.search), OPT = Q.get('opt') || 'li', $ = s => document.querySelector(s), pop = $('#schlPop');
+const DATA = [['테스트고등학교', '서울특별시'], ['테스트여자고등학교', '서울특별시'], ['북테스트고등학교', '경기도']]; if (Q.get('same')) DATA.push(['테스트고등학교', '경상남도']);
+// 지역별 동명이교, 검색어 강조와 중복 표시, 링크 바깥의 소재지.
+if (Q.has('area')) DATA.push(['테스트고등학교', Q.get('area')]);
+if (Q.has('two')) DATA.push(['테스트고등학교', '경기도 안산시']);
+if (Q.has('short')) DATA[0][0] = '테스트고';
+window.log = { opened: 0, submitted: 0, confirms: 0, dirty: 0 };
+// 검색 결과의 소재지와 확인 뒤 본문이 다르거나, 나중에 다른 값으로 다시 쓰는 화면
+if (Q.has('audit')) DATA[0][1] = '경상남도';
+if (Q.has('preset')) {
+  $('#school-name').value = DATA[0][0]; $('.schlCd').value = 'C0'; $('#school-area').value = DATA[0][1];
+}
+if (Q.has('existing')) $('.schlCd').value = 'OLD';
+$('#submitBtn_apply').onclick = () => { log.submitted++; };
+const close = () => { pop.style.display = 'none'; };
+const choose = ([n, a]) => { $('#school-name').value = n; $('.schlCd').value = 'C' + DATA.findIndex(d => d[0] === n && d[1] === a); if (Q.has('delay')) setTimeout(() => { $('#school-area').value = a; }, 350);
+  else $('#school-area').value = a;
+  if (Q.has('afterFill') && log.confirms === 2) setTimeout(() => { $('#school-area').value = '서울특별시'; }, 1100);
+  if (Q.has('stale') && log.confirms === 1) setTimeout(() => { $('#school-area').value = a; }, 1400);
+  if (Q.has('lateArea') && log.confirms === 1) {
+    $('#school-area').value = '경기도';
+    setTimeout(() => { $('#school-area').value = a; }, 500);
+  }
+  close(); };
+$('.searchBtn_schl').addEventListener('click', () => { if (log.opened && ($('#school-name').value || $('.schlCd').value || $('#school-area').value)) log.dirty++;
+  log.opened++; setTimeout(() => { pop.style.display = 'block'; $('#schlKeyword').value = ''; $('.list').innerHTML = '<p class="before-srch">학교명을 검색해 주세요.</p>'; }, 200); });
+const bind = () => { $('.btn-close').onclick = close;
+$('#schlSearch').onclick = () => { const q = $('#schlKeyword').value.trim(); setTimeout(() => {
+  if (OPT === 'nested') {
+    const box = $('.list'), hits = DATA.filter(d => q && d[0].includes(q));
+    box.replaceChildren();
+    for (const d of hits) {
+      const row = document.createElement('div');
+      row.innerHTML = '<a><span><strong></strong></span><span></span></a><span class="area"></span>';
+      row.querySelector('strong').textContent = d[0];
+      row.querySelector('a span + span').textContent = d[0];
+      row.querySelector('.area').textContent = d[1];
+      row.querySelector('a').onclick = () => choose(d);
+      box.append(row);
+    }
+    return;
+  }
+  if (OPT === 'a') { const hits = DATA.filter(d => q && d[0].includes(q)), box = $('.list'); let on = null;
+    box.innerHTML = '<div>' + (hits.map(d => `<a>${d[0]}${Q.get('text') ? ' ' + d[1] + ' 중구' : ' (' + d[1] + ')'}</a>`).join('') || '<div class="no-list"><p>검색 결과가 없습니다.</p></div>') + '</div>';
+    // 목록에는 이름만 보이고 확인을 눌러야 본문 칸이 바뀜
+    if (Q.has('bare')) box.querySelectorAll('a').forEach((a,i) => {
+      a.textContent = hits[i][0];
+      if (Q.has('meta')) a.dataset.region = hits[i][1];
+    });
+    if (Q.has('mislabel')) box.querySelectorAll('a').forEach((a,i) => {
+      a.textContent = hits[i][0] + (i === 0 ? ' (경기)' : ' (경남)');
+    });
+    if (Q.has('shared')) {
+      const li = document.createElement('li');
+      li.append(...box.firstChild.childNodes);
+      box.firstChild.append(li);
+    }
+    $('.foot').innerHTML = `<div class="btn-wrap"><a class="type1 ok"><span>${Q.get('ok') || '확인'}</span></a></div>`;
+    box.querySelectorAll('a').forEach((a, i) => { a.onclick = () => { box.querySelectorAll('a').forEach(x => x.classList.remove('on')); a.classList.add('on'); on = hits[i]; }; });
+    $('.ok').onclick = () => { log.confirms++; if (on) choose(on); }; return; }
+  const hits = DATA.filter(d => q && d[0].includes(q)), box = $('.list'); $('.foot').innerHTML = '';
+  if (!hits.length) { box.innerHTML = '<p class="no-list">검색 결과가 없습니다.</p>'; return; }
+  box.innerHTML = OPT === 'tr' ? '<table><tbody>' + hits.map(d => `<tr><td>${d[0]}</td><td>${d[1]}</td><td><button type="button">선택</button></td></tr>`).join('') + '</tbody></table>'
+    : OPT === 'div' ? hits.map(d => `<div class="row"><p>${d[0]}</p><span>${d[1]}</span></div>`).join('')
+    : OPT === 'radio' ? '<ul>' + hits.map((d, i) => `<li><input type="radio" name="pick" id="pk${i}" value="${i}"><label for="pk${i}">${d[0]} (${d[1]})</label></li>`).join('') + '</ul>'
+    : '<ul>' + hits.map(d => `<li><button type="button"><strong>${d[0]}</strong><span>${d[1]}</span></button></li>`).join('') + '</ul>';
+  if (OPT === 'radio') { $('.foot').innerHTML = '<button type="button" class="ok">확인</button>'; $('.ok').onclick = () => { const r = $('[name=pick]:checked'); if (r) choose(hits[r.value]); }; }
+  else box.querySelectorAll(OPT === 'tr' ? 'tr button' : OPT === 'div' ? '.row' : 'li button').forEach((b, i) => { b.onclick = () => choose(hits[i]); });
+}, 300); }; };
+bind();
+if (Q.get('js')) {
+  const code = Q.get('js') === 'code', link = (b, fn) => { const a = document.createElement('a'); a.className = b.className; a.id = b.id; a.innerHTML = b.innerHTML; a.href = code ? `javascript:${fn}()` : 'javascript:'; if (!code) a.onclick = b.onclick; b.replaceWith(a); return a; };
+  window.goSearch = $('#schlSearch').onclick; link($('#schlSearch'), 'goSearch'); $('.searchBtn_schl').href = 'javascript:';
+  new MutationObserver(() => { const b = $('.foot .ok'); if (b && !b.href) { window.goOk = b.onclick; link(b, 'goOk'); } }).observe($('.foot'), { childList: true, subtree: true });
+}
+if (Q.get('late')) $('.searchBtn_schl').addEventListener('click', () => setTimeout(() => { const w = $('.pop-wrap'), h = w.innerHTML; w.innerHTML = h; bind(); }, 700));
+</script>
+<script src="../schema.js"></script><script src="../alias.js"></script><script src="../qnet.js"></script><script src="sample.js"></script><script src="engine.js"></script>
+</body></html>

@@ -81,13 +81,7 @@
   }
 
   // ---------- 항목 맞추기 ----------
-  function scoreField(f, d) {
-    if (f.ex && f.ex.some(x => d.includes(norm(x)))) return 0;
-    if (f.needWith && !d.includes(norm(f.needWith))) return 0;
-    let best = 0;
-    for (const k of f.kw) { const nk = norm(k); if (d.includes(nk)) best = Math.max(best, nk.length); }
-    return best;
-  }
+  const scoreField = window.PUBFILL_SCHEMA.createFieldScorer(norm);
   function birthInputPart(el, desc = '') {
     const text = norm([el.placeholder || '', el.title || '', el.getAttribute('aria-label') || '', desc].join(' '))
       .replace(/생년월일|birthdate|dateofbirth/g, '')
@@ -318,6 +312,15 @@
         }
       }
     } },
+    { id: 'edu-ym-selects', why: '입학·졸업 연도/월이 나뉜 목록(칸 자체 이름표 또는 mtrc·grdt)', run: ({ el, section }) => {
+      // 이름표 '입학/졸업 연도' 하나에 목록 네 칸: 칸마다 다른 title·aria-label('고등학교 입학월')이나 name 끝마디(mtrcYy·grdtMm)로 구분.
+      // '고등학교 입학연도'의 '학교'가 학교명 칸으로 잡히기 전에 판단
+      if (el.tagName !== 'SELECT') return;
+      const own = norm(el.getAttribute('aria-label') || el.title || ''), last = (el.name || '').split('.').pop();
+      const byTitle = /편입/.test(own) ? null : own.match(/(입학|졸업)(예정)?(년도|연도|년|월)$/), byName = last.match(/^(mtrc|grdt)(yy|yyyy|mm)$/i);
+      const key = byTitle && (section === 'education' || /학교|대학/.test(own) || byName) ? (byTitle[1] === '입학' ? 'start' : 'end') : byName ? (/^mtrc/i.test(last) ? 'start' : 'end') : '';
+      if (key) return { list: 'education', field: LISTS.find(l => l.key === 'education').fields.find(f => f.key === key), score: 100 };
+    } },
     { id: 'school-search', why: '학교 검색 칸', run: ({ el, desc, d, attr, section, textInput, registeredAddress, nameAttr }) => {
       // 학교 검색 칸: 학교명을 넣고 Enter (결과에서 고르는 것은 사용자)
       if (el.tagName === 'INPUT' && (el.type === 'search' || /학교검색|학교명을?검색/.test(d)) && (section === 'education' || /학교/.test(d))) return { list: 'education', field: { key: 'schoolSearch', type: 'search', label: '학교 검색' }, score: 60 };
@@ -356,8 +359,8 @@
         if (el.type === 'radio' && el.name) { const opts = [...document.querySelectorAll(`input[type=radio][name="${CSS.escape(el.name)}"]`)].map(r => { const l = (r.id && document.querySelector(`label[for="${CSS.escape(r.id)}"]`)) || r.closest('label'); return textOf(l || r.parentElement); }).join(' '); if ((opts.match(/잡코리아|사람인|인크루트|링커리어|원티드|캐치|자소설/g) || []).length >= 2) return { list: null, field: F('applySource'), score: 95 }; }
         if (el.tagName === 'INPUT' && el.type !== 'radio' && /army_?(str|start)/.test(an)) return { list: null, field: F('militaryStart'), score: 95 };
         if (el.tagName === 'INPUT' && el.type !== 'radio' && /army_?end/.test(an)) return { list: null, field: F('militaryEnd'), score: 95 };
-        if (el.tagName === 'INPUT' && /last_?name|family_?name|surname|first_?name|given_?name/.test(an))
-          return { list: null, field: F(/eng/.test(an) ? 'nameEn' : 'name'), score: 95 };
+        if (el.tagName === 'INPUT' && /last[-_]?name|family[-_]?name|surname|first[-_]?name|given[-_]?name/.test(an))
+          return { list: null, field: F(/eng/.test(an) || /영문|영어/.test(d) ? 'nameEn' : 'name'), score: 95 };
         // 이메일 아이디 칸 (CJ 등: email_id). '아이디' 금지어는 로그인 아이디용이라 여기서는 예외
         if (el.tagName === 'INPUT' && (/(^|[^a-z])e?mail_?(id|local)\b/.test(an) || /이메일아이디|메일id/.test(d))) return { list: null, field: F('email'), score: 95 };
       }

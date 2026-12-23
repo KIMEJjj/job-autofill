@@ -297,8 +297,8 @@
   function namePart(el, field, full, profile) {
     const an = ((el.name || '') + ' ' + (el.id || '')).toLowerCase();
     const lab = norm(describe(el));
-    const isLast = /last_?name|family_?name|surname/.test(an) || /legallastname/.test(lab) || /^(한글)?성$|^영문성$|(^|\|)성(\||$)/.test(lab);
-    const isFirst = /first_?name|given_?name/.test(an) || /legalfirstname|preferredfirstname/.test(lab);
+    const isLast = /last[-_]?name|family[-_]?name|surname/.test(an) || /legallastname/.test(lab) || /^(한글)?성$|^영문성$|(^|\|)성(\||$)/.test(lab);
+    const isFirst = /first[-_]?name|given[-_]?name/.test(an) || /legalfirstname|preferredfirstname/.test(lab);
     if (!isLast && !isFirst) return full;
     const v = String(full || '').trim();
     if (field === 'name') {

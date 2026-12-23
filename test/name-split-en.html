@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>영문 성·이름 두 칸 재현 시험</title></head>
+<body>
+  <!-- recruit.ehyundai.com 구조: 이름표 '영문' 하나에 칸 두 개, id는 하이픈(last-name·first-name) -->
+  <div class="eng">
+    <p>영문</p>
+    <div class="input-area">
+      <input type="text" name="rnaPrsnDTO.engln" id="last-name" class="englishChk notRequired" maxlength="20" placeholder="영문 성" title="영문 성">
+    </div>
+    <div class="input-area">
+      <input type="text" name="rnaPrsnDTO.engfn" id="first-name" class="englishChk notRequired" maxlength="30" placeholder="영문 이름" title="영문 이름">
+    </div>
+  </div>
+  <!-- 칸 name·id에 eng가 없고 이름표로만 영문인 것을 알 수 있는 경우 -->
+  <div class="eng2">
+    <div><label for="p-last-name">영문 성</label><input type="text" id="p-last-name"></div>
+    <div><label for="p-first-name">영문 이름</label><input type="text" id="p-first-name"></div>
+  </div>
+  <script src="../schema.js"></script>
+  <script src="../alias.js"></script>
+  <script src="../qnet.js"></script>
+  <script src="sample.js"></script>
+  <script src="engine.js"></script>
+</body>
+</html>

@@ -10,7 +10,7 @@ mkdir -p dist
 rm -rf "$OUT" "$PKG" "$PKG.zip"
 mkdir -p "$OUT"
 # 넣을 것만 적음(새 폴더나 비공개 파일이 저절로 섞이지 않게). 확장이 쓰는 새 파일을 만들면 여기에 더함
-ROOT_FILES=(manifest.json popup.html popup.js options.html options.js mappings.js background.js fillflow.js result-message.js debugger-fill.js
+ROOT_FILES=(manifest.json popup.html popup.js options.html options.js mappings.js background.js fillflow.js page-press.js result-message.js shapecopy.js debugger-fill.js
   schema.js alias.js qnet.js vault.js docfill.js resume.js ocr.js LICENSE SECURITY.md THIRD_PARTY_NOTICES.md)
 cp "${ROOT_FILES[@]}" "$OUT/"
 rsync -a --exclude '.DS_Store' engine lib "$OUT/"

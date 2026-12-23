@@ -14,13 +14,21 @@
     return t.length <= 20 && DANGER_BUTTON.test(t);
   }
   const PRESS = /^(pointerdown|mousedown|pointerup|mouseup|click|submit)$/;
+  // href="javascript:…" 링크: 확장이 누르면 크롬이 막아 함수가 불리지 않음 → 사이트 쪽 page-press.js가 대신 누름. 받지 못했으면(시험 페이지 등) 원래대로 누름
+  function pressedInPage(el) {
+    const a = el.closest && el.closest('a[href]');
+    if (!a || !/^\s*javascript:/i.test(a.getAttribute('href'))) return false;
+    return !el.dispatchEvent(new CustomEvent('pubfill-press', { bubbles: true, cancelable: true, composed: true }));
+  }
   function emit(el, event) {
     if (event.type === 'submit' || (PRESS.test(event.type) && isDangerButton(el))) return false;
+    if (event.type === 'click' && pressedInPage(el)) return true;
     return el.dispatchEvent(event);
   }
   function press(el) {
     if (isDangerButton(el)) return false;
-    el.click(); return true;
+    if (!pressedInPage(el)) el.click();
+    return true;
   }
   // 확인 창의 '확인': 버튼 글자만으로는 무엇을 확인하는지 알 수 없어 창 본문을 봄
   function pressConfirm(el) {

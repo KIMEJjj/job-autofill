@@ -7,13 +7,7 @@
   const { SCALAR, LISTS } = root.PUBFILL_SCHEMA;
   const SCALAR_FIELDS = SCALAR.flatMap(g => g.fields);
   const norm = s => (s || '').toLowerCase().replace(/[\s*:：·※​-‍﻿ ]/g, '').replace(/필수|선택입력/g, '');
-  function scoreField(f, d) {
-    if (f.ex && f.ex.some(x => d.includes(norm(x)))) return 0;
-    if (f.needWith && !d.includes(norm(f.needWith))) return 0;
-    let best = 0;
-    for (const k of f.kw) { const nk = norm(k); if (d.includes(nk)) best = Math.max(best, nk.length); }
-    return best;
-  }
+  const scoreField = root.PUBFILL_SCHEMA.createFieldScorer(norm);
   const MAX_LABEL = 24; // 이보다 긴 글은 칸 이름이 아니라 안내문으로 봄
   // 비워 둘 표: 가족·추천인·보증인·자기소개 관련
   const SKIP_CTX = /가족|추천인|보증인|자기소개|성장과정|지원동기|입사후포부|서명|날인/;

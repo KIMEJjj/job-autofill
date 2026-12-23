@@ -3,7 +3,7 @@
 // 바깥에서 쓰는 이름: __pubFill(profile, { overwrite:false }) · __pubScan() · __pubRecords() · __pubAgreeAll() · __pubTeachStart()
 (root => {
   // 같은 버전이 이미 있으면 다시 만들지 않음(두 번째 채우기가 기억하는 값을 지우지 않게). 확장을 고친 뒤에는 페이지 새로고침 없이도 새 엔진 사용
-  const ENGINE = '0.5.160';
+  const ENGINE = '0.5.172';
   if (root.PubFillEngine && root.PubFillEngine.ENGINE === ENGINE) return;
 
   const added = new Set();

@@ -32,12 +32,37 @@
     await chrome.storage.session.set({ vaultKey: b64(raw) });
   }
 
+  // 설정 화면마다 처음 본 내용과 실제 폼의 초기값을 구분한다.
+  // 빈 목록·생략된 칸도 있어 폼에 나타난 값의 변화만 적용한다.
+  const equal = (a, b) => a === b || JSON.stringify(a) === JSON.stringify(b);
+  function mergeEdits(edit, draft, latest) {
+    const next = { ...latest };
+    for (const key of new Set([...Object.keys(edit.form), ...Object.keys(draft)])) {
+      if (equal(edit.form[key], draft[key])) continue;
+      // 목록은 행의 고유 번호가 없어 한 항목으로 취급한다.
+      if (!equal(edit.original[key], latest[key]) && !equal(draft[key], latest[key])) {
+        throw new Error('conflict');
+      }
+      if (Object.hasOwn(draft, key)) next[key] = draft[key];
+      else delete next[key];
+    }
+    delete next.applications;
+    return next;
+  }
+
   const Vault = {
     // 형식 검사: 세 값이 모두 base64이고 salt 16바이트·iv 12바이트여야 함(깨진 백업을 넣어 잠금 해제 자체가 멈추지 않게)
     isVault: v => { try { return !!(v && typeof v.ct === 'string' && unb64(v.salt).length === 16 && unb64(v.iv).length === 12 && unb64(v.ct).length > 16); } catch { return false; } },
     async state() {
-      const { vault, profile } = await chrome.storage.local.get(['vault', 'profile']);
-      if (!vault) return profile ? 'legacy' : 'empty';
+      // 상태만 확인할 때 사진을 포함한 암호문 전체가 팝업으로 복사되지 않게 함.
+      const local = chrome.storage.local;
+      if (typeof local.getKeys === 'function') {
+        const keys = await local.getKeys();
+        if (!keys.includes('vault')) return keys.includes('profile') ? 'legacy' : 'empty';
+      } else {
+        const { vault, profile } = await local.get(['vault', 'profile']);
+        if (!vault) return profile ? 'legacy' : 'empty';
+      }
       return (await sessionKey()) ? 'unlocked' : 'locked';
     },
     // 처음 잠금 암호 정하기 (평문으로 남아 있던 옛 정보가 있으면 암호화해 옮기고 평문 삭제)
@@ -62,17 +87,28 @@
       return true;
     },
     async lock() { await chrome.storage.session.remove('vaultKey'); },
-    async load() {
+    async load(edit) {
       const key = await sessionKey();
       if (!key) throw new Error('locked');
       const { vault } = await chrome.storage.local.get('vault');
-      return decryptWith(key, vault);
+      const data = await decryptWith(key, vault);
+      if (edit) Object.assign(edit, { original: structuredClone(data), salt: vault.salt, iv: vault.iv });
+      return data;
     },
-    async save(obj) {
+    async save(obj, edit) {
       const key = await sessionKey();
       if (!key) throw new Error('locked');
       const { vault } = await chrome.storage.local.get('vault');
-      await chrome.storage.local.set({ vault: await encryptWith(key, unb64(vault.salt), obj) });
+      if (edit && (!edit.form || edit.salt !== vault.salt)) throw new Error('conflict');
+      const newer = edit && edit.iv !== vault.iv;
+      // 병합 중 추가 편집으로 화면 갱신을 건너뛰었어도 다음 저장에서 상대 변경을 지우지 않는다.
+      const merge = newer || edit?.unseen;
+      const latest = newer ? await decryptWith(key, vault) : edit?.original;
+      const next = merge ? mergeEdits(edit, obj, latest) : obj;
+      const saved = await encryptWith(key, unb64(vault.salt), next);
+      await chrome.storage.local.set({ vault: saved });
+      if (edit) Object.assign(edit, { original: structuredClone(next), form: structuredClone(obj), iv: saved.iv, unseen: !!merge });
+      return merge ? next : null;
     },
     async changePass(newPass) {
       const data = await this.load();
@@ -125,6 +161,11 @@
     await chrome.storage.session.set({ vaultKey: r.key });
     return { ok: true };
   };
+  // 확장 페이지끼리 읽기→비교→쓰기 전체를 직렬화한다. 백업 교체와 암호 변경도 같은 잠금을 쓴다.
+  for (const name of ['create', 'save', 'changePass', 'importVault', 'restorePrev']) {
+    const write = Vault[name];
+    Vault[name] = (...args) => navigator.locks.request('pubfill-vault-write', () => write.apply(Vault, args));
+  }
   root.PubVault = Vault;
   root.__pubVaultTest = { deriveKey, encryptWith, decryptWith };
 })(typeof window !== 'undefined' ? window : globalThis);

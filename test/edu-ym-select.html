@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>입학·졸업 연도/월 목록 재현 시험</title>
+<style>.for-flex{display:flex}</style></head>
+<body>
+  <!-- recruit.ehyundai.com 구조: 이름표 '입학/졸업 연도' 하나에 목록 네 칸, 칸마다 title로 구분. 학교명은 읽기 전용 + 검색 팝업 -->
+  <h2>학력정보</h2>
+  <h3>고등학교</h3>
+  <div class="form-div">
+    <div class="form-select enter-grad essen">
+      <label for="enter-yy"><span>입학/졸업 연도</span></label>
+      <div class="for-flex">
+        <div class="select-area"><select name="rnaLeduDTO.highSchlLeduDTOList[0].mtrcYy" id="enter-yy" class="mtrcYy" title="고등학교 입학연도"><option value="">선택</option><option value="2027">2027</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option><option value="2016">2016</option><option value="2015">2015</option><option value="2014">2014</option><option value="2013">2013</option><option value="2012">2012</option><option value="2011">2011</option><option value="2010">2010</option><option value="2009">2009</option><option value="2008">2008</option><option value="2007">2007</option><option value="2006">2006</option><option value="2005">2005</option><option value="2004">2004</option><option value="2003">2003</option><option value="2002">2002</option><option value="2001">2001</option><option value="2000">2000</option></select></div>
+        <div class="select-area"><select name="rnaLeduDTO.highSchlLeduDTOList[0].mtrcMm" id="enter-mm" class="mtrcMm" title="고등학교 입학월"><option value="">선택</option><option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option><option value="06">06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></div>
+        <span>~</span>
+        <div class="select-area"><select name="rnaLeduDTO.highSchlLeduDTOList[0].grdtYy" id="grad-yy" class="grdtYy" title="고등학교 졸업연도"><option value="">선택</option><option value="2027">2027</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option><option value="2016">2016</option><option value="2015">2015</option><option value="2014">2014</option><option value="2013">2013</option><option value="2012">2012</option><option value="2011">2011</option><option value="2010">2010</option><option value="2009">2009</option><option value="2008">2008</option><option value="2007">2007</option><option value="2006">2006</option><option value="2005">2005</option><option value="2004">2004</option><option value="2003">2003</option><option value="2002">2002</option><option value="2001">2001</option><option value="2000">2000</option></select></div>
+        <div class="select-area"><select name="rnaLeduDTO.highSchlLeduDTOList[0].grdtMm" id="grad-mm" class="grdtMm" title="고등학교 졸업월"><option value="">선택</option><option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option><option value="06">06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></div>
+      </div>
+    </div>
+    <div class="form-input school-name essen">
+      <label for="school-name"><span>학교명</span></label>
+      <div class="input-area"><div class="pop-input has-search">
+        <input type="text" name="rnaLeduDTO.highSchlLeduDTOList[0].schlNm" id="school-name" class="schlNm" readonly title="고등학교 학교명">
+        <a class="search searchBtn_schl search-pop-open" title="고등학교 검색 레이어 팝업 열기"></a></div>
+        <input type="hidden" name="rnaLeduDTO.highSchlLeduDTOList[0].schlCd" class="schlCd"></div>
+    </div>
+  </div>
+  <h3>전문대학</h3>
+  <div class="form-div">
+    <div class="form-select enter-grad">
+      <label for="jn-enter-yy0"><span>입학/졸업 연도</span></label>
+      <div class="for-flex">
+        <div class="select-area"><select name="rnaLeduDTO.cllgLeduDTOList[0].mtrcYy" id="jn-enter-yy0" class="mtrcYy" title="1번째 전문대학 입학연도" aria-label="1번째 전문대학 입학연도"><option value="">선택</option><option value="2027">2027</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option><option value="2016">2016</option><option value="2015">2015</option><option value="2014">2014</option><option value="2013">2013</option><option value="2012">2012</option><option value="2011">2011</option><option value="2010">2010</option><option value="2009">2009</option><option value="2008">2008</option><option value="2007">2007</option><option value="2006">2006</option><option value="2005">2005</option><option value="2004">2004</option><option value="2003">2003</option><option value="2002">2002</option><option value="2001">2001</option><option value="2000">2000</option></select></div>
+        <div class="select-area"><select name="rnaLeduDTO.cllgLeduDTOList[0].mtrcMm" id="jn-enter-mm0" class="mtrcMm" title="1번째 전문대학 입학월" aria-label="1번째 전문대학 입학월"><option value="">선택</option><option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option><option value="06">06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></div>
+        <span>~</span>
+        <div class="select-area"><select name="rnaLeduDTO.cllgLeduDTOList[0].grdtYy" id="jn-grad-yy0" class="grdtYy" title="1번째 전문대학 졸업연도" aria-label="1번째 전문대학 졸업연도"><option value="">선택</option><option value="2027">2027</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option><option value="2016">2016</option><option value="2015">2015</option><option value="2014">2014</option><option value="2013">2013</option><option value="2012">2012</option><option value="2011">2011</option><option value="2010">2010</option><option value="2009">2009</option><option value="2008">2008</option><option value="2007">2007</option><option value="2006">2006</option><option value="2005">2005</option><option value="2004">2004</option><option value="2003">2003</option><option value="2002">2002</option><option value="2001">2001</option><option value="2000">2000</option></select></div>
+        <div class="select-area"><select name="rnaLeduDTO.cllgLeduDTOList[0].grdtMm" id="jn-grad-mm0" class="grdtMm" title="1번째 전문대학 졸업월" aria-label="1번째 전문대학 졸업월"><option value="">선택</option><option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option><option value="06">06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></div>
+      </div>
+    </div>
+    <div class="form-input school-name">
+      <label for="jn-school-name0"><span>학교명</span></label>
+      <div class="input-area"><div class="pop-input has-search">
+        <input type="text" name="rnaLeduDTO.cllgLeduDTOList[0].schlNm" id="jn-school-name0" class="schlNm" readonly title="1번째 전문대학 학교명">
+        <a class="search searchBtn_schl search-pop-open" title="1번째 전문대학 검색 레이어 팝업 열기"></a></div>
+        <input type="hidden" name="rnaLeduDTO.cllgLeduDTOList[0].schlCd" class="schlCd"></div>
+    </div>
+  </div>
+  <h3>대학교</h3>
+  <div class="form-div">
+    <div class="form-select enter-grad essen">
+      <label for="univ-enter-yy0"><span>입학/졸업 연도</span></label>
+      <div class="for-flex">
+        <div class="select-area"><select name="rnaLeduDTO.unvsLeduDTOList[0].mtrcYy" id="univ-enter-yy0" class="mtrcYy" title="1번째 대학교 입학연도" aria-label="1번째 대학교 입학연도"><option value="">선택</option><option value="2027">2027</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option><option value="2016">2016</option><option value="2015">2015</option><option value="2014">2014</option><option value="2013">2013</option><option value="2012">2012</option><option value="2011">2011</option><option value="2010">2010</option><option value="2009">2009</option><option value="2008">2008</option><option value="2007">2007</option><option value="2006">2006</option><option value="2005">2005</option><option value="2004">2004</option><option value="2003">2003</option><option value="2002">2002</option><option value="2001">2001</option><option value="2000">2000</option></select></div>
+        <div class="select-area"><select name="rnaLeduDTO.unvsLeduDTOList[0].mtrcMm" id="univ-enter-mm0" class="mtrcMm" title="1번째 대학교 입학월" aria-label="1번째 대학교 입학월"><option value="">선택</option><option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option><option value="06">06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></div>
+        <span>~</span>
+        <div class="select-area"><select name="rnaLeduDTO.unvsLeduDTOList[0].grdtYy" id="univ-grad-yy0" class="grdtYy" title="1번째 대학교 졸업연도" aria-label="1번째 대학교 졸업연도"><option value="">선택</option><option value="2027">2027</option><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option><option value="2016">2016</option><option value="2015">2015</option><option value="2014">2014</option><option value="2013">2013</option><option value="2012">2012</option><option value="2011">2011</option><option value="2010">2010</option><option value="2009">2009</option><option value="2008">2008</option><option value="2007">2007</option><option value="2006">2006</option><option value="2005">2005</option><option value="2004">2004</option><option value="2003">2003</option><option value="2002">2002</option><option value="2001">2001</option><option value="2000">2000</option></select></div>
+        <div class="select-area"><select name="rnaLeduDTO.unvsLeduDTOList[0].grdtMm" id="univ-grad-mm0" class="grdtMm" title="1번째 대학교 졸업월" aria-label="1번째 대학교 졸업월"><option value="">선택</option><option value="01">01</option><option value="02">02</option><option value="03">03</option><option value="04">04</option><option value="05">05</option><option value="06">06</option><option value="07">07</option><option value="08">08</option><option value="09">09</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></div>
+      </div>
+    </div>
+    <div class="form-input school-name essen">
+      <label for="univ-school-name0"><span>학교명</span></label>
+      <div class="input-area"><div class="pop-input has-search">
+        <input type="text" name="rnaLeduDTO.unvsLeduDTOList[0].schlNm" id="univ-school-name0" class="schlNm" readonly title="1번째 대학교 학교명">
+        <a class="search searchBtn_schl search-pop-open" title="1번째 대학교 검색 레이어 팝업 열기"></a></div>
+        <input type="hidden" name="rnaLeduDTO.unvsLeduDTOList[0].schlCd" class="schlCd"></div>
+    </div>
+  </div>
+  <script src="../schema.js"></script><script src="../alias.js"></script><script src="../qnet.js"></script><script src="sample.js"></script><script src="engine.js"></script>
+</body>
+</html>

@@ -187,5 +187,22 @@
     ]},
   ];
 
-  root.PUBFILL_SCHEMA = { SCALAR, LISTS };
+  // 웹과 문서의 정규화 방식은 각각 유지한다. 정적 사전만 최초 비교 시 가공한다.
+  function createFieldScorer(norm) {
+    const cache = new WeakMap();
+    return function scoreField(field, text) {
+      let terms = cache.get(field);
+      if (!terms) {
+        terms = { exclude: field.ex?.map(norm), required: field.needWith && norm(field.needWith), words: field.kw.map(norm) };
+        cache.set(field, terms);
+      }
+      if (terms.exclude?.some(word => text.includes(word))) return 0;
+      if (terms.required && !text.includes(terms.required)) return 0;
+      let best = 0;
+      for (const word of terms.words) if (text.includes(word)) best = Math.max(best, word.length);
+      return best;
+    };
+  }
+
+  root.PUBFILL_SCHEMA = { SCALAR, LISTS, createFieldScorer };
 })(typeof window !== 'undefined' ? window : globalThis);

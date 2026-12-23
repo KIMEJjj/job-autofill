@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         **실제 개인정보(이름·연락처·주민번호·주소·캡처 속 개인정보)를 적지 마세요.** 이 글은 누구나 볼 수 있습니다.
-        팝업의 **칸 목록 복사 (값 제외)**는 칸 이름과 구조만 복사하므로 그대로 붙여 넣어도 됩니다.
+        팝업의 **화면 구조 복사**는 적은 값을 빼고 모르는 글자와 숫자를 ■로 가리므로 그대로 붙여 넣어도 됩니다.
   - type: input
     id: url
     attributes:
@@ -20,7 +20,7 @@ body:
     id: version
     attributes:
       label: 확장 버전
-      description: 팝업 칸 목록 첫 줄 또는 chrome://extensions 에 보이는 버전
+      description: 화면 구조 첫 줄 또는 chrome://extensions 에 보이는 버전
       placeholder: "0.5.97"
     validations:
       required: true
@@ -34,8 +34,8 @@ body:
   - type: textarea
     id: scan
     attributes:
-      label: 칸 목록 복사 결과 (값 제외)
-      description: 팝업 → 칸 목록 복사 (값 제외) → 여기에 붙여 넣기
+      label: 화면 구조 복사 결과
+      description: 팝업 → 화면 구조 복사 → 여기에 붙여 넣기
       render: text
     validations:
       required: true

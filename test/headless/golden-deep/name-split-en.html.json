@@ -1,0 +1,136 @@
+{
+ "first": {
+  "filled": 4,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 0,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:input:rnaPrsnDTO.engln ¦ HONG ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"rnaPrsnDTO.engln\\\",\\\"last-name\\\",\\\"영문|영문성|영문성\\\",\\\"\\\"]\",0]",
+  "1:input:rnaPrsnDTO.engfn ¦ GILDONG ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"rnaPrsnDTO.engfn\\\",\\\"first-name\\\",\\\"영문이름|영문이름\\\",\\\"\\\"]\",0]",
+  "2:input:p-last-name ¦ HONG ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"\\\",\\\"p-last-name\\\",\\\"영문성|영문성\\\",\\\"\\\"]\",0]",
+  "3:input:p-first-name ¦ GILDONG ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"\\\",\\\"p-first-name\\\",\\\"영문이름|영문이름\\\",\\\"\\\"]\",0]"
+ ],
+ "값2": [
+  "0:input:rnaPrsnDTO.engln ¦ HONG ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"rnaPrsnDTO.engln\\\",\\\"last-name\\\",\\\"영문|영문성|영문성\\\",\\\"\\\"]\",0]",
+  "1:input:rnaPrsnDTO.engfn ¦ GILDONG ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"rnaPrsnDTO.engfn\\\",\\\"first-name\\\",\\\"영문이름|영문이름\\\",\\\"\\\"]\",0]",
+  "2:input:p-last-name ¦ HONG ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"\\\",\\\"p-last-name\\\",\\\"영문성|영문성\\\",\\\"\\\"]\",0]",
+  "3:input:p-first-name ¦ GILDONG ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"\\\",\\\"p-first-name\\\",\\\"영문이름|영문이름\\\",\\\"\\\"]\",0]"
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "rnaPrsnDTO.engln",
+   "인식": "nameEn",
+   "근거": "name-hints",
+   "결과": "채움",
+   "칸설명": "영문 | 영문 성 | 영문 성"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "rnaPrsnDTO.engfn",
+   "인식": "nameEn",
+   "근거": "name-hints",
+   "결과": "채움",
+   "칸설명": "영문 이름 | 영문 이름"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "p-last-name",
+   "인식": "nameEn",
+   "근거": "name-hints",
+   "결과": "채움",
+   "칸설명": "영문 성 | 영문 성"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "p-first-name",
+   "인식": "nameEn",
+   "근거": "name-hints",
+   "결과": "채움",
+   "칸설명": "영문 이름 | 영문 이름"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "rnaPrsnDTO.engln",
+   "인식": "nameEn",
+   "근거": "name-hints",
+   "결과": "채움",
+   "칸설명": "영문 | 영문 성 | 영문 성"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "rnaPrsnDTO.engfn",
+   "인식": "nameEn",
+   "근거": "name-hints",
+   "결과": "채움",
+   "칸설명": "영문 이름 | 영문 이름"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "p-last-name",
+   "인식": "nameEn",
+   "근거": "name-hints",
+   "결과": "채움",
+   "칸설명": "영문 성 | 영문 성"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "p-first-name",
+   "인식": "nameEn",
+   "근거": "name-hints",
+   "결과": "채움",
+   "칸설명": "영문 이름 | 영문 이름"
+  }
+ ]
+}

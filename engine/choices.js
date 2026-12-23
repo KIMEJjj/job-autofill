@@ -27,13 +27,30 @@
     const hasVisibleInput = p => [...p.querySelectorAll('input:not([type=hidden]),select,textarea')].some(visible);
     return [...byParent.entries()].filter(([p, bs]) => bs.length >= 2 && bs.length <= 6 && !hasVisibleInput(p));
   }
-  function fillButtonGroups(profile) {
+  // 명시한 접근성 상태가 있으면 장식용 클래스보다 우선한다.
+  function selected(b) {
+    const flags = ['aria-pressed', 'aria-checked', 'aria-selected']
+      .map(name => b.getAttribute(name)).filter(value => value != null);
+    return flags.length ? flags.every(value => value === 'true') : isOn(b);
+  }
+  let buttonAttempts = new WeakMap();
+  function fillButtonGroups(profile, { overwrite = false, keepMarks = false } = {}, checks) {
+    if (!keepMarks) buttonAttempts = new WeakMap();
     let n = 0;
     const choiceFields = SCALAR_FIELDS.filter(f => f.type === 'select');
     for (const [p, bs] of buttonGroups()) {
       const d = norm(groupTitle(p));
       const gfp = fpButtons(p, bs); p.__pubfillFingerprint = gfp;
       if (isUserSkip(gfp, state.curMappings)) continue;
+      const previous = buttonAttempts.get(p);
+      if (previous && previous.fp === gfp) {
+        // 다른 칸 때문에 2차가 실행돼도 같은 버튼은 다시 누르지 않는다.
+        previous.group = bs;
+        previous.target = bs.find(b => norm(textOf(b)) === previous.word) || previous.target;
+        checks.push(previous);
+        continue;
+      }
+      if (!overwrite && bs.some(selected)) continue;
       const mapped = mappingFor(gfp, state.curMappings);
       let f = choiceFields.map(f => [f, scoreField(f, d)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1])[0];
       if (mapped && !mapped.list) f = [mapped.field, 99];
@@ -47,17 +64,39 @@
           const ds = new Date(+a[0], +a[1] - 1, +(a[2] || 1)), de = new Date(+e[0], +e[1] - 1, +(e[2] || 1));
           const exact = n => { const t = new Date(ds); t.setMonth(t.getMonth() + n); t.setDate(t.getDate() - 1); return t.getTime() === de.getTime(); };
           const b = bs.find(b => exact(parseInt(norm(textOf(b)), 10)));
-          if (b) { if (!isOn(b)) press(b); mark(b, true); n++; }
+          if (b && !isOn(b) && press(b)) { mark(b, true); n++; }
         }
         continue;
       }
       if (!f || !profile[f[0].key]) continue;
       for (const w of variants(profile[f[0].key])) {
         const b = bs.find(b => norm(textOf(b)) === w); // 정확히 같은 글자만 클릭
-        if (b) { if (!isOn(b)) press(b); mark(b, true); n++; break; }
+        if (!b) continue;
+        if (!selected(b)) {
+          const attempt = { fp: gfp, target: b, word: w, group: bs, accepted: press(b), counted: false };
+          buttonAttempts.set(p, attempt);
+          checks.push(attempt);
+        }
+        break;
       }
     }
     return n;
+  }
+
+  // 기존 뒤처리 대기 이후, 목표 하나만 선택된 경우에만 새로 채운 수에 더한다.
+  function verifyButtons(checks, result) {
+    for (const a of checks) {
+      const ok = a.accepted && a.target.isConnected !== false && a.group.includes(a.target) && norm(textOf(a.target)) === a.word &&
+        a.group.every(b => selected(b) === (b === a.target));
+      mark(a.target, ok);
+      if (ok && !a.counted) result.filled++;
+      if (!ok) {
+        result.check++;
+        if (a.counted) result.revertedButtons = (result.revertedButtons || 0) + 1;
+      }
+      a.counted = ok;
+      a.verified = true;
+    }
   }
 
   // 글자를 넣어 뜨는 목록에서 같은 값('Seoul' → 'Seoul, South Korea')을 고르는 칸 (Ashby Location)
@@ -368,10 +407,12 @@
   const BUTTONS_WIDGET = { kind: 'buttons', find: () => buttonGroups(), anchor: () => null, statusEl: ([, bs]) => bs.find(b => b.dataset.pubfill) || bs[0],
     scanRow: ([p, bs]) => ({ 칸설명: groupTitle(p).slice(0, 60), 구역: null, 인식: '버튼묶음', 종류: 'buttons:' + bs.map(b => textOf(b)).join('/'), name: '' }),
     teachTarget: ([p, bs]) => { const fp = fpButtons(p, bs); return { el: p, fp, now: state.curMappings[fp] || '' }; },
-    when: 'main', fill: ctx => ({ n: fillButtonGroups(ctx.profile) }) };
+    when: 'main', fill: ctx => ({ n: fillButtonGroups(ctx.profile, ctx.opts, ctx.buttonChecks) }) };
   // eXria 목록(글자 칸 + 여는 버튼)까지 더한 채울 대상. 이미 같은 값이면 건너뜀
   function dropdownsToFill(profile) {
     const dd = dropdownTargets();
+    // _text / _btn 짝을 쓰는 eXria가 없으면 전체 칸 분석을 생략한다.
+    if (!document.querySelector('[id$="_text"]')) return dd;
     // eXria 목록: 이미 같은 값이면 건너뜀
     for (const x of analyze(state.curMappings)) {
       const b = x.m && !x.m.list && xriaComboBtn(x.el); if (!b) continue;
@@ -389,7 +430,7 @@
 
   PF.add('choices', {
     BUTTONS_WIDGET, DROPDOWN_WIDGET,
-    BTN_SEL, isOn, buttonGroups, fillButtonGroups, comboPick, dropdownTargets, fillDropdowns, chooseInputOption, emailDomainDropdownTargets,
+    BTN_SEL, isOn, buttonGroups, fillButtonGroups, verifyButtons, comboPick, dropdownTargets, fillDropdowns, chooseInputOption, emailDomainDropdownTargets,
     fillEmailDomainDropdowns, emergencyPhonePrefixTargets, fillEmergencyPhoneDropdowns, fillBirthDateDropdowns
   });
 })(window.PubFillEngine);

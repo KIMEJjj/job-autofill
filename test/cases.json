@@ -292,7 +292,7 @@
    "id": "G:toggles",
    "page": "/test/toggles.html",
    "probe": "test/headless/snap.js",
-   "want": "4/1 | disYn=✓N | vetYn=✓N"
+   "want": "3/1 | disYn=✓N | vetYn=✓N"
   },
   {
    "id": "G:questions",
@@ -582,6 +582,252 @@
    "page": "/test/row-label-tel.html?l=추천인",
    "probe": "test/headless/row-label-tel.js",
    "want": "en=HONG GILDONG tel=-- veteran=비대상 judge=선택/선택/선택 result=2/6"
+  },
+  {
+   "id": "shape-leak.html",
+   "page": "/test/shape-leak.html",
+   "probe": "test/headless/shape-leak.js",
+   "want": "leak= lost="
+  },
+  {
+   "id": "name-split-en.html",
+   "page": "/test/name-split-en.html",
+   "probe": "test/headless/name-split-en.js",
+   "want": "spaced=HONG/GILDONG/HONG/GILDONG joined=HONG/GILDONG/HONG/GILDONG"
+  },
+  {
+   "id": "edu-ym-select.html",
+   "page": "/test/edu-ym-select.html",
+   "probe": "test/headless/edu-ym-select.js",
+   "want": "univ=2015.03.2018.02/.../2018.03.2025.02 junior=2015.03.2018.02/2018.03.2020.02/... schools="
+  },
+  {
+   "id": "cert-popup-name.html",
+   "page": "/test/cert-popup-name.html",
+   "probe": "test/headless/cert-popup-name.js",
+   "want": "blank=,, / ,, | picked=,, / 한국사능력검정시험 1급,2024.02.20,국사편찬위원회 | unknown=내 정보에 없는 자격증,, / 한국사능력검정시험 1급,2024.02.20,국사편찬위원회"
+  },
+  {
+   "id": "school-popup.html?opt=a&audit=1&region=경기&mislabel=1&area=경기도",
+   "page": "/test/school-popup.html?opt=a&audit=1&region=경기&mislabel=1&area=경기도",
+   "probe": "test/headless/school-popup.js",
+   "want": "C3|경기도|2|0|ok|ok|false"
+  },
+  {
+   "id": "school-popup.html?opt=a&audit=1&region=경기&mislabel=1",
+   "page": "/test/school-popup.html?opt=a&audit=1&region=경기&mislabel=1",
+   "probe": "test/headless/school-popup.js",
+   "want": "||1|0|check|check|true"
+  },
+  {
+   "id": "school-popup.html?opt=a&audit=1&region=경기&bare=1&lateArea=1&area=경기도",
+   "page": "/test/school-popup.html?opt=a&audit=1&region=경기&bare=1&lateArea=1&area=경기도",
+   "probe": "test/headless/school-popup.js",
+   "want": "C3|경기도|2|0|ok|ok|false"
+  },
+  {
+   "id": "school-popup.html?opt=a&audit=1&region=경기&preset=1&bare=1&area=경기도",
+   "page": "/test/school-popup.html?opt=a&audit=1&region=경기&preset=1&bare=1&area=경기도",
+   "probe": "test/headless/school-popup.js",
+   "want": "C0|경상남도|0|0|check|check|true"
+  },
+  {
+   "id": "school-popup.html?opt=a&audit=1&region=경기&preset=1&replace=1&bare=1&area=경기도",
+   "page": "/test/school-popup.html?opt=a&audit=1&region=경기&preset=1&replace=1&bare=1&area=경기도",
+   "probe": "test/headless/school-popup.js",
+   "want": "C3|경기도|2|0|ok|ok|false"
+  },
+  {
+   "id": "school-popup.html?opt=a&audit=1&region=경기&preset=1&replace=1&bare=1",
+   "page": "/test/school-popup.html?opt=a&audit=1&region=경기&preset=1&replace=1&bare=1",
+   "probe": "test/headless/school-popup.js",
+   "want": "C0|경상남도|1|0|check|check|true"
+  },
+  {
+   "id": "school-popup.html?opt=a&bare=1&same=1&region=경남",
+   "page": "/test/school-popup.html?opt=a&bare=1&same=1&region=경남",
+   "probe": "test/headless/school-popup.js",
+   "want": "테스트고등학교|C3|경상남도|2|0|0|ok|false"
+  },
+  {
+   "id": "school-popup.html?opt=a&bare=1&area=경기도&region=경기&delay=1",
+   "page": "/test/school-popup.html?opt=a&bare=1&area=경기도&region=경기&delay=1",
+   "probe": "test/headless/school-popup.js",
+   "want": "테스트고등학교|C3|경기도|2|0|0|ok|false"
+  },
+  {
+   "id": "school-popup.html?opt=a&bare=1&same=1&region=서울",
+   "page": "/test/school-popup.html?opt=a&bare=1&same=1&region=서울",
+   "probe": "test/headless/school-popup.js",
+   "want": "테스트고등학교|C0|서울특별시|1|0|0|ok|false"
+  },
+  {
+   "id": "school-popup.html?opt=a&bare=1&same=1&region=경남&meta=1",
+   "page": "/test/school-popup.html?opt=a&bare=1&same=1&region=경남&meta=1",
+   "probe": "test/headless/school-popup.js",
+   "want": "테스트고등학교|C3|경상남도|1|0|0|ok|false"
+  },
+  {
+   "id": "school-popup.html?opt=a&bare=1&same=1&region=충남",
+   "page": "/test/school-popup.html?opt=a&bare=1&same=1&region=충남",
+   "probe": "test/headless/school-popup.js",
+   "want": "|||2|0|0|check|true"
+  },
+  {
+   "id": "school-popup.html?opt=a&bare=1&region=충남",
+   "page": "/test/school-popup.html?opt=a&bare=1&region=충남",
+   "probe": "test/headless/school-popup.js",
+   "want": "|||1|0|0|check|true"
+  },
+  {
+   "id": "school-popup.html?opt=a&bare=1&same=1",
+   "page": "/test/school-popup.html?opt=a&bare=1&same=1",
+   "probe": "test/headless/school-popup.js",
+   "want": "|||0|0|0|check|true"
+  },
+  {
+   "id": "school-popup.html?opt=a&bare=1&same=1&existing=1&region=경남",
+   "page": "/test/school-popup.html?opt=a&bare=1&same=1&existing=1&region=경남",
+   "probe": "test/headless/school-popup.js",
+   "want": "|OLD||0|0|0|check|true"
+  },
+  {
+   "id": "school-popup.html?opt=a&bare=1&same=1&ok=지원서제출&region=경남",
+   "page": "/test/school-popup.html?opt=a&bare=1&same=1&ok=지원서제출&region=경남",
+   "probe": "test/headless/school-popup.js",
+   "want": "|||0|0|0|check|true"
+  },
+  {
+   "id": "school-popup.html?opt=a&shared=1&area=경기도&region=경기",
+   "page": "/test/school-popup.html?opt=a&shared=1&area=경기도&region=경기",
+   "probe": "test/headless/school-popup.js",
+   "want": "school=테스트고등학교/C3/경기도 mark=ok open=false opened=1 submitted=0 check=0+0 why="
+  },
+  {
+   "id": "school-popup.html?opt=nested&area=경기도+성남시&region=경기",
+   "page": "/test/school-popup.html?opt=nested&area=경기도+성남시&region=경기",
+   "probe": "test/headless/school-popup.js",
+   "want": "school=테스트고등학교/C3/경기도 성남시 mark=ok open=false opened=1 submitted=0 check=0+0 why="
+  },
+  {
+   "id": "school-popup.html?opt=a&area=성남시&region=경기",
+   "page": "/test/school-popup.html?opt=a&area=성남시&region=경기",
+   "probe": "test/headless/school-popup.js",
+   "want": "school=테스트고등학교/C3/성남시 mark=ok open=false opened=1 submitted=0 check=0+0 why="
+  },
+  {
+   "id": "school-popup.html?opt=tr&area=경기+안양시&region=경기",
+   "page": "/test/school-popup.html?opt=tr&area=경기+안양시&region=경기",
+   "probe": "test/headless/school-popup.js",
+   "want": "school=테스트고등학교/C3/경기 안양시 mark=ok open=false opened=1 submitted=0 check=0+0 why="
+  },
+  {
+   "id": "school-popup.html?opt=a&area=경기&two=1&region=경기",
+   "page": "/test/school-popup.html?opt=a&area=경기&two=1&region=경기",
+   "probe": "test/headless/school-popup.js",
+   "want": "school=// mark=check open=true opened=1 submitted=0 check=2+대기 why=이름이 같은 학교가 여럿이라 직접 골라 주세요."
+  },
+  {
+   "id": "school-popup.html?opt=li&same=1&region=경기",
+   "page": "/test/school-popup.html?opt=li&same=1&region=경기",
+   "probe": "test/headless/school-popup.js",
+   "want": "school=// mark=check open=true opened=1 submitted=0 check=2+대기 why=학교명은 같지만 소재지가 일치하지 않습니다."
+  },
+  {
+   "id": "school-popup.html?opt=a&short=1",
+   "page": "/test/school-popup.html?opt=a&short=1",
+   "probe": "test/headless/school-popup.js",
+   "want": "school=테스트고/C0/서울특별시 mark=ok open=false opened=1 submitted=0 check=0+0 why="
+  },
+  {
+   "id": "school-popup.html?opt=a",
+   "page": "/test/school-popup.html?opt=a",
+   "probe": "test/headless/school-popup.js",
+   "want": "school=테스트고등학교/C0/서울특별시 mark=ok open=false opened=1 submitted=0 check=0+0 why="
+  },
+  {
+   "id": "school-popup.html?opt=a&text=1",
+   "page": "/test/school-popup.html?opt=a&text=1",
+   "probe": "test/headless/school-popup.js",
+   "want": "school=테스트고등학교/C0/서울특별시 mark=ok open=false opened=1 submitted=0 check=0+0 why="
+  },
+  {
+   "id": "school-popup.html?opt=a&late=1",
+   "page": "/test/school-popup.html?opt=a&late=1",
+   "probe": "test/headless/school-popup.js",
+   "want": "school=테스트고등학교/C0/서울특별시 mark=ok open=false opened=1 submitted=0 check=0+0 why="
+  },
+  {
+   "id": "school-popup.html?late=1",
+   "page": "/test/school-popup.html?late=1",
+   "probe": "test/headless/school-popup.js",
+   "want": "school=테스트고등학교/C0/서울특별시 mark=ok open=false opened=1 submitted=0 check=0+0 why="
+  },
+  {
+   "id": "school-popup.html?opt=a&ok=학교선택",
+   "page": "/test/school-popup.html?opt=a&ok=학교선택",
+   "probe": "test/headless/school-popup.js",
+   "want": "school=테스트고등학교/C0/서울특별시 mark=ok open=false opened=1 submitted=0 check=0+0 why="
+  },
+  {
+   "id": "school-popup.html?opt=a&text=1&same=1&region=경남",
+   "page": "/test/school-popup.html?opt=a&text=1&same=1&region=경남",
+   "probe": "test/headless/school-popup.js",
+   "want": "school=테스트고등학교/C3/경상남도 mark=ok open=false opened=1 submitted=0 check=0+0 why="
+  },
+  {
+   "id": "school-popup.html?opt=a&text=1&same=1",
+   "page": "/test/school-popup.html?opt=a&text=1&same=1",
+   "probe": "test/headless/school-popup.js",
+   "want": "school=// mark=check open=true opened=1 submitted=0 check=2+대기 why=이름이 같은 학교가 여럿이라 직접 골라 주세요."
+  },
+  {
+   "id": "school-popup.html?opt=a&none=1",
+   "page": "/test/school-popup.html?opt=a&none=1",
+   "probe": "test/headless/school-popup.js",
+   "want": "school=// mark=check open=true opened=1 submitted=0 check=2+대기 why=검색 결과에서 이름이 같은 학교를 찾지 못했습니다."
+  },
+  {
+   "id": "school-popup.html",
+   "page": "/test/school-popup.html",
+   "probe": "test/headless/school-popup.js",
+   "want": "school=테스트고등학교/C0/서울특별시 mark=ok open=false opened=1 submitted=0 check=0+0 why="
+  },
+  {
+   "id": "school-popup.html?opt=tr",
+   "page": "/test/school-popup.html?opt=tr",
+   "probe": "test/headless/school-popup.js",
+   "want": "school=테스트고등학교/C0/서울특별시 mark=ok open=false opened=1 submitted=0 check=0+0 why="
+  },
+  {
+   "id": "school-popup.html?opt=div",
+   "page": "/test/school-popup.html?opt=div",
+   "probe": "test/headless/school-popup.js",
+   "want": "school=테스트고등학교/C0/서울특별시 mark=ok open=false opened=1 submitted=0 check=0+0 why="
+  },
+  {
+   "id": "school-popup.html?opt=radio",
+   "page": "/test/school-popup.html?opt=radio",
+   "probe": "test/headless/school-popup.js",
+   "want": "school=테스트고등학교/C0/서울특별시 mark=ok open=false opened=1 submitted=0 check=0+0 why="
+  },
+  {
+   "id": "school-popup.html?same=1&region=경남",
+   "page": "/test/school-popup.html?same=1&region=경남",
+   "probe": "test/headless/school-popup.js",
+   "want": "school=테스트고등학교/C3/경상남도 mark=ok open=false opened=1 submitted=0 check=0+0 why="
+  },
+  {
+   "id": "school-popup.html?same=1",
+   "page": "/test/school-popup.html?same=1",
+   "probe": "test/headless/school-popup.js",
+   "want": "school=// mark=check open=true opened=1 submitted=0 check=2+대기 why=이름이 같은 학교가 여럿이라 직접 골라 주세요."
+  },
+  {
+   "id": "school-popup.html?none=1",
+   "page": "/test/school-popup.html?none=1",
+   "probe": "test/headless/school-popup.js",
+   "want": "school=// mark=check open=true opened=1 submitted=0 check=2+대기 why=검색 결과에서 이름이 같은 학교를 찾지 못했습니다."
   }
  ],
  "deep": [
@@ -639,6 +885,9 @@
   "/test/lh-address.html",
   "/test/mui.html",
   "/test/mui2.html",
+  "/test/cert-popup-name.html",
+  "/test/edu-ym-select.html",
+  "/test/name-split-en.html",
   "/test/ninehire.html",
   "/test/nmc-mobile.html",
   "/test/period.html",
@@ -655,6 +904,7 @@
   "/test/row-label-tel.html",
   "/test/rule-postcodify.html",
   "/test/rule-rest.html",
+  "/test/school-popup.html",
   "/test/school-search.html",
   "/test/school-search.html?order=univ",
   "/test/section-blank.html",

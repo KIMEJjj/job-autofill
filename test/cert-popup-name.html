@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>자격증명을 검색 팝업으로 고르는 줄 재현 시험</title></head>
+<body>
+  <!-- recruit.ehyundai.com 구조: 이름표는 '자격증', 자격증명 칸은 읽기 전용(팝업에서만 고름), 취득일 칸에는 name이 없음 -->
+  <h2>외국어/자격증</h2>
+  <h3>자격증</h3>
+  <div id="rows"></div>
+  <script>
+    const row = i => `<div class="form-div"><div class="form-input certi-name">
+      <label class="certLcnsNm_label" for="certi-name${i}"><span>자격증</span></label>
+      <div class="input-area"><div class="pop-input has-search">
+        <input type="text" name="rnaFlngLcnsDTO.lcnsObtnDTOList[${i}].lcnsNm" id="certi-name${i}" class="certLcnsNm notRequired" readonly title="${i + 1}번째 자격증" aria-label="${i + 1}번째 자격증">
+        <input type="hidden" name="rnaFlngLcnsDTO.lcnsObtnDTOList[${i}].lcnsCd" id="certi-name-cd${i}" class="certLcnsCd notRequired">
+        <a class="search-pop-open certPop" title="자격증 검색 레이어 팝업 열기"></a>
+      </div></div></div>
+      <div class="form-input certi-date"><label for="certi-date${i}"><span>취득일</span></label>
+        <div class="duet-date"><div class="duet-date__input-wrapper">
+          <input id="certi-date${i}" class="duet-date__input notRequired" autocomplete="off" placeholder="연도-월-일">
+          <input type="hidden" name="rnaFlngLcnsDTO.lcnsObtnDTOList[${i}].obtnDt" class="notRequired"></div></div></div>
+      <div class="form-input certi-insti"><label for="certi-insti${i}"><span>발급기관</span></label>
+        <div class="input-area"><input type="text" name="rnaFlngLcnsDTO.lcnsObtnDTOList[${i}].issuIstnNm" id="certi-insti${i}" class="certInst certLcnsInst notRequired" maxlength="50" title="${i + 1}번째 자격증 발급기관" aria-label="${i + 1}번째 자격증 발급기관"></div></div></div>`;
+    document.getElementById('rows').innerHTML = [0, 1].map(row).join('');
+  </script>
+  <script src="../schema.js"></script><script src="../alias.js"></script><script src="../qnet.js"></script><script src="sample.js"></script><script src="engine.js"></script>
+</body>
+</html>

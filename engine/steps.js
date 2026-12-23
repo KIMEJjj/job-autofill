@@ -2,7 +2,7 @@
 (PF => {
   if (PF.has('steps')) return;
   const {
-    comboPick, mark, fillSchoolButtons, fillSchools, sleep, calendarInputs, nativeSet, emit, pickCalendar, visible, norm, textOf, fireAt0, analyze,
+    comboPick, mark, fillSchoolButtons, fillSchools, fillSchoolPopups, sleep, calendarInputs, nativeSet, emit, pickCalendar, visible, norm, textOf, fireAt0, analyze,
     state, calIcon, calPicked, maskBox, postRowValue, maskTyped, dateParts, refocus, sendBlur, typeIntoMask, pickTitleCalendar, fillAddresses,
     fillEmergencyPhoneDropdowns, fillBirthDateDropdowns, fillEmailDomainDropdowns, fillWidgets
   } = PF;
@@ -11,6 +11,14 @@
   // 칸 묶음별 채우기가 끝난 뒤 시간이 걸리는 일(목록 열기·달력·주소 검색 창 등)을 이 순서대로 하나씩 함.
   // 각 단계는 ctx.res(채운 수·확인 필요 수 등)를 고쳐 다음 단계로 넘김. 새 뒤처리는 __pubFill을 고치지 않고 알맞은 자리에 단계 하나를 넣음.
   // ctx: { res, profile, opts, comboAsync(검색형 목록 대기열), done(이미 다룬 칸) }
+  function countChoices(fill) {
+    return async ctx => {
+      const { n, check } = await fill(ctx.profile);
+      ctx.res.filled += n;
+      ctx.res.check += check;
+    };
+  }
+
   const POST_STEPS = [
     { id: 'search-combo', why: '검색형 목록(Ashby Location): 글자를 넣고 뜬 목록에서 고름', run: async ctx => {
       let { res } = ctx; const { profile, opts, comboAsync, done } = ctx;
@@ -26,11 +34,16 @@
       const { profile, opts } = ctx;
       const buttons = fillSchoolButtons(profile), r = await fillSchools(profile, opts.overwrite);
       ctx.res = { ...ctx.res, filled: ctx.res.filled + buttons + r.n, check: ctx.res.check + r.check };
+      const p = await fillSchoolPopups(profile, opts);
+      if (p.open) ctx.res.schoolPopupOpen = true;
+      if (p.verify) ctx.res.verifySchools = true;
+      ctx.res = { ...ctx.res, filled: ctx.res.filled + p.n, check: Math.max(0, ctx.res.check - p.solved) + p.invalid, ...(p.reason ? { schoolSearchReason: p.reason } : {}) };
     } },
     { id: 'calendar-ymd', why: '연도→월→일 달력 칸과 복무 개월 버튼', run: async ctx => {
       let { res } = ctx; const { profile, opts, comboAsync, done } = ctx;
       try {
-        await sleep(400); // 군필 등을 누른 뒤 잠겨 있던 목록이 풀릴 시간
+        // 앞에서 입력한 경우만 연동 목록 활성화와 지연된 값 삭제를 기다린다.
+        if (res.filled || ctx.comboAsync.length || ctx.attemptedText || ctx.buttonChecks.some(a => a.accepted && !a.verified)) await sleep(400);
         // 연도·월·일을 눌러 고르는 달력: 글자로 넣은 값은 사이트가 인정하지 않아 달력으로 다시 고름
         for (const { inp, key } of calendarInputs()) {
           const v = profile[key]; if (!v || (profile.militaryMonths && inp.dataset.pubfillMonths === '1')) continue;
@@ -56,6 +69,7 @@
         // (국민대 recruiter 생년월일: 글자는 남지만 "생년월일을 입력해주세요.") → 글자를 지우고 병역 날짜와 같은 연도→월→일 달력으로 고름.
         // 달력이 열리지 않는 사이트(글자 입력이 맞는 화면)는 원래 글자를 되돌려 놓음
         { const calSet = new Set(calendarInputs().map(c => c.inp));
+          if (!document.querySelector('input[placeholder*="yyyy" i]')) return;
           for (const x of analyze(state.curMappings)) {
             const el = x.el;
             if (!x.m || x.m.list || x.m.field.type !== 'date' || el.readOnly || el.dataset.scope || calSet.has(el) || !visible(el)) continue;
@@ -76,6 +90,7 @@
     { id: 'mask-retype', why: '입력 틀 칸(날짜·우편번호·전화)에 한 글자씩 다시 침', run: async ctx => {
       let { res } = ctx; const { profile, opts, comboAsync, done } = ctx;
       try {
+        if (![...document.querySelectorAll('input')].some(maskBox)) return;
         // 입력 틀 칸(날짜·우편번호·전화 등 EditMask/MaskEdit/DateInput): 통째로 넣은 값이 내부 모델에 안 들어갔을 수 있어 한 글자씩 다시 침
         { const ord = {}; let waited = false;
           for (const x of analyze(state.curMappings)) {
@@ -116,6 +131,7 @@
     { id: 'readonly-calendar', why: '읽기 전용 달력 칸이 비었으면 달력에서 고름', run: async ctx => {
       let { res } = ctx; const { profile, opts, comboAsync, done } = ctx;
       try {
+        if (!document.querySelector('input[readonly],textarea[readonly]')) return;
         // 읽기 전용 달력칸: 아직 비어 있으면 달력에서 고름
         { const ord = {};
           for (const x of analyze(state.curMappings)) {
@@ -130,27 +146,9 @@
       } finally { ctx.res = res; }
     } },
     { id: 'address', why: '주소 검색 창(현주소·주민등록지). 방식과 순서는 engine/address/index.js', run: async ctx => { ctx.res = await fillAddresses(ctx.profile, ctx.opts, ctx.res); } },
-    { id: 'emergency-prefix', why: '비상연락처 앞자리 목록', run: async ctx => {
-      let { res } = ctx; const { profile, opts, comboAsync, done } = ctx;
-      try {
-        const emergencyPrefixes = await fillEmergencyPhoneDropdowns(profile);
-        res = { ...res, filled: res.filled + emergencyPrefixes.n, check: res.check + emergencyPrefixes.check };
-      } finally { ctx.res = res; }
-    } },
-    { id: 'birth-dropdowns', why: '생년월일 월·일 목록', run: async ctx => {
-      let { res } = ctx; const { profile, opts, comboAsync, done } = ctx;
-      try {
-        const birthParts = await fillBirthDateDropdowns(profile);
-        res = { ...res, filled: res.filled + birthParts.n, check: res.check + birthParts.check };
-      } finally { ctx.res = res; }
-    } },
-    { id: 'email-domain', why: '이메일 도메인 목록', run: async ctx => {
-      let { res } = ctx; const { profile, opts, comboAsync, done } = ctx;
-      try {
-        const emailDomains = await fillEmailDomainDropdowns(profile);
-        res = { ...res, filled: res.filled + emailDomains.n, check: res.check + emailDomains.check };
-      } finally { ctx.res = res; }
-    } },
+    { id: 'emergency-prefix', why: '비상연락처 앞자리 목록', run: countChoices(fillEmergencyPhoneDropdowns) },
+    { id: 'birth-dropdowns', why: '생년월일 월·일 목록', run: countChoices(fillBirthDateDropdowns) },
+    { id: 'email-domain', why: '이메일 도메인 목록', run: countChoices(fillEmailDomainDropdowns) },
     { id: 'dropdowns', why: '버튼으로 여는 목록 등 마지막에 채우는 칸 모양(등록표 when: last)', run: async ctx => {
       const r = await fillWidgets('last', ctx);
       ctx.res = { ...ctx.res, filled: ctx.res.filled + r.n, check: ctx.res.check + r.check, ...(r.missing.length ? { missing: [...new Set([...(ctx.res.missing || []), ...r.missing])] } : {}) };

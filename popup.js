@@ -1,7 +1,10 @@
 const out = document.getElementById('out');
 
 // 엔진 주입·채우기 흐름은 fillflow.js(팝업과 단축키가 함께 씀)
-const inject = tabId => PubFillFlow.inject(tabId);
+async function loadActions() {
+  await Promise.all([import('./engine/files.js'), import('./result-message.js'), import('./fillflow.js'),
+    import('./schema.js').then(() => import('./shapecopy.js'))]);
+}
 async function activeTab() { const [t] = await chrome.tabs.query({ active: true, currentWindow: true }); return t; }
 
 const passEl = document.getElementById('pass');
@@ -9,17 +12,24 @@ const unlockBox = document.getElementById('unlockBox');
 
 const kcBtn = document.getElementById('kcUnlock');
 let kcReady = false;
+let interacted = false;
+document.addEventListener('click', () => { interacted = true; }, { once: true, capture: true });
+passEl.addEventListener('input', () => { interacted = true; }, { once: true });
 (async () => {
   const st = await PubVault.state();
   if (st === 'locked') {
     unlockBox.style.display = 'block';
-    const ks = (chrome.runtime.sendNativeMessage ? await PubVault.keychainStatus() : { ok: false });
+    if (!interacted) { out.textContent = '잠금 암호를 입력하고 채우기를 눌러 주세요.'; passEl.focus(); }
+    if (!chrome.runtime.sendNativeMessage) return;
+    let timer;
+    const timeout = new Promise(resolve => { timer = setTimeout(() => resolve({ ok: false }), 2000); });
+    const ks = await Promise.race([PubVault.keychainStatus(), timeout]).finally(() => clearTimeout(timer));
+    if (unlockBox.style.display !== 'block') return;
     kcReady = !!(ks.ok && ks.hasKey);
-    if (kcReady) { kcBtn.style.display = 'block'; out.textContent = 'Touch ID(또는 Mac 암호)로 잠금을 풀거나, 잠금 암호를 입력해 주세요.'; }
-    else { out.textContent = '잠금 암호를 입력하고 채우기를 눌러 주세요.'; passEl.focus(); }
+    if (kcReady) { kcBtn.style.display = 'block'; if (!interacted) out.textContent = 'Touch ID(또는 Mac 암호)로 잠금을 풀거나, 잠금 암호를 입력해 주세요.'; }
   }
-  else if (st !== 'unlocked') out.textContent = '먼저 "내 정보 설정"에서 잠금 암호를 정하고 정보를 저장해 주세요.';
-})();
+  else if (st !== 'unlocked' && !interacted) out.textContent = '먼저 "내 정보 설정"에서 잠금 암호를 정하고 정보를 저장해 주세요.';
+})().catch(() => { if (!interacted && unlockBox.style.display !== 'block') out.textContent = '잠금 상태를 확인하지 못했습니다. 채우기를 누르면 다시 확인합니다.'; });
 // 키체인 잠금 해제는 백그라운드에서 처리 (Touch ID 창 때문에 팝업이 닫혀도 완료됨)
 kcBtn.onclick = async () => {
   out.textContent = 'Touch ID 또는 Mac 암호를 확인해 주세요… (이 창이 닫히면 확인 후 다시 열어 주세요)';
@@ -29,7 +39,10 @@ kcBtn.onclick = async () => {
 };
 passEl.addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('fill').click(); });
 
-document.getElementById('fill').onclick = async () => {
+const fillBtn = document.getElementById('fill');
+fillBtn.onclick = async () => {
+  if (fillBtn.disabled) return;
+  fillBtn.disabled = true;
   try {
     const st = await PubVault.state();
     if (st === 'empty' || st === 'legacy') { out.textContent = '먼저 "내 정보 설정"에서 잠금 암호를 정하고 정보를 저장해 주세요.'; return; }
@@ -40,6 +53,7 @@ document.getElementById('fill').onclick = async () => {
       passEl.value = ''; unlockBox.style.display = 'none';
     }
     out.textContent = '채우는 중...';
+    await loadActions();
     const profile = await PubVault.load();
     if (!profile || !Object.keys(profile).length) { out.textContent = '먼저 "내 정보 설정"에서 정보를 저장해 주세요.'; return; }
     const { fieldMappings = {} } = await chrome.storage.local.get('fieldMappings');
@@ -54,13 +68,14 @@ document.getElementById('fill').onclick = async () => {
     out.textContent = msg;
   } catch (e) {
     out.textContent = '이 페이지에서는 실행할 수 없습니다.\n(' + e.message + ')';
-  }
+  } finally { fillBtn.disabled = false; }
 };
 
 document.getElementById('teach').onclick = async () => {
   try {
     const tab = await activeTab();
-    await inject(tab.id);
+    await loadActions();
+    await PubFillFlow.inject(tab.id);
     const { fieldMappings = {} } = await chrome.storage.local.get('fieldMappings');
     const res = await chrome.scripting.executeScript({
       target: { tabId: tab.id, allFrames: true },
@@ -76,27 +91,34 @@ document.getElementById('teach').onclick = async () => {
   }
 };
 
+// 화면 구조 복사: 아는 단어 밖의 글자와 숫자를 가린 모양만. 잠금이 풀려 있으면 내 정보와 같은 글자가 남았는지 한 번 더 대조
 document.getElementById('scan').onclick = async () => {
   try {
-    const tab = await activeTab();
-    await inject(tab.id);
-    const res = await chrome.scripting.executeScript({ target: { tabId: tab.id, allFrames: true }, func: () => (window.__pubScan ? window.__pubScan() : []) });
-    const rows = res.flatMap(r => r.result || []);
-    // 못 알아본·제외·노란 칸은 값을 뺀 칸 구조를 함께 붙임(제보 한 번으로 재현할 수 있게)
-    const shapes = rows.filter(r => r.구조).map(r => `[${r.인식}] ${r.name || ''} ${r.칸설명 || ''}\n  ${r.구조}`);
-    const text = `페이지: ${new URL(tab.url).host} · 확장 ${chrome.runtime.getManifest().version}\n` + rows.map(r => [r.인식, r.구역 || '', r.종류, r.name, r.칸설명, r.근거 ? '근거:' + r.근거 : ''].join('\t').replace(/\t+$/, '')).join('\n')
-      + (shapes.length ? `\n\n--- 못 알아봤거나 확인이 필요한 칸의 구조 (값 제외) ---\n` + shapes.join('\n') : '');
-    await navigator.clipboard.writeText(text);
-    out.textContent = `칸 ${rows.length}개의 구조를 복사했습니다.\n입력값은 포함하지 않습니다.`;
+    await loadActions();
+    const profile = (await PubVault.state()) === 'unlocked' ? await PubVault.load() : null;
+    const r = await PubShapeCopy.collect(await activeTab(), profile);
+    await navigator.clipboard.writeText(r.text);
+    out.textContent = `화면 구조 ${r.rows}줄을 복사했습니다. 그대로 붙여 넣으세요.\n적은 값은 담지 않고, 모르는 글자와 숫자는 ■로 가렸습니다.`;
   } catch (e) {
     out.textContent = '복사하지 못했습니다.\n(' + e.message + ')';
   }
 };
+// 팝업을 누르면 열려 있던 목록이 닫히는 사이트가 많아, 5초 동안 목록을 펼칠 시간을 준 뒤 백그라운드가 복사
+document.getElementById('scanOpen').onclick = async () => {
+  const tab = await activeTab();
+  chrome.runtime.sendMessage({ type: 'copyShapeLater', tabId: tab.id });
+  out.textContent = '지금 지원서 화면에서 안 되는 목록이나 창을 펼쳐 두세요.\n5초 뒤 복사되고, 확장 아이콘에 "복사"가 뜹니다.';
+};
+// 페이지에서 복사가 막혔던 경우: 팝업을 열면 이어서 복사
+chrome.storage.session.get('shapeText').then(async ({ shapeText }) => {
+  if (!shapeText) return;
+  try { await navigator.clipboard.writeText(shapeText); await chrome.storage.session.remove('shapeText'); out.textContent = '펼친 화면의 구조를 복사했습니다. 그대로 붙여 넣으세요.'; } catch {}
+}).catch(() => {});
 
 document.getElementById('opts').onclick = () => chrome.runtime.openOptionsPage();
 
 // 동의 항목 모두 체크: 이 버튼을 누를 때만, 지금 화면의 동의 체크박스·'동의함' 버튼을 체크
 document.getElementById('agree').onclick = async () => {
-  try { out.textContent = (await PubFillFlow.agreeAll((await activeTab()).id)).msg; }
+  try { await loadActions(); out.textContent = (await PubFillFlow.agreeAll((await activeTab()).id)).msg; }
   catch (e) { out.textContent = '이 페이지에서는 실행할 수 없습니다.\n(' + e.message + ')'; }
 };

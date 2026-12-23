@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>화면 구조 복사에 개인정보가 새지 않는지</title>
+<!-- 가짜 개인정보를 이름표·버튼·속성·숨은 글자·목록·펼친 창·코드에 일부러 흩어 둠. LEAKS에 있는 것이 하나라도 나오면 실패 -->
+<style>.form-group{display:flex;gap:10px}.pop{position:absolute;background:#fff;border:1px solid #999}</style>
+<div class="top">홍길동님 안녕하세요 (수험번호 2026-118-0042)</div>
+<div class="form-group" id="user_2026118"><div class="lb"><span>성명(한글)</span></div><div><input name="nm" value="홍길동" title="홍길동" data-user="홍길동" onclick="edit('홍길동','01012345678')"></div></div>
+<div class="form-group"><div class="lb"><span>전화번호</span></div><div class="phone-number"><input name="TEL" id="TEL1" maxlength="3" value="010"> - <input name="TEL" id="TEL2" maxlength="4" value="1234"> - <input name="TEL" id="TEL3" maxlength="4" value="5678"></div></div>
+<div class="form-group"><div class="lb"><span>홍길동의 현주소</span></div><div><span class="addr">서울특별시 중구 을지로 79 101동 1001호</span><input name="addr2"></div></div>
+<div class="form-group"><div class="lb"><span>학교정보</span></div><div style="position:relative"><input placeholder="학교명을 검색해주세요." name="sch"><div class="pop" role="listbox"><ul><li><button type="button">테스트고등학교</button></li><li><button type="button">테스트여자고등학교</button></li><li><button type="button">+ '테스트' 등록하기</button></li></ul></div></div></div>
+<div class="form-group"><div class="lb"><span>병역구분</span></div><div><button type="button" class="dd"><p>군필</p><svg width="10" height="10"></svg></button></div></div>
+<div class="form-group"><div class="lb"><span>구혼리 여부</span></div><div><select name="etc7"><option>선택</option><option>대상</option><option>비대상</option><option>홍길동 담당</option></select></div></div>
+<a href="/resume/hong-gildong/19990307" title="testuser@gmail.com">testuser@gmail.com</a>
+<script>var userName = '홍길동', phone = '01012345678';</script>
+<script src="../schema.js"></script><script src="../alias.js"></script><script src="../qnet.js"></script><script src="sample.js"></script><script src="engine.js"></script>

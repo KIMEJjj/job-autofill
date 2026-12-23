@@ -8,6 +8,8 @@
 /manifest.json           @KIMEJjj
 /background.js           @KIMEJjj
 /debugger-fill.js        @KIMEJjj
+/shapecopy.js            @KIMEJjj
+/engine/shape.js         @KIMEJjj
 /lib/                    @KIMEJjj
 /native/                 @KIMEJjj
 /AGENTS.md               @KIMEJjj

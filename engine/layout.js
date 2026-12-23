@@ -142,6 +142,9 @@
     const idx = +((a.match(/\[(\d+)\]|\.(\d+)\./) || []).slice(1).find(x => x != null) || 0);
     let pool = null;
     if (/high/.test(a)) pool = arr.filter(x => /고등/.test(LEVEL_OF(x)));
+    // 한국 사이트 줄임말: cllg = 전문대학, unvs = 대학교 (둘이 따로 있는 화면)
+    else if (/cllg/.test(a)) pool = arr.filter(x => LEVEL_OF(x) === '전문대학');
+    else if (/unvs/.test(a)) pool = arr.filter(x => LEVEL_OF(x) === '대학교');
     else if (/graduate|master|doctor|grad_?school/.test(a)) pool = arr.filter(x => /대학원/.test(LEVEL_OF(x)));
     else if (/college|univ/.test(a)) pool = arr.filter(x => /^(대학교|전문대학)$/.test(LEVEL_OF(x)));
     return pool ? (pool[idx] || null) : undefined; // undefined = 판단 불가(순서대로)
@@ -155,7 +158,7 @@
   }
 
   // 자격증·어학 줄: 사용자가 그 줄의 이름 칸(검색형)에서 고른 자격증을 내 정보에서 찾아 그 값으로 채움
-  const NAME_KW = { certificates: /자격증명|자격명|자격종류|면허명|자격증검색|credential|cert\w*name|licen\w*name/i, languages: /시험명|시험종류|어학시험|시험검색|testname|test_?nm/i };
+  const NAME_KW = { certificates: /자격증명|자격명|자격종류|면허명|자격증검색|(^|\|)(\d+번째)?자격증(\||$)|lcns_?nm|credential|cert\w*name|licen\w*name/i, languages: /시험명|시험종류|어학시험|시험검색|testname|test_?nm/i };
   function rowNameInputs(list) {
     state.rowNameEls = state.rowNameEls || {};
     if (!state.rowNameEls[list]) state.rowNameEls[list] = [...document.querySelectorAll('input[type="text"],input[type="search"],input:not([type])')].filter(i => visible(i) && (NAME_KW[list].test(i.name || '') || NAME_KW[list].test(norm(describe(i)))));
@@ -198,6 +201,8 @@
       if (selected) return selected;
     }
     if (requireCertificateName && list === 'certificates') return null; // 빈 자격증명 줄은 사용자가 입력할 때까지 비워 둠
+    // 자격증명을 검색 팝업으로만 고르는 칸(읽기 전용)은 확장이 채울 수 없음 → 고르기 전에는 그 줄의 취득일·발급기관도 비워 둠(사용자 결정 2026-12-23)
+    if (list === 'certificates' && ne.readOnly) return null;
     return /검색|search/i.test(describe(ne) + ne.placeholder) ? null : undefined;
   }
 

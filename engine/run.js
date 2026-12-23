@@ -3,7 +3,7 @@
   if (PF.has('run')) return;
   const {
     fillKliPostcodify, mark, visible, isEmpty, fieldRecords, state, clearMarks, analyze, groupRadios, fillSchoolSearch, groupFields, numberRows,
-    fillFieldGroup, fillRadioGroup, fillWidgets, markBlanks, attachPhoto, POST_STEPS, deriveProfile, fillAddressOnly, needsPostcodifyFirst
+    fillFieldGroup, fillRadioGroup, fillWidgets, verifyButtons, markBlanks, attachPhoto, POST_STEPS, deriveProfile, fillAddressOnly, needsPostcodifyFirst
   } = PF;
 
   // 이번 채우기의 상태. 단계들이 이것 하나를 고쳐 나감
@@ -59,7 +59,7 @@
       tiTargets.push({ key: k, value: String(want), label: a.label });
       res = { ...res, filled: Math.max(0, res.filled - 1), check: res.check + 1 };
     }
-    res = { ...res, records: fieldRecords(state.curMappings).map(({ 구조, ...r }) => r) }; // 칸별 결과(값 없음). 구조는 칸 목록 복사·보고서에서만
+    if (run.opts.records !== false) res = { ...res, records: fieldRecords(state.curMappings).map(({ 구조, ...r }) => r) }; // 칸별 결과(값 없음). 구조는 칸 목록 복사·보고서에서만
     return tiTargets.length ? { ...res, tiTargets } : res;
   }
 
@@ -78,15 +78,21 @@
     run.unitOrd = numberRows(run);
     for (const g of run.groups) fillFieldGroup(g, run);
     for (const rg of run.radioGroups.values()) fillRadioGroup(rg, run);
-    run.filled += (await fillWidgets('main', { profile, opts, maps: fieldMappings })).n;
+    const buttonChecks = [];
+    run.filled += (await fillWidgets('main', { profile, opts, maps: fieldMappings, buttonChecks })).n;
     markBlanks(run);
     run.photo = attachPhoto(run);
 
     const { filled, check, missing, nochoice, addrSearch, schoolSearch, rsTargets, photo } = run;
     const open = await fillWidgets('open', { profile, opts, items: run.items, done: run.done, maps: fieldMappings });
-    const ctx = { profile, opts, comboAsync: run.comboAsync, done: run.done, maps: fieldMappings };
+    const ctx = { profile, opts, comboAsync: run.comboAsync, attemptedText: run.tiAttempted.length > 0, buttonChecks, done: run.done, maps: fieldMappings };
     ctx.res = { filled: filled + open.n, check: check + open.check, url: location.host, missing: [...new Set([...missing, ...open.missing])], nochoice: [...nochoice], addrSearch, schoolSearch: schoolSearch || open.schoolSearch, rsTargets, photo };
-    for (const step of POST_STEPS) { if (opts.trace) opts.trace.push(step.id); await step.run(ctx); } // trace: 시험이 실행 순서를 확인할 때만 줌
+    for (const step of POST_STEPS) {
+      if (opts.trace) opts.trace.push(step.id);
+      await step.run(ctx);
+      if (ctx.res.schoolPopupOpen) break; // 달력이나 주소 창이 학교 선택을 가리지 않게 함
+    }
+    verifyButtons(buttonChecks, ctx.res);
     return collectTrusted(run, ctx.res);
   }
 

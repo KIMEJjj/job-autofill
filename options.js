@@ -119,8 +119,22 @@ function photoSection(value) {
 }
 
 // 저장. 지원 기록 기능은 사용자 결정(2026-11-20)으로 뺌: 예전 버전이 남긴 기록(applications)은 이 저장 때 함께 지워짐
-async function saveProfile() {
-  await PubVault.save(collect());
+let edit = {};
+async function saveProfile(draft = collect()) {
+  const snapshot = edit;
+  const merged = await PubVault.save(draft, snapshot);
+  if (merged && edit === snapshot && JSON.stringify(collect()) === JSON.stringify(draft)) {
+    render(merged);
+    edit.form = collect();
+    edit.unseen = false;
+  }
+}
+function saveError(error) {
+  if (error?.message === 'conflict') {
+    alert('다른 설정 화면에서 같은 항목을 변경했거나 저장 정보가 교체되어 저장하지 않았습니다. 현재 편집 내용은 이 화면에 남아 있습니다. 필요한 내용을 확인한 뒤 설정을 다시 열어 최신 정보에 반영해 주세요.');
+  } else {
+    flash('저장하지 못했습니다. 편집 내용은 유지됩니다. 다시 저장해 주세요.');
+  }
 }
 // 저장하려는데 잠겨 있었으면, 고친 내용을 잠깐 들고 있다가 잠금 해제 직후 저장(다시 불러오며 고친 내용이 사라지지 않게)
 let pendingSave = null;
@@ -201,8 +215,21 @@ async function showApp() {
   $('gate').classList.add('hidden');
   $('app').classList.remove('hidden');
   refreshKc();
-  if (pendingSave) { const p = pendingSave; pendingSave = null; try { await PubVault.save(p); flash('잠금을 풀고 저장했습니다'); } catch {} }
-  render(await PubVault.load());
+  if (pendingSave) {
+    // 실패하면 숨겨 두었던 편집 폼을 유지한다. 병합 성공 시에만 최신값을 표시한다.
+    try {
+      await saveProfile(pendingSave);
+      flash('잠금을 풀고 저장했습니다');
+    } catch (error) {
+      saveError(error);
+    } finally {
+      pendingSave = null; // 다음 저장은 현재 폼에서 수집한다. 오래된 내용의 재저장을 막는다.
+    }
+    return;
+  }
+  edit = {};
+  render(await PubVault.load(edit));
+  edit.form = collect();
 }
 
 $('gateBtn').onclick = async () => {
@@ -235,14 +262,16 @@ $('save').onclick = async () => {
   try { await saveProfile(); flash('암호화해 저장했습니다'); }
   catch (e) {
     if (e && e.message === 'locked') { pendingSave = collect(); showGate('unlock'); }
-    else flash('저장하지 못했습니다: ' + ((e && e.message) || '알 수 없는 오류'));
+    else saveError(e);
   }
 };
-$('lock').onclick = async () => { await PubVault.lock(); formEl.innerHTML = ''; showGate('unlock'); };
-$('changePass').onclick = async () => { await saveProfile(); showGate('change'); };
+$('lock').onclick = async () => { await PubVault.lock(); edit = {}; formEl.innerHTML = ''; showGate('unlock'); };
+$('changePass').onclick = async () => {
+  try { await saveProfile(); showGate('change'); } catch (e) { saveError(e); }
+};
 
 $('export').onclick = async () => {
-  await saveProfile();
+  try { await saveProfile(); } catch (e) { saveError(e); return; }
   const v = await PubVault.exportVault();
   const blob = new Blob([JSON.stringify(v, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
@@ -263,6 +292,7 @@ $('importFile').onchange = async (e) => {
   if (PubVault.isVault(data)) {
     if (!confirm('지금 저장된 정보를 이 백업으로 바꿉니다. 백업을 만들 때의 잠금 암호가 필요합니다. 암호가 맞지 않으면 잠금 화면에서 가져오기 전으로 되돌릴 수 있습니다. 계속할까요?')) return;
     try { await PubVault.importVault(data); } catch { flash('백업 파일 형식이 맞지 않습니다'); return; }
+    edit = {};
     formEl.innerHTML = '';
     showGate('unlock');
   } else {

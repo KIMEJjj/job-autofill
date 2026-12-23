@@ -20,7 +20,7 @@ const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chro
   ['--headless=new', '--remote-debugging-pipe', '--enable-unsafe-extension-debugging', `--user-data-dir=${path.join(tmp, 'prof')}`, '--window-size=1280,1200', 'about:blank'],
   { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] });
 const pipeOut = chrome.stdio[3], pipeIn = chrome.stdio[4];
-let buf = '', id = 0; const pend = {}; const errs = [];
+let buf = '', id = 0; const pend = {}; const errs = [], cspErrs = [];
 const names = {};
 pipeIn.on('data', d => {
   buf += d; let i;
@@ -28,6 +28,7 @@ pipeIn.on('data', d => {
     const m = JSON.parse(buf.slice(0, i)); buf = buf.slice(i + 1);
     if (m.id && pend[m.id]) { pend[m.id](m); delete pend[m.id]; continue; }
     const who = names[m.sessionId] || '?';
+    if (m.method === 'Log.entryAdded' && /violates|javascript url/i.test(m.params.entry.text)) cspErrs.push(`${who}: ${m.params.entry.text}`.slice(0, 160));
     if (m.method === 'Runtime.exceptionThrown') { const x = m.params.exceptionDetails || {}; errs.push(`${who}: ${(x.exception && x.exception.description) || x.text}`.slice(0, 300)); }
     if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') errs.push(`${who}: ${m.params.args.map(a => a.value ?? a.description ?? '').join(' ')}`.slice(0, 300));
   }
@@ -142,6 +143,47 @@ try {
   R.steps.reactSelect = await ev(rsTab.sessionId, `({ picked: ['school--0', 'degree--0', 'start-month--0'].map(i => (document.getElementById(i).parentElement.querySelector('.select__single-value') || {}).textContent || '-').join(' / '), submits: window.submits })`);
   await rsp.close(); await send('Target.closeTarget', { targetId: rsTab.targetId });
 
+  // ②-b3. 화면 구조 복사: 채운 뒤에도 가짜 프로필 값이 하나도 나오지 않는지(팝업과 같은 길), 5초 뒤 복사가 끝나는지
+  const shUrl = `http://127.0.0.1:${process.env.WEB || 8765}/test/form.html?shape=1`;
+  const shTab = await open(shUrl, 'shape');
+  await waitFor(shTab.sessionId, `document.readyState === 'complete'`);
+  const shp = await popupFor(shUrl);
+  await ev(shp.s, `out.textContent = ''; document.getElementById('fill').click(); true`);
+  await waitFor(shp.s, `/채운 칸|실행할 수 없습니다/.test(out.textContent) ? out.textContent : null`, 30000);
+  R.steps.shape = await ev(shp.s, `(async () => {
+    const p = await PubVault.load(), tab = await activeTab(), raw = await PubShapeCopy.collect(tab, null), r = await PubShapeCopy.collect(tab, p);
+    const vals = []; const walk = v => { if (typeof v === 'string' && !/^data:/.test(v)) vals.push(v); else if (v && typeof v === 'object') Object.values(v).forEach(walk); }; walk(p);
+    const leak = t => [...new Set(vals)].filter(v => v.length >= 4 && t.includes(v) && !PubShapeCopy.LABELS.has(v));
+    return { rows: r.rows, size: r.text.length, leakRaw: leak(raw.text), leak: leak(r.text), digits: (r.text.split('\\n').slice(2).join(' ').replace(/(name|id|class|maxlength|size|tabindex)="[^"]*"/g, '').match(/\\d{3,}/g) || []).length, scrub: PubShapeCopy.scrub('a 홍길동 b 서울특별시', { name: '홍길동' }).text };
+  })()`);
+  await shp.close();
+  { const bi = (await send('Target.getTargets')).result.targetInfos.find(x => x.type === 'service_worker' && x.url.startsWith(EXT)); const { result: { sessionId: s3 } } = await send('Target.attachToTarget', { targetId: bi.targetId, flatten: true }); names[s3] = 'background'; R.steps.shapeLater = await ev(s3, `(async () => { const ts = await chrome.tabs.query({}); const t = ts.find(x => (x.url || '').includes('form.html?shape=1')); const r = await self.__pubCopyShapeLater(t.id, 1); return { ok: r.ok, error: r.error, badge: await chrome.action.getBadgeText({ tabId: t.id }) }; })()`); }
+  await send('Target.closeTarget', { targetId: shTab.targetId });
+
+  // ②-b4. javascript: 링크로 된 버튼: 확장이 눌러도 크롬이 막지 않고(확장 오류 목록에 남지 않음) 사이트 함수가 실제로 불리는지
+  R.steps.jsLink = {};
+  for (const kind of ['void', 'code', 'afterConfirm', 'afterFill', 'stale']) {
+    const variant = kind === 'stale' ? 'bare=1&same=1&js=code&stale=1'
+      : kind === 'afterFill' ? 'bare=1&same=1&js=code&afterFill=1'
+      : kind === 'afterConfirm' ? 'bare=1&same=1&js=code' : 'text=1&js=' + kind;
+    const u = `http://127.0.0.1:${process.env.WEB || 8765}/test/school-popup.html?opt=a&${variant}`, jt = await open(u, 'js-' + kind);
+    await send('Log.enable', {}, jt.sessionId);
+    await waitFor(jt.sessionId, `document.readyState === 'complete'`);
+    const jp = await popupFor(u);
+    // 임시 시험용 팝업에만 가짜 학력의 지역을 지정. 디스크의 가짜 프로필은 그대로 둠.
+    if (['afterConfirm', 'afterFill', 'stale'].includes(kind)) await ev(jp.s, `(() => {
+      const load = PubVault.load.bind(PubVault);
+      PubVault.load = async () => { const p = await load(); p.education[0].region = '경남'; return p; };
+    })()`);
+    await ev(jp.s, `out.textContent = ''; document.getElementById('fill').click(); true`);
+    const why = await waitFor(jp.s, `/채운 칸|실행할 수 없습니다/.test(out.textContent) ? out.textContent : null`, 40000);
+    R.steps.jsLink[kind] = { ...(await ev(jt.sessionId, `({ school: !!document.getElementById('school-name').value, submitted: log.submitted,
+      warned: document.getElementById('school-name').dataset.pubfill === 'check' && document.getElementById('school-area').dataset.pubfill === 'check',
+      verified: log.confirms === 2 && log.dirty === 0 && document.querySelector('.schlCd').value === 'C3' && document.getElementById('school-area').value === '경상남도' })`)), why: ((why || '').match(/학교 검색 창: .*/) || [''])[0] };
+    await jp.close(); await send('Target.closeTarget', { targetId: jt.targetId });
+  }
+  R.steps.jsLink.blocked = cspErrs;
+
   // ②-c. 단축키(Alt+Shift+F): 팝업 없이 백그라운드가 바로 채우고 아이콘 배지에 채운 칸 수를 표시.
   // 시험용 크롬에서는 키를 보낼 수 없어, 툴바 버튼으로 그 탭에 activeTab을 받은 뒤(단축키를 누를 때와 같은 권한) 단축키가 부르는 함수를 그대로 부름
   const scTab = await open(`http://127.0.0.1:${process.env.WEB || 8765}/test/form.html?shortcut=1`, 'shortcut');
@@ -187,14 +229,41 @@ try {
     await gp.close(); await send('Target.closeTarget', { targetId: g.targetId });
   }
 
+  // 분리한 시험 프로필에서 같은 원본을 읽은 두 설정 탭을 실제로 저장한다.
+  const left = await open(`${EXT}/options.html`, 'settings-left');
+  const right = await open(`${EXT}/options.html`, 'settings-right');
+  for (const tab of [left, right]) {
+    await waitFor(tab.sessionId, `!!document.querySelector('section[data-scalar] [data-key="hobby"]')`);
+  }
+  const change = (tab, field, value) => ev(tab.sessionId, `(async () => {
+    document.querySelector('section[data-scalar] [data-key="${field}"]').value = '${value}';
+    await document.getElementById('save').onclick();
+    return true;
+  })()`);
+  await Promise.all([change(left, 'hobby', 'demo-A'), change(right, 'talent', 'demo-D')]);
+  R.steps.parallelSave = await ev(left.sessionId, `PubVault.load().then(d => d.hobby === 'demo-A' && d.talent === 'demo-D' && !!d.photo)`);
+  await change(left, 'hobby', 'demo-B');
+  await ev(right.sessionId, `window.alert = text => { window.conflictNotice = text; }; true`);
+  await change(right, 'hobby', 'demo-C');
+  R.steps.conflict = await ev(right.sessionId, `PubVault.load().then(d => d.hobby === 'demo-B' &&
+    document.querySelector('section[data-scalar] [data-key="hobby"]').value === 'demo-C' &&
+    /저장하지 않았습니다/.test(window.conflictNotice))`);
+  for (const tab of [left, right]) await send('Target.closeTarget', { targetId: tab.targetId });
+
   R.siteErrors = errs.filter(e => e.startsWith('greenhouse:')).length;
   R.errors = errs.filter(e => !e.startsWith('greenhouse:'));
-  R.ok = R.errors.length === 0 && (!ghUrls.length || R.steps.greenhouse.every(g => g.picked.length > 0)) && R.steps.create && R.steps.photoPicked && R.steps.photoKept && R.steps.twitterKept
+  R.ok = R.steps.parallelSave === true && R.steps.conflict === true && R.errors.length === 0 && (!ghUrls.length || R.steps.greenhouse.every(g => g.picked.length > 0)) && R.steps.create && R.steps.photoPicked && R.steps.photoKept && R.steps.twitterKept
+    && R.steps.jsLink.stale.warned && !R.steps.jsLink.stale.school && R.steps.jsLink.stale.why && !R.steps.jsLink.stale.submitted
+    && R.steps.jsLink.afterFill.warned && /최종 학교명/.test(R.steps.jsLink.afterFill.why) && !R.steps.jsLink.afterFill.submitted
+    && R.steps.jsLink.afterConfirm.verified && !R.steps.jsLink.afterConfirm.why && !R.steps.jsLink.afterConfirm.submitted
+    && R.steps.jsLink.void.school && R.steps.jsLink.code.school && !R.steps.jsLink.void.submitted && !R.steps.jsLink.blocked.length
     && R.steps.teach.started && R.steps.teach.marked > 0
     && R.steps.fill.filled > 10 && R.steps.fill.noRecord
     && !!(R.steps.shortcut && R.steps.shortcut.ok && R.steps.shortcut.filledOnPage > 10 && /^\d+$/.test(R.steps.shortcut.badge || ''))
     && !!(R.steps.shortcutAgree && R.steps.shortcutAgree.ok && R.steps.shortcutAgree.checked > 0 && /^✓\d+$/.test(R.steps.shortcutAgree.badge || ''))
     && !!(R.steps.shortcutUnlock && R.steps.shortcutUnlock.ok && R.steps.shortcutUnlock.already)
+    && !!(R.steps.shape && R.steps.shape.rows > 10 && Array.isArray(R.steps.shape.leak) && !R.steps.shape.leak.length && !R.steps.shape.leakRaw.length && !R.steps.shape.digits && R.steps.shape.scrub === 'a ■ b 서울특별시')
+    && !!(R.steps.shapeLater && R.steps.shapeLater.ok && /^(복사|클릭)$/.test(R.steps.shapeLater.badge))
     && !!(R.steps.reactSelect && R.steps.reactSelect.picked === "Test University / Bachelor's Degree / March" && R.steps.reactSelect.submits === 0)
     && !!(R.steps.trustedInput && R.steps.trustedInput.name === '홍길동' && R.steps.trustedInput.zip === '04524' && R.steps.trustedInput.email === 'testuser@gmail.com' && R.steps.trustedInput.pw === '');
 } catch (e) { R.reason = String(e && e.message || e); R.errors = errs; }

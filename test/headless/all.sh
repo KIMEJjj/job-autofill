@@ -61,6 +61,8 @@ say "== 1. 원칙 검사·엔진 이름 검사 =="
 if OUT=$(python3 test/guard.py 2>&1); then ok "guard 통과"; else bad "guard 실패: $OUT"; fi
 if OUT=$(node --expose-internals test/check-names.mjs 2>&1); then ok "$OUT"; else bad "엔진 이름: $OUT"; fi
 
+if OUT=$(node --test test/fill-performance.mjs test/vault-conflict.mjs 2>&1); then ok "선택·대기·저장 충돌 회귀"; else bad "선택·대기·저장 회귀: $OUT"; fi
+
 # ── 동시에 돌리는 묶음 ── 묶음마다 자기 출력 파일에 쓰고, 하나라도 FAIL이면 1로 끝남
 LOGS="$(mktemp -d "${TMPDIR:-/tmp}/pubfill-all.XXXXXX")"
 part_cases() {
@@ -138,7 +140,7 @@ if [ -s test/docfill/out/cv.pdf ] && [ "$(head -c 4 test/docfill/out/cv.pdf)" = 
 }
 part_ui() {
 UI=$(node test/headless/ui-check.mjs "$ROOT" 9366 2>&1 | tail -1)
-if printf '%s' "$UI" | grep -q '"ok":true'; then ok "팝업 버튼 6개 · Twitter/X 설정 항목 · 콘솔 오류 0"; else bad "ui-check: $UI"; fi
+if printf '%s' "$UI" | grep -q '"ok":true'; then ok "팝업 버튼 7개 · Twitter/X 설정 항목 · 콘솔 오류 0"; else bad "ui-check: $UI"; fi
 }
 part_ext() {
 RX=$(timeout 400 node test/headless/real-ext.mjs "$ROOT" ${GH_URLS:-} 2>&1 | tail -1)

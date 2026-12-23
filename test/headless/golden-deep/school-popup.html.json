@@ -1,0 +1,128 @@
+{
+ "first": {
+  "filled": 1,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 0,
+  "check": 0,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:input:rnaLeduDTO.highSchlLeduDTOList[0].schlNm ¦ 테스트고등학교 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"rnaLeduDTO.highSchlLeduDTOList[0].schlNm\\\",\\\"school-name\\\",\\\"학교명|고등학교학교명\\\",\\\"education\\\"]\",0]",
+  "1:input:rnaLeduDTO.highSchlLeduDTOList[0].schlCd ¦ C0 ¦  ¦ ",
+  "2:input:rnaLeduDTO.highSchlLeduDTOList[0].schlLctnNm ¦ 서울특별시 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"rnaLeduDTO.highSchlLeduDTOList[0].schlLctnNm\\\",\\\"school-area\\\",\\\"소재지|고등학교소재지\\\",\\\"education\\\"]\",0]",
+  "3:button: ¦ 닫기 ¦  ¦ ",
+  "4:input:schlKeyword ¦ 테스트고등학교 ¦  ¦ ",
+  "5:button:schlSearch ¦ 검색 ¦  ¦ ",
+  "6:button: ¦ 테스트고등학교서울특별시 ¦  ¦ ",
+  "7:button: ¦ 북테스트고등학교경기도 ¦  ¦ ",
+  "8:button:submitBtn_apply ¦ 지원서 제출 ¦  ¦ "
+ ],
+ "값2": [
+  "0:input:rnaLeduDTO.highSchlLeduDTOList[0].schlNm ¦ 테스트고등학교 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"rnaLeduDTO.highSchlLeduDTOList[0].schlNm\\\",\\\"school-name\\\",\\\"학교명|고등학교학교명\\\",\\\"education\\\"]\",0]",
+  "1:input:rnaLeduDTO.highSchlLeduDTOList[0].schlCd ¦ C0 ¦  ¦ ",
+  "2:input:rnaLeduDTO.highSchlLeduDTOList[0].schlLctnNm ¦ 서울특별시 ¦ ok ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"rnaLeduDTO.highSchlLeduDTOList[0].schlLctnNm\\\",\\\"school-area\\\",\\\"소재지|고등학교소재지\\\",\\\"education\\\"]\",0]",
+  "3:button: ¦ 닫기 ¦  ¦ ",
+  "4:input:schlKeyword ¦ 테스트고등학교 ¦  ¦ ",
+  "5:button:schlSearch ¦ 검색 ¦  ¦ ",
+  "6:button: ¦ 테스트고등학교서울특별시 ¦  ¦ ",
+  "7:button: ¦ 북테스트고등학교경기도 ¦  ¦ ",
+  "8:button:submitBtn_apply ¦ 지원서 제출 ¦  ¦ "
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "rnaLeduDTO.highSchlLeduDTOList[0].schlNm",
+   "인식": "education.school",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "학교명 | 고등학교 학교명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "rnaLeduDTO.highSchlLeduDTOList[0].schlLctnNm",
+   "인식": "education.region",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "소재지 | 고등학교 소재지"
+  },
+  {
+   "모양": "search-button",
+   "종류": "btn:search",
+   "name": "",
+   "인식": "검색버튼",
+   "근거": "",
+   "결과": "대상 아님",
+   "칸설명": "고등학교 검색 레이어 팝업 열기"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "rnaLeduDTO.highSchlLeduDTOList[0].schlNm",
+   "인식": "education.school",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "학교명 | 고등학교 학교명"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "rnaLeduDTO.highSchlLeduDTOList[0].schlLctnNm",
+   "인식": "education.region",
+   "근거": "label-score",
+   "결과": "채움",
+   "칸설명": "소재지 | 고등학교 소재지"
+  },
+  {
+   "모양": "search-button",
+   "종류": "btn:search",
+   "name": "",
+   "인식": "검색버튼",
+   "근거": "",
+   "결과": "대상 아님",
+   "칸설명": "고등학교 검색 레이어 팝업 열기"
+  }
+ ]
+}

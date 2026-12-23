@@ -6,7 +6,7 @@ const dir = path.resolve(process.argv[2] || '.'), bad = [];
 const files = globalThis.PUBFILL_ENGINE_FILES.filter(f => f.startsWith('engine/') && f !== 'engine/files.js');
 const disk = fs.readdirSync(path.join(dir, 'engine'), { recursive: true }).filter(f => f.endsWith('.js')).map(f => 'engine/' + f);
 for (const f of disk) if (f !== 'engine/files.js' && !files.includes(f)) bad.push(`${f}: engine/files.js 목록에 없음`);
-const GLOBAL = new Set('Array Boolean CSS DataTransfer Date Error Event File FocusEvent HTMLInputElement HTMLTextAreaElement Infinity InputEvent JSON KeyboardEvent Map Math MouseEvent Node NodeFilter Number Object Option PointerEvent Promise RegExp Set String Uint8Array WeakMap atob chrome document getComputedStyle globalThis location parseInt setTimeout undefined window'.split(' '));
+const GLOBAL = new Set('Array Boolean CSS DataTransfer Date Error Event File FocusEvent HTMLInputElement HTMLTextAreaElement Infinity InputEvent JSON KeyboardEvent Map Math MouseEvent CustomEvent Node NodeFilter Number Object Option PointerEvent Promise RegExp Set String Uint8Array WeakMap atob chrome document getComputedStyle globalThis location parseInt setTimeout undefined window'.split(' '));
 const given = new Set(['ENGINE', 'has', 'add', 'missing']);
 const walk = (n, f) => { if (!n || typeof n !== 'object') return; if (Array.isArray(n)) return n.forEach(x => walk(x, f)); if (n.type) f(n); for (const k in n) if (k !== 'loc') walk(n[k], f); };
 for (const f of files) {

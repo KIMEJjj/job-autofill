@@ -3,6 +3,7 @@ importScripts('vault.js');
 importScripts('schema.js');
 importScripts('engine/files.js'); // 채우기 엔진 파일 목록
 importScripts('result-message.js'); // 결과 문구
+importScripts('shapecopy.js'); // 화면 구조 복사
 importScripts('debugger-fill.js'); // 크롬 디버거로 하는 실제 키 입력·선택 목록
 importScripts('fillflow.js'); // 채우기 흐름(팝업과 단축키가 함께 씀)
 
@@ -132,7 +133,26 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
       if (sender.id !== chrome.runtime.id || sender.tab || !Number.isInteger(msg.tabId) || !Array.isArray(msg.targets)) { reply({ ok: false }); return; }
       reply(await trustedInputFill(msg.tabId, msg.targets.slice(0, 25), typeof msg.origin === 'string' ? msg.origin : ''));
     }
+    else if (msg && msg.type === 'copyShapeLater') {
+      // 팝업 요청만. 목록을 펼칠 시간(5초) 뒤 복사
+      if (sender.id !== chrome.runtime.id || sender.tab || !Number.isInteger(msg.tabId)) { reply({ ok: false }); return; }
+      reply({ ok: true }); await copyShapeLater(msg.tabId, 5);
+    }
     else reply({ ok: false, error: '알 수 없는 요청' });
   })().catch(() => reply({ ok: false, error: '요청 처리 실패' }));
   return true; // 비동기 응답
 });
+
+// 펼친 목록까지 복사: 남은 초를 배지로 세고, 그 탭에서 복사함. 페이지가 복사를 막으면 팝업을 열 때 복사되도록 잠깐(크롬이 켜져 있는 동안) 둠
+async function copyShapeLater(tabId, seconds) {
+  try {
+    for (let s = seconds; s > 0; s--) { await badge(tabId, String(s), '#59636e', '지원서 자동입력: 목록을 펼쳐 두세요'); await new Promise(r => setTimeout(r, 1000)); }
+    const profile = (await PubVault.state()) === 'unlocked' ? await PubVault.load() : null;
+    const r = await PubShapeCopy.collect(await chrome.tabs.get(tabId), profile);
+    const [w] = await chrome.scripting.executeScript({ target: { tabId }, func: t => navigator.clipboard.writeText(t).then(() => true, () => false), args: [r.text] });
+    if (w && w.result) await badge(tabId, '복사', '#22a35a', `지원서 자동입력: 화면 구조 ${r.rows}줄, 펼친 창 ${r.layers}개를 복사했습니다. 붙여 넣으세요.`);
+    else { await chrome.storage.session.set({ shapeText: r.text }); await badge(tabId, '클릭', '#f2b705', '지원서 자동입력: 아이콘을 한 번 누르면 복사됩니다.'); }
+    return { ok: true, copied: !!(w && w.result), layers: r.layers };
+  } catch (e) { await badge(tabId, '×', '#c0392b', '지원서 자동입력: 복사하지 못했습니다. (' + e.message + ')'); return { ok: false, error: e.message }; }
+}
+self.__pubCopyShapeLater = copyShapeLater; // 시험(real-ext.mjs)에서만 씀

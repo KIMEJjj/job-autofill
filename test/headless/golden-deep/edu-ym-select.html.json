@@ -1,0 +1,410 @@
+{
+ "first": {
+  "filled": 8,
+  "check": 3,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "second": {
+  "filled": 0,
+  "check": 3,
+  "missing": [],
+  "nochoice": [],
+  "addrSearch": false,
+  "rs": [],
+  "ti": [],
+  "photo": 0
+ },
+ "trace1": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "trace2": [
+  "search-combo",
+  "school-pick",
+  "calendar-ymd",
+  "calendar-icon-date",
+  "mask-retype",
+  "readonly-calendar",
+  "address",
+  "emergency-prefix",
+  "birth-dropdowns",
+  "email-domain",
+  "dropdowns"
+ ],
+ "값1": [
+  "0:select:rnaLeduDTO.highSchlLeduDTOList[0].mtrcYy ¦ 2015 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"rnaLeduDTO.highSchlLeduDTOList[0].mtrcYy\\\",\\\"enter-yy\\\",\\\"입학/졸업연도|고등학교입학연도\\\",\\\"education\\\"]\",0]",
+  "1:select:rnaLeduDTO.highSchlLeduDTOList[0].mtrcMm ¦ 03 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"rnaLeduDTO.highSchlLeduDTOList[0].mtrcMm\\\",\\\"enter-mm\\\",\\\"고등학교입학월\\\",\\\"education\\\"]\",0]",
+  "2:select:rnaLeduDTO.highSchlLeduDTOList[0].grdtYy ¦ 2018 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"rnaLeduDTO.highSchlLeduDTOList[0].grdtYy\\\",\\\"grad-yy\\\",\\\"고등학교졸업연도\\\",\\\"education\\\"]\",0]",
+  "3:select:rnaLeduDTO.highSchlLeduDTOList[0].grdtMm ¦ 02 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"rnaLeduDTO.highSchlLeduDTOList[0].grdtMm\\\",\\\"grad-mm\\\",\\\"고등학교졸업월\\\",\\\"education\\\"]\",0]",
+  "4:input:rnaLeduDTO.highSchlLeduDTOList[0].schlNm ¦  ¦ check ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"rnaLeduDTO.highSchlLeduDTOList[0].schlNm\\\",\\\"school-name\\\",\\\"학교명|고등학교학교명\\\",\\\"education\\\"]\",0]",
+  "6:select:rnaLeduDTO.cllgLeduDTOList[0].mtrcYy ¦  ¦  ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"rnaLeduDTO.cllgLeduDTOList[0].mtrcYy\\\",\\\"jn-enter-yy0\\\",\\\"입학/졸업연도|1번째전문대학입학연도|1번째전문대학입학연도\\\",\\\"\\\"]\",0]",
+  "7:select:rnaLeduDTO.cllgLeduDTOList[0].mtrcMm ¦  ¦  ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"rnaLeduDTO.cllgLeduDTOList[0].mtrcMm\\\",\\\"jn-enter-mm0\\\",\\\"1번째전문대학입학월|1번째전문대학입학월\\\",\\\"\\\"]\",0]",
+  "8:select:rnaLeduDTO.cllgLeduDTOList[0].grdtYy ¦  ¦  ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"rnaLeduDTO.cllgLeduDTOList[0].grdtYy\\\",\\\"jn-grad-yy0\\\",\\\"1번째전문대학졸업연도|1번째전문대학졸업연도\\\",\\\"\\\"]\",0]",
+  "9:select:rnaLeduDTO.cllgLeduDTOList[0].grdtMm ¦  ¦  ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"rnaLeduDTO.cllgLeduDTOList[0].grdtMm\\\",\\\"jn-grad-mm0\\\",\\\"1번째전문대학졸업월|1번째전문대학졸업월\\\",\\\"\\\"]\",0]",
+  "10:input:rnaLeduDTO.cllgLeduDTOList[0].schlNm ¦  ¦ check ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"rnaLeduDTO.cllgLeduDTOList[0].schlNm\\\",\\\"jn-school-name0\\\",\\\"학교명|1번째전문대학학교명\\\",\\\"\\\"]\",0]",
+  "12:select:rnaLeduDTO.unvsLeduDTOList[0].mtrcYy ¦ 2018 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"rnaLeduDTO.unvsLeduDTOList[0].mtrcYy\\\",\\\"univ-enter-yy0\\\",\\\"입학/졸업연도|1번째대학교입학연도|1번째대학교입학연도\\\",\\\"education\\\"]\",0]",
+  "13:select:rnaLeduDTO.unvsLeduDTOList[0].mtrcMm ¦ 03 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"rnaLeduDTO.unvsLeduDTOList[0].mtrcMm\\\",\\\"univ-enter-mm0\\\",\\\"1번째대학교입학월|1번째대학교입학월\\\",\\\"education\\\"]\",0]",
+  "14:select:rnaLeduDTO.unvsLeduDTOList[0].grdtYy ¦ 2025 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"rnaLeduDTO.unvsLeduDTOList[0].grdtYy\\\",\\\"univ-grad-yy0\\\",\\\"1번째대학교졸업연도|1번째대학교졸업연도\\\",\\\"education\\\"]\",0]",
+  "15:select:rnaLeduDTO.unvsLeduDTOList[0].grdtMm ¦ 02 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"rnaLeduDTO.unvsLeduDTOList[0].grdtMm\\\",\\\"univ-grad-mm0\\\",\\\"1번째대학교졸업월|1번째대학교졸업월\\\",\\\"education\\\"]\",0]",
+  "16:input:rnaLeduDTO.unvsLeduDTOList[0].schlNm ¦  ¦ check ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"rnaLeduDTO.unvsLeduDTOList[0].schlNm\\\",\\\"univ-school-name0\\\",\\\"학교명|1번째대학교학교명\\\",\\\"education\\\"]\",0]"
+ ],
+ "값2": [
+  "0:select:rnaLeduDTO.highSchlLeduDTOList[0].mtrcYy ¦ 2015 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"rnaLeduDTO.highSchlLeduDTOList[0].mtrcYy\\\",\\\"enter-yy\\\",\\\"입학/졸업연도|고등학교입학연도\\\",\\\"education\\\"]\",0]",
+  "1:select:rnaLeduDTO.highSchlLeduDTOList[0].mtrcMm ¦ 03 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"rnaLeduDTO.highSchlLeduDTOList[0].mtrcMm\\\",\\\"enter-mm\\\",\\\"고등학교입학월\\\",\\\"education\\\"]\",0]",
+  "2:select:rnaLeduDTO.highSchlLeduDTOList[0].grdtYy ¦ 2018 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"rnaLeduDTO.highSchlLeduDTOList[0].grdtYy\\\",\\\"grad-yy\\\",\\\"고등학교졸업연도\\\",\\\"education\\\"]\",0]",
+  "3:select:rnaLeduDTO.highSchlLeduDTOList[0].grdtMm ¦ 02 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"rnaLeduDTO.highSchlLeduDTOList[0].grdtMm\\\",\\\"grad-mm\\\",\\\"고등학교졸업월\\\",\\\"education\\\"]\",0]",
+  "4:input:rnaLeduDTO.highSchlLeduDTOList[0].schlNm ¦  ¦ check ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"rnaLeduDTO.highSchlLeduDTOList[0].schlNm\\\",\\\"school-name\\\",\\\"학교명|고등학교학교명\\\",\\\"education\\\"]\",0]",
+  "6:select:rnaLeduDTO.cllgLeduDTOList[0].mtrcYy ¦  ¦  ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"rnaLeduDTO.cllgLeduDTOList[0].mtrcYy\\\",\\\"jn-enter-yy0\\\",\\\"입학/졸업연도|1번째전문대학입학연도|1번째전문대학입학연도\\\",\\\"\\\"]\",0]",
+  "7:select:rnaLeduDTO.cllgLeduDTOList[0].mtrcMm ¦  ¦  ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"rnaLeduDTO.cllgLeduDTOList[0].mtrcMm\\\",\\\"jn-enter-mm0\\\",\\\"1번째전문대학입학월|1번째전문대학입학월\\\",\\\"\\\"]\",0]",
+  "8:select:rnaLeduDTO.cllgLeduDTOList[0].grdtYy ¦  ¦  ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"rnaLeduDTO.cllgLeduDTOList[0].grdtYy\\\",\\\"jn-grad-yy0\\\",\\\"1번째전문대학졸업연도|1번째전문대학졸업연도\\\",\\\"\\\"]\",0]",
+  "9:select:rnaLeduDTO.cllgLeduDTOList[0].grdtMm ¦  ¦  ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"rnaLeduDTO.cllgLeduDTOList[0].grdtMm\\\",\\\"jn-grad-mm0\\\",\\\"1번째전문대학졸업월|1번째전문대학졸업월\\\",\\\"\\\"]\",0]",
+  "10:input:rnaLeduDTO.cllgLeduDTOList[0].schlNm ¦  ¦ check ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"rnaLeduDTO.cllgLeduDTOList[0].schlNm\\\",\\\"jn-school-name0\\\",\\\"학교명|1번째전문대학학교명\\\",\\\"\\\"]\",0]",
+  "12:select:rnaLeduDTO.unvsLeduDTOList[0].mtrcYy ¦ 2018 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"rnaLeduDTO.unvsLeduDTOList[0].mtrcYy\\\",\\\"univ-enter-yy0\\\",\\\"입학/졸업연도|1번째대학교입학연도|1번째대학교입학연도\\\",\\\"education\\\"]\",0]",
+  "13:select:rnaLeduDTO.unvsLeduDTOList[0].mtrcMm ¦ 03 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"rnaLeduDTO.unvsLeduDTOList[0].mtrcMm\\\",\\\"univ-enter-mm0\\\",\\\"1번째대학교입학월|1번째대학교입학월\\\",\\\"education\\\"]\",0]",
+  "14:select:rnaLeduDTO.unvsLeduDTOList[0].grdtYy ¦ 2025 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"rnaLeduDTO.unvsLeduDTOList[0].grdtYy\\\",\\\"univ-grad-yy0\\\",\\\"1번째대학교졸업연도|1번째대학교졸업연도\\\",\\\"education\\\"]\",0]",
+  "15:select:rnaLeduDTO.unvsLeduDTOList[0].grdtMm ¦ 02 ¦ ok ¦ [\"[\\\"select\\\",\\\"select-one\\\",\\\"rnaLeduDTO.unvsLeduDTOList[0].grdtMm\\\",\\\"univ-grad-mm0\\\",\\\"1번째대학교졸업월|1번째대학교졸업월\\\",\\\"education\\\"]\",0]",
+  "16:input:rnaLeduDTO.unvsLeduDTOList[0].schlNm ¦  ¦ check ¦ [\"[\\\"input\\\",\\\"text\\\",\\\"rnaLeduDTO.unvsLeduDTOList[0].schlNm\\\",\\\"univ-school-name0\\\",\\\"학교명|1번째대학교학교명\\\",\\\"education\\\"]\",0]"
+ ],
+ "인식1": [
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "rnaLeduDTO.highSchlLeduDTOList[0].mtrcYy",
+   "인식": "education.start",
+   "근거": "edu-ym-selects",
+   "결과": "채움",
+   "칸설명": "입학/졸업 연도 | 고등학교 입학연도"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "rnaLeduDTO.highSchlLeduDTOList[0].mtrcMm",
+   "인식": "education.start",
+   "근거": "edu-ym-selects",
+   "결과": "채움",
+   "칸설명": "고등학교 입학월"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "rnaLeduDTO.highSchlLeduDTOList[0].grdtYy",
+   "인식": "education.end",
+   "근거": "edu-ym-selects",
+   "결과": "채움",
+   "칸설명": "고등학교 졸업연도"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "rnaLeduDTO.highSchlLeduDTOList[0].grdtMm",
+   "인식": "education.end",
+   "근거": "edu-ym-selects",
+   "결과": "채움",
+   "칸설명": "고등학교 졸업월"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "rnaLeduDTO.highSchlLeduDTOList[0].schlNm",
+   "인식": "education.school",
+   "근거": "label-score",
+   "결과": "확인 필요",
+   "칸설명": "학교명 | 고등학교 학교명"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "rnaLeduDTO.cllgLeduDTOList[0].mtrcYy",
+   "인식": "education.start",
+   "근거": "edu-ym-selects",
+   "결과": "건드리지 않음",
+   "칸설명": "입학/졸업 연도 | 1번째 전문대학 입학연도 | 1번째 전문대학 입학연도"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "rnaLeduDTO.cllgLeduDTOList[0].mtrcMm",
+   "인식": "education.start",
+   "근거": "edu-ym-selects",
+   "결과": "건드리지 않음",
+   "칸설명": "1번째 전문대학 입학월 | 1번째 전문대학 입학월"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "rnaLeduDTO.cllgLeduDTOList[0].grdtYy",
+   "인식": "education.end",
+   "근거": "edu-ym-selects",
+   "결과": "건드리지 않음",
+   "칸설명": "1번째 전문대학 졸업연도 | 1번째 전문대학 졸업연도"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "rnaLeduDTO.cllgLeduDTOList[0].grdtMm",
+   "인식": "education.end",
+   "근거": "edu-ym-selects",
+   "결과": "건드리지 않음",
+   "칸설명": "1번째 전문대학 졸업월 | 1번째 전문대학 졸업월"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "rnaLeduDTO.cllgLeduDTOList[0].schlNm",
+   "인식": "education.school",
+   "근거": "label-score",
+   "결과": "확인 필요",
+   "칸설명": "학교명 | 1번째 전문대학 학교명"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "rnaLeduDTO.unvsLeduDTOList[0].mtrcYy",
+   "인식": "education.start",
+   "근거": "edu-ym-selects",
+   "결과": "채움",
+   "칸설명": "입학/졸업 연도 | 1번째 대학교 입학연도 | 1번째 대학교 입학연도"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "rnaLeduDTO.unvsLeduDTOList[0].mtrcMm",
+   "인식": "education.start",
+   "근거": "edu-ym-selects",
+   "결과": "채움",
+   "칸설명": "1번째 대학교 입학월 | 1번째 대학교 입학월"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "rnaLeduDTO.unvsLeduDTOList[0].grdtYy",
+   "인식": "education.end",
+   "근거": "edu-ym-selects",
+   "결과": "채움",
+   "칸설명": "1번째 대학교 졸업연도 | 1번째 대학교 졸업연도"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "rnaLeduDTO.unvsLeduDTOList[0].grdtMm",
+   "인식": "education.end",
+   "근거": "edu-ym-selects",
+   "결과": "채움",
+   "칸설명": "1번째 대학교 졸업월 | 1번째 대학교 졸업월"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "rnaLeduDTO.unvsLeduDTOList[0].schlNm",
+   "인식": "education.school",
+   "근거": "label-score",
+   "결과": "확인 필요",
+   "칸설명": "학교명 | 1번째 대학교 학교명"
+  },
+  {
+   "모양": "search-button",
+   "종류": "btn:search",
+   "name": "",
+   "인식": "검색버튼",
+   "근거": "",
+   "결과": "대상 아님",
+   "칸설명": "고등학교 검색 레이어 팝업 열기"
+  },
+  {
+   "모양": "search-button",
+   "종류": "btn:search",
+   "name": "",
+   "인식": "검색버튼",
+   "근거": "",
+   "결과": "대상 아님",
+   "칸설명": "1번째 전문대학 검색 레이어 팝업 열기"
+  },
+  {
+   "모양": "search-button",
+   "종류": "btn:search",
+   "name": "",
+   "인식": "검색버튼",
+   "근거": "",
+   "결과": "대상 아님",
+   "칸설명": "1번째 대학교 검색 레이어 팝업 열기"
+  }
+ ],
+ "인식2": [
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "rnaLeduDTO.highSchlLeduDTOList[0].mtrcYy",
+   "인식": "education.start",
+   "근거": "edu-ym-selects",
+   "결과": "채움",
+   "칸설명": "입학/졸업 연도 | 고등학교 입학연도"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "rnaLeduDTO.highSchlLeduDTOList[0].mtrcMm",
+   "인식": "education.start",
+   "근거": "edu-ym-selects",
+   "결과": "채움",
+   "칸설명": "고등학교 입학월"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "rnaLeduDTO.highSchlLeduDTOList[0].grdtYy",
+   "인식": "education.end",
+   "근거": "edu-ym-selects",
+   "결과": "채움",
+   "칸설명": "고등학교 졸업연도"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "rnaLeduDTO.highSchlLeduDTOList[0].grdtMm",
+   "인식": "education.end",
+   "근거": "edu-ym-selects",
+   "결과": "채움",
+   "칸설명": "고등학교 졸업월"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "rnaLeduDTO.highSchlLeduDTOList[0].schlNm",
+   "인식": "education.school",
+   "근거": "label-score",
+   "결과": "확인 필요",
+   "칸설명": "학교명 | 고등학교 학교명"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "rnaLeduDTO.cllgLeduDTOList[0].mtrcYy",
+   "인식": "education.start",
+   "근거": "edu-ym-selects",
+   "결과": "건드리지 않음",
+   "칸설명": "입학/졸업 연도 | 1번째 전문대학 입학연도 | 1번째 전문대학 입학연도"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "rnaLeduDTO.cllgLeduDTOList[0].mtrcMm",
+   "인식": "education.start",
+   "근거": "edu-ym-selects",
+   "결과": "건드리지 않음",
+   "칸설명": "1번째 전문대학 입학월 | 1번째 전문대학 입학월"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "rnaLeduDTO.cllgLeduDTOList[0].grdtYy",
+   "인식": "education.end",
+   "근거": "edu-ym-selects",
+   "결과": "건드리지 않음",
+   "칸설명": "1번째 전문대학 졸업연도 | 1번째 전문대학 졸업연도"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "rnaLeduDTO.cllgLeduDTOList[0].grdtMm",
+   "인식": "education.end",
+   "근거": "edu-ym-selects",
+   "결과": "건드리지 않음",
+   "칸설명": "1번째 전문대학 졸업월 | 1번째 전문대학 졸업월"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "rnaLeduDTO.cllgLeduDTOList[0].schlNm",
+   "인식": "education.school",
+   "근거": "label-score",
+   "결과": "확인 필요",
+   "칸설명": "학교명 | 1번째 전문대학 학교명"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "rnaLeduDTO.unvsLeduDTOList[0].mtrcYy",
+   "인식": "education.start",
+   "근거": "edu-ym-selects",
+   "결과": "채움",
+   "칸설명": "입학/졸업 연도 | 1번째 대학교 입학연도 | 1번째 대학교 입학연도"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "rnaLeduDTO.unvsLeduDTOList[0].mtrcMm",
+   "인식": "education.start",
+   "근거": "edu-ym-selects",
+   "결과": "채움",
+   "칸설명": "1번째 대학교 입학월 | 1번째 대학교 입학월"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "rnaLeduDTO.unvsLeduDTOList[0].grdtYy",
+   "인식": "education.end",
+   "근거": "edu-ym-selects",
+   "결과": "채움",
+   "칸설명": "1번째 대학교 졸업연도 | 1번째 대학교 졸업연도"
+  },
+  {
+   "모양": "input",
+   "종류": "select:select-one",
+   "name": "rnaLeduDTO.unvsLeduDTOList[0].grdtMm",
+   "인식": "education.end",
+   "근거": "edu-ym-selects",
+   "결과": "채움",
+   "칸설명": "1번째 대학교 졸업월 | 1번째 대학교 졸업월"
+  },
+  {
+   "모양": "input",
+   "종류": "input:text",
+   "name": "rnaLeduDTO.unvsLeduDTOList[0].schlNm",
+   "인식": "education.school",
+   "근거": "label-score",
+   "결과": "확인 필요",
+   "칸설명": "학교명 | 1번째 대학교 학교명"
+  },
+  {
+   "모양": "search-button",
+   "종류": "btn:search",
+   "name": "",
+   "인식": "검색버튼",
+   "근거": "",
+   "결과": "대상 아님",
+   "칸설명": "고등학교 검색 레이어 팝업 열기"
+  },
+  {
+   "모양": "search-button",
+   "종류": "btn:search",
+   "name": "",
+   "인식": "검색버튼",
+   "근거": "",
+   "결과": "대상 아님",
+   "칸설명": "1번째 전문대학 검색 레이어 팝업 열기"
+  },
+  {
+   "모양": "search-button",
+   "종류": "btn:search",
+   "name": "",
+   "인식": "검색버튼",
+   "근거": "",
+   "결과": "대상 아님",
+   "칸설명": "1번째 대학교 검색 레이어 팝업 열기"
+  }
+ ]
+}
